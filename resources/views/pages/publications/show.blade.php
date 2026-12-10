@@ -48,22 +48,30 @@
                     <h1 class="pub-detail-title">{{ $paper['title'] }}</h1>
 
                     <!-- Authors Section -->
+                    @php
+                        $affilList = array_filter($paper['affiliations'] ?? [], fn ($a) => filled($a));
+                        $singleAffil = count(array_unique($affilList)) <= 1;   // 1 afiliasi unik -> tanpa penomoran
+                    @endphp
                     <div class="pub-authors-section">
                         <span class="sec-label">AUTHORS</span>
                         <div class="authors-pills-row">
                             @foreach(($paper['authors'] ?? []) as $author)
                             <div class="nev-tag">
                                 <span class="author-name">{{ $author['name'] }}</span>
-                                <sup class="author-affil-sup">{{ $author['affil'] ?? '' }}</sup>
+                                @unless($singleAffil)<sup class="author-affil-sup">{{ $author['affil'] ?? '' }}</sup>@endunless
                             </div>
                             @endforeach
                         </div>
 
                         <!-- Affiliations List -->
                         <div class="affiliations-list">
-                            @foreach(($paper['affiliations'] ?? []) as $idx => $affil)
-                            <p class="affil-item"><span class="affil-idx">{{ $idx }}.</span> {{ $affil }}</p>
-                            @endforeach
+                            @if($singleAffil)
+                                @if($affilList)<p class="affil-item">{{ reset($affilList) }}</p>@endif
+                            @else
+                                @foreach($affilList as $idx => $affil)
+                                <p class="affil-item"><span class="affil-idx">{{ $idx }}.</span> {{ $affil }}</p>
+                                @endforeach
+                            @endif
                         </div>
                     </div>
 

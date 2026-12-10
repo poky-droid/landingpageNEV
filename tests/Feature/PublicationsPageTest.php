@@ -71,3 +71,22 @@ it('paper tanpa venue_id memakai venue dari JSON lama dan halaman detail tetap j
     $this->get('/publications')->assertOk()->assertSee('Konferensi Lama')->assertSee('Kota Z');
     $this->get('/publications/'.$p->id)->assertOk()->assertSee('Konferensi Lama');
 });
+
+it('detail: 1 afiliasi unik tanpa superscript/penomoran, ditulis sekali; >1 afiliasi tetap bernomor', function () {
+    $one = paper(['title' => 'Paper Satu Afiliasi',
+        'authors' => [['name' => 'Penulis A', 'affil' => '1'], ['name' => 'Penulis B', 'affil' => '1']],
+        'affiliations' => ['1' => 'Telkom University, Purwokerto, Indonesia']]);
+    $two = paper(['title' => 'Paper Dua Afiliasi',
+        'authors' => [['name' => 'Penulis C', 'affil' => '1'], ['name' => 'Penulis D', 'affil' => '2']],
+        'affiliations' => ['1' => 'Telkom University', '2' => 'BRIN']]);
+
+    $a = $this->get('/publications/'.$one->id)->assertOk()->getContent();
+    expect($a)->not->toContain('<sup class="author-affil-sup">')
+        ->and($a)->not->toContain('class="affil-idx"')
+        ->and(substr_count($a, 'Telkom University, Purwokerto, Indonesia'))->toBe(1);
+
+    $b = $this->get('/publications/'.$two->id)->assertOk()->getContent();
+    expect($b)->toContain('<sup class="author-affil-sup">1</sup>')
+        ->and($b)->toContain('<sup class="author-affil-sup">2</sup>')
+        ->and($b)->toContain('class="affil-idx">2.');
+});
