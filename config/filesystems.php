@@ -15,6 +15,10 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    // Disk untuk file yang di-upload lewat admin (foto, cover, PDF). Lihat App\Support\Media.
+    'media_disk' => env('MEDIA_DISK', 'public'),
+    'media_private' => (bool) env('MEDIA_PRIVATE', false),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
