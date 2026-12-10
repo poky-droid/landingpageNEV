@@ -17,7 +17,7 @@
       </div>
 
       <div class="member-name">{{ $item->nama }}</div>
-      <div class="member-role">{{ $item->jurusan ?: ($item->jabatan?->nama_jabatan ?? 'Member') }}</div>
+      <div class="member-role">{{ $item->jabatan?->urutan === 1 ? 'Head of Network Evolution' : 'Staff' }}</div>
       <span class="nev-tag">Active</span>
     </div>
   @empty
