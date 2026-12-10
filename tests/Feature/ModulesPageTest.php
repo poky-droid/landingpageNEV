@@ -68,3 +68,14 @@ it('utilitas reveal dan zoom ada di layout dengan fallback reduced-motion', func
         ->assertSee('.nev-zoom', false)
         ->assertSee('prefers-reduced-motion', false);
 });
+
+it('tombol utama /modules scroll ke daftar modul di halaman yang sama (tanpa link ke Medium)', function () {
+    $html = $this->get('/modules')->assertOk()
+        ->assertSee('href="#learning-modules"', false)
+        ->assertSee('Explore Learning Modules')
+        ->assertSee('id="learning-modules"', false)
+        ->assertDontSee('Visit our repository')
+        ->getContent();
+
+    expect($html)->not->toMatch('/class="nev-btn nev-btn-primary"[^>]*medium\.networkevolution/');
+});

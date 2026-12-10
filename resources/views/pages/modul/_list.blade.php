@@ -1,5 +1,5 @@
 {{-- Daftar modul dari database. Data: $moduls (ModulController@index) --}}
-<section class="nev-modules" aria-labelledby="modulesHeading">
+<section class="nev-modules" id="learning-modules" aria-labelledby="modulesHeading">
   <header class="nev-modules-head">
     <h2 id="modulesHeading" class="nev-modules-title">Learning Modules</h2>
     @if($divisiList->isNotEmpty())
@@ -42,7 +42,7 @@
 </section>
 
 <style>
-.nev-modules { width: 100%; max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+.nev-modules { scroll-margin-top: 96px; width: 100%; max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
 .nev-modules-head { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 28px; text-align: center; }
 .nev-modules-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--nev-ink); margin: 0; position: relative; padding-bottom: 14px; }
 .nev-modules-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }

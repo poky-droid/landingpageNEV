@@ -125,7 +125,7 @@
   <h2 class="heading">Our<br><span>Repository</span></h2>
   <p class="sub">All learning materials, source code, and documentation are openly available. Explore, fork, and contribute.</p>
 
-  <a class="nev-btn nev-btn-primary" id="repo-btn" href="https://medium.networkevolution.my.id" target="_blank" rel="noopener" data-transition="medium">Visit our repository</a>
+  <a class="nev-btn nev-btn-primary" href="#learning-modules">Explore Learning Modules</a>
 
   <div class="stats">
     <div class="stat">
