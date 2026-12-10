@@ -1,55 +1,37 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\NewsController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\JabatanController;
-use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\AnggotaController;
-use App\Http\Controllers\NewsKontenController;
-use App\Http\Controllers\ModulController;
-use App\Http\Controllers\ModulKontenController;
-use App\Http\Controllers\SponsorController;
-use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JoinController;
-use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\ModulController;
+use App\Http\Controllers\NewsController;
+use App\Http\Controllers\OrganizationController;
+use App\Http\Controllers\PublicationController;
+use Illuminate\Support\Facades\Route;
 
-// Route::get('/test-minio', function () {
-//     return Storage::disk('s3')->exists(
-//         'foto/du7Wi8uFWH0PhpRZB22L18WDoFrpg98Iz1MELNRo.jpg'
-//     );
-// });
+/*
+| Halaman publik. Semua pengelolaan konten (anggota, news, agenda, modul,
+| publikasi, sponsor) dilakukan lewat admin panel Filament di /admin.
+*/
 
-Route::get('/', [HomeController::class, 'index']);
-Route::get('/about', function () {
-    return view('pages.about.about');
-});
-route ::get('/Sysadmin', [AnggotaController::class, 'sysadmin']);
-route ::get('/Cyber-Security', [AnggotaController::class, 'cybersecurity']);
-route ::get('/Network', [AnggotaController::class, 'networking']);
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::view('/about', 'pages.about.about')->name('about');
 
+Route::get('/Sysadmin', [AnggotaController::class, 'sysadmin'])->name('divisi.sysadmin');
+Route::get('/Cyber-Security', [AnggotaController::class, 'cybersecurity'])->name('divisi.cyber');
+Route::get('/Network', [AnggotaController::class, 'networking'])->name('divisi.network');
 
-Route::get('/news', [NewsController::class, 'index']);
-Route::get('/news/{id}', [NewsController::class, 'show']);
+Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+Route::get('/news/{id}', [NewsController::class, 'show'])->whereNumber('id')->name('news.show');
 
-Route::get('/organization', function () {
-    return view('pages.organization.index');
-});
+Route::get('/organization', [OrganizationController::class, 'index'])->name('organization');
 
-Route::get('/publications', [PublicationController::class, 'index']);
-Route::get('/publications/{id}', [PublicationController::class, 'show']);
+Route::get('/modules', [ModulController::class, 'index'])->name('modules.index');
+Route::get('/modules/{id}', [ModulController::class, 'show'])->whereNumber('id')->name('modules.show');
+Route::redirect('/modul', '/modules', 301);
+
+Route::get('/publications', [PublicationController::class, 'index'])->name('publications.index');
+Route::get('/publications/{id}', [PublicationController::class, 'show'])->whereNumber('id')->name('publications.show');
+
 Route::get('/join', [JoinController::class, 'index'])->name('join');
-Route::get('/oprec', function() {
-    return redirect('/join');
-});
-
-
-Route::resource('jabatan', JabatanController::class);
-Route::resource('divisi', DivisiController::class);
-Route::resource('anggota', AnggotaController::class);
-Route::resource('news', NewsController::class);
-Route::resource('news-konten', NewsKontenController::class);
-Route::get('/modules', [ModulController::class, 'index']);
-Route::resource('modul', ModulController::class);
-Route::resource('modul-konten', ModulKontenController::class);
-Route::resource('sponsor', SponsorController::class);
+Route::redirect('/oprec', '/join', 301);

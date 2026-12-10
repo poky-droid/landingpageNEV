@@ -1,5 +1,7 @@
 @extends('pages.layout.master')
 
+@section('title', 'Organizational Structure')
+
 @section('content')
 
 <!-- 1. BACKGROUND JARING-JARING CYBER BERGERAK (PARTICLES & GRID) -->
@@ -25,11 +27,11 @@
 body {
     min-height: 100vh;
     margin: 0;
-    background-color: #040406;
-    color: #fff;
+    background-color: var(--nev-bg);
+    color: var(--nev-ink);
     overflow-x: hidden;
     position: relative;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--nev-font);
 }
 
 /* 1. Latar Partikel Jaringan & Kotak Cyber (Paling Belakang) */
@@ -39,10 +41,10 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #040406;
+    background-color: var(--nev-bg);
     background-image: 
-        linear-gradient(rgba(255, 0, 51, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 0, 51, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(255, 49, 49, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 49, 49, 0.05) 1px, transparent 1px);
     background-size: 48px 48px;
     z-index: 0;
     pointer-events: none;
@@ -54,7 +56,7 @@ body {
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: radial-gradient(circle at 50% 15%, rgba(255, 0, 51, 0.09) 0%, rgba(4, 4, 6, 0.22) 55%, rgba(4, 4, 6, 0.48) 100%);
+    background: radial-gradient(circle at 50% 15%, rgba(255, 49, 49, 0.09) 0%, rgb(var(--nev-ink-rgb) / 0.026) 55%, rgb(var(--nev-ink-rgb) / 0.058) 100%);
     backdrop-filter: blur(7px);
     -webkit-backdrop-filter: blur(7px);
 }
@@ -89,19 +91,19 @@ body {
 
 @push('scripts')
 <!-- Particles.js CDN -->
-<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     /* Particles Jaringan Cyber Khas Home */
-    if (typeof particlesJS !== 'undefined') {
+    if (typeof particlesJS !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         particlesJS("particles-js", {
             particles: {
                 number: {
                     value: 90,
                     density: { enable: true, value_area: 800 }
                 },
-                color: { value: "#ff0033" },
+                color: { value: "#FF3131" },
                 shape: { type: "circle" },
                 opacity: {
                     value: 0.9,
@@ -114,13 +116,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 line_linked: {
                     enable: true,
                     distance: 165,
-                    color: "#ffffff",
+                    color: (document.documentElement.dataset.theme === 'dark' ? "#343a43" : "#c7ccd4"),
                     opacity: 0.65,
                     width: 1.8
                 },
                 move: {
                     enable: true,
-                    speed: 2.4,
+                    speed: 1.1,
                     direction: "none",
                     random: false,
                     straight: false,

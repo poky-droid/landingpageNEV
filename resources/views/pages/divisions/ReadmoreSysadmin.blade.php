@@ -1,26 +1,198 @@
-@include('pages.layout.navbar')
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NEV — Divisi System Administration</title>
-<link rel="icon" type="image/png" href="{{ asset('images/logoatas.png') }}">
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+@extends('pages.layout.master')
+
+@section('title', 'System Administration Division')
+
+@section('content')
+<div class="cyber-grid-overlay"></div>
+
+<div class="page-container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top-nav">
+      <a href="{{ url('/#divisions') }}" class="nev-btn nev-btn-secondary nev-btn-sm back-nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Back to divisions</span>
+      </a>
+    </div>
+    <div class="hero-label">DIVISION DETAIL — SYSTEM INFRASTRUCTURE</div>
+    <h1 class="hero-title">SYS<span>ADMIN</span></h1>
+    <p class="hero-desc">
+      Manages and maintains server infrastructure, operating systems, and network services to keep systems running optimally 24/7. From provisioning and automation to high-performance monitoring.
+    </p>
+    <div class="hero-tags">
+      <span class="nev-tag">Linux</span>
+      <span class="nev-tag">Windows Server</span>
+      <span class="nev-tag">Automation</span>
+      <span class="nev-tag">Networking</span>
+      <span class="nev-tag">DevOps</span>
+    </div>
+  </section>
+
+  <!-- SYSTEM STATUS TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">SYSTEM STATUS</div>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <span class="ticker-item">PROXMOX VE HYPERVISOR — CLUSTER UPTIME 99.99%</span>
+        <span class="ticker-item">DOCKER SWARM SERVICES — 32/32 CONTAINERS HEALTHY</span>
+        <span class="ticker-item">KUBERNETES CONTROL PLANE — ALL NODES READY</span>
+        <span class="ticker-item">ZFS STORAGE POOL — SCRUB COMPLETED 0 ERRORS</span>
+        <span class="ticker-item">ANSIBLE AUTOMATION PLAYBOOK — 0 FAILED TASKS</span>
+        <span class="ticker-item">NGINX EDGE REVERSE PROXY — HTTP/2 200 OK</span>
+        <span class="ticker-item">DATABASE REPLICATION LAG — 0.00 SECONDS NOMINAL</span>
+        <span class="ticker-item">AUTOMATED OFF-SITE BACKUP — SNAPSHOT VERIFIED</span>
+        <!-- duplicated for seamless loop -->
+        <span class="ticker-item">PROXMOX VE HYPERVISOR — CLUSTER UPTIME 99.99%</span>
+        <span class="ticker-item">DOCKER SWARM SERVICES — 32/32 CONTAINERS HEALTHY</span>
+        <span class="ticker-item">KUBERNETES CONTROL PLANE — ALL NODES READY</span>
+        <span class="ticker-item">ZFS STORAGE POOL — SCRUB COMPLETED 0 ERRORS</span>
+        <span class="ticker-item">ANSIBLE AUTOMATION PLAYBOOK — 0 FAILED TASKS</span>
+        <span class="ticker-item">NGINX EDGE REVERSE PROXY — HTTP/2 200 OK</span>
+        <span class="ticker-item">DATABASE REPLICATION LAG — 0.00 SECONDS NOMINAL</span>
+        <span class="ticker-item">AUTOMATED OFF-SITE BACKUP — SNAPSHOT VERIFIED</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM SECTION (PERSIS DENGAN REFERENSI DESAIN) -->
+  <section class="team-section">
+    <div class="team-header">
+      <div>
+        <div class="section-label">DIVISION TALENT</div>
+        <h2 class="section-title">Team Members</h2>
+      </div>
+      <div class="team-count">{{ $totalAnggota }} ACTIVE MEMBERS</div>
+    </div>
+
+    @include('pages.divisions._members')
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-number">{{ $totalAnggota }}</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">99.9%</div>
+      <div class="stat-label">Target Uptime</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">47</div>
+      <div class="stat-label">Managed Servers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">System Monitoring</div>
+    </div>
+  </div>
+
+  <!-- CONTENT GRID -->
+  <div class="content-grid">
+    <!-- RESPONSIBILITIES -->
+    <div class="content-left">
+      <div class="section-label">RESPONSIBILITIES &amp; ROLES</div>
+      <h2 class="section-title">Division Focus Areas</h2>
+      <ul class="resp-list">
+        <li class="resp-item">
+          <span class="resp-num">01</span>
+          <span class="resp-text">
+            <strong>Server Provisioning &amp; Configuration</strong>
+            Provisions and configures new servers, from bare-metal to virtual machines (VMs), including security hardening and performance optimization.
+          </span>
+        </li>
+        <li class="resp-item">
+          <span class="resp-num">02</span>
+          <span class="resp-text">
+            <strong>Network &amp; Service Management</strong>
+            Manages internal network infrastructure, routing, firewalls, and VPNs for secure and stable connectivity.
+          </span>
+        </li>
+        <li class="resp-item">
+          <span class="resp-num">03</span>
+          <span class="resp-text">
+            <strong>Monitoring &amp; Early Detection</strong>
+            Implements real-time monitoring with Nagios, Grafana, and automated alerting for faster issue detection.
+          </span>
+        </li>
+        <li class="resp-item">
+          <span class="resp-num">04</span>
+          <span class="resp-text">
+            <strong>Data Backup &amp; Recovery</strong>
+            Structured periodic backup strategies and disaster recovery procedures to ensure operational continuity.
+          </span>
+        </li>
+        <li class="resp-item">
+          <span class="resp-num">05</span>
+          <span class="resp-text">
+            <strong>Automation &amp; Scripting</strong>
+            Automates routine operational tasks using Ansible, Bash, and Python for greater efficiency.
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- TOOLS & TECH STACK -->
+    <div class="content-right">
+      <div class="section-label">TOOLS &amp; TECHNOLOGY</div>
+      <h2 class="section-title">Featured Tech Stack</h2>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon">INFRASTRUCTURE</div>
+          <div class="tool-name">Proxmox VE</div>
+          <div class="tool-desc">Enterprise virtualization platform for managing KVM-based VMs and LXC containers.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">AUTOMATION</div>
+          <div class="tool-name">Ansible</div>
+          <div class="tool-desc">Consistent, structured configuration management and deployment automation.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">MONITORING</div>
+          <div class="tool-name">Nagios</div>
+          <div class="tool-desc">Comprehensive infrastructure monitoring with real-time notifications and a complete dashboard.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">OPERATING SYSTEM</div>
+          <div class="tool-name">Linux</div>
+          <div class="tool-desc">Primary OS environment — Ubuntu, Debian, and RHEL for a range of production server workloads.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">CONTAINER</div>
+          <div class="tool-name">Docker</div>
+          <div class="tool-desc">Containerization for portable, isolated, and easily scalable application deployments.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">ENTERPRISE</div>
+          <div class="tool-name">Windows Server</div>
+          <div class="tool-desc">Active Directory, DNS, DHCP, and centralized user management in Windows Server environments.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</div>
+
+<!-- UNIVERSAL FOOTER -->
+@include('pages.footer.conten')
+@endsection
+
+@push('styles')
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --red: #FF0033;
+    --red: #FF3131;
     --red-dim: rgba(255, 0, 51, 0.15);
-    --bg: #040406;
-    --bg2: #090a0f;
-    --bg3: #11131a;
-    --text: #f0f0f0;
-    --muted: #8A8A8A;
-    --border: rgba(255, 255, 255, 0.08);
+    --bg: var(--nev-bg);
+    --bg2: var(--nev-surface);
+    --bg3: var(--nev-surface-2);
+    --text: var(--nev-ink);
+    --muted: var(--nev-muted);
+    --border: var(--nev-line);
   }
 
   html { scroll-behavior: smooth; }
@@ -28,7 +200,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--nev-font);
     overflow-x: hidden;
   }
 
@@ -37,8 +209,8 @@
     position: fixed;
     inset: 0;
     background-image: 
-        linear-gradient(rgba(255, 0, 51, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 0, 51, 0.035) 1px, transparent 1px);
+        linear-gradient(rgba(255, 49, 49, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 49, 49, 0.035) 1px, transparent 1px);
     background-size: 48px 48px;
     pointer-events: none;
     z-index: 0;
@@ -68,7 +240,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 0, 51, 0.25) 20%, #FF0033 50%, rgba(255, 0, 51, 0.25) 80%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 49, 49, 0.25) 20%, var(--nev-accent) 50%, rgba(255, 49, 49, 0.25) 80%, transparent 100%);
     box-shadow: none;
     animation: scanline 4.5s linear infinite;
     opacity: 0.4;
@@ -86,7 +258,7 @@
   .hero-label {
     font-size: 11px;
     font-weight: 600;
-    color: var(--red);
+    color: var(--nev-accent-text);
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 20px;
@@ -112,7 +284,7 @@
     text-transform: uppercase;
   }
 
-  .hero-title span { color: var(--red); text-shadow: 0 0 30px rgba(255, 0, 51, 0.4); }
+  .hero-title span { color: var(--red); text-shadow: none; }
 
   .hero-desc {
     max-width: 580px;
@@ -128,32 +300,11 @@
     flex-wrap: wrap;
   }
 
-  .tag {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: transparent;
-    padding: 6px 14px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: #7a7a7a;
-    letter-spacing: 0.5px;
-    border-radius: 0;
-    transition: all 0.2s ease;
-    user-select: none;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .tag:hover {
-    border-color: var(--red);
-    color: #ffffff;
-    background: rgba(255, 0, 51, 0.06);
-  }
-
   /* SYSTEM STATUS TICKER */
   .ticker-wrap {
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    background: #090a0f;
+    background: var(--nev-bg);
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -167,7 +318,7 @@
     font-size: 9.5px;
     font-weight: 600;
     color: #fff;
-    background: #e02020;
+    background: var(--nev-accent-strong);
     padding: 0 18px;
     height: 100%;
     display: flex;
@@ -206,7 +357,7 @@
   .ticker-item {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
-    color: #777777;
+    color: var(--nev-muted);
     letter-spacing: 1px;
     text-transform: uppercase;
     display: inline-flex;
@@ -217,7 +368,7 @@
 
   .ticker-item::before {
     content: '▸';
-    color: #e02020;
+    color: var(--nev-accent-strong);
     font-size: 9px;
     line-height: 1;
   }
@@ -245,7 +396,7 @@
   .section-label {
     font-size: 11px;
     font-weight: 600;
-    color: var(--red);
+    color: var(--nev-accent-text);
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 8px;
@@ -255,7 +406,7 @@
     font-size: clamp(1.8rem, 3.2vw, 2.5rem);
     font-weight: 800;
     letter-spacing: -0.03em;
-    color: #fff;
+    color: var(--nev-ink);
     margin: 0;
   }
 
@@ -278,7 +429,7 @@
   }
 
   .member-card {
-    background: #06070a;
+    background: var(--nev-bg);
     border-right: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     padding: 36px 28px;
@@ -293,39 +444,24 @@
   }
 
   /* RED ACCENT LINE ON LEFT BORDER UPON HOVER */
-  .member-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2.5px;
-    height: 0;
-    background: #FF0033;
-    box-shadow: 0 0 10px rgba(255, 0, 51, 0.7);
-    transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 5;
-  }
 
   .member-card:hover {
-    background: #0d0e14;
+    background: var(--nev-surface);
   }
 
-  .member-card:hover::before {
-    height: 100%;
-  }
 
   .member-circle-wrap {
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--nev-surface);
     overflow: hidden;
     margin: 0 0 24px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
     position: relative;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 24px rgb(var(--nev-shadow-rgb) / 0.072);
     flex-shrink: 0;
   }
 
@@ -345,7 +481,7 @@
   .member-initials-fallback {
     width: 100%;
     height: 100%;
-    background: #ffffff;
+    background: var(--nev-surface);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -359,10 +495,10 @@
   }
 
   .member-initials-text {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--nev-font);
     font-size: 38px;
     font-weight: 800;
-    color: #0b0c10;
+    color: var(--nev-ink);
     letter-spacing: -0.04em;
     line-height: 1;
     display: flex;
@@ -370,7 +506,7 @@
   }
 
   .member-initials-text .dot {
-    color: #FF0033;
+    color: var(--nev-accent);
     font-size: 42px;
     line-height: 0;
     margin-left: 2px;
@@ -379,7 +515,7 @@
   .member-name {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--nev-ink);
     margin-bottom: 6px;
     line-height: 1.3;
     letter-spacing: -0.01em;
@@ -393,25 +529,11 @@
     line-height: 1.4;
   }
 
-  .member-status {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    color: #00FF66;
-    border: 1px solid rgba(0, 255, 102, 0.35);
-    background: rgba(0, 255, 102, 0.04);
-    padding: 4px 10px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    margin-top: auto;
-  }
-
   /* STATS ROW */
   .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--red);
+    border-top: 1px solid var(--nev-line-strong);
     border-bottom: 1px solid var(--border);
   }
 
@@ -426,25 +548,7 @@
   .stat-item:last-child { border-right: none; }
   .stat-item:hover { background: var(--bg2); }
 
-  .stat-item::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 0; height: 2px;
-    background: var(--red);
-    transition: width 0.35s ease;
-  }
 
-  .stat-item:hover::after { width: 100%; }
-
-  .stat-number {
-    font-size: clamp(1.65rem, 2.4vw, 2.15rem);
-    font-weight: 700;
-    color: var(--red);
-    line-height: 1.2;
-    margin-bottom: 8px;
-    letter-spacing: -0.4px;
-  }
 
   .stat-label {
     font-size: 11px;
@@ -488,8 +592,9 @@
 
   .resp-num {
     font-size: 12px;
-    font-weight: 700;
-    color: var(--red);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--nev-muted);
     min-width: 24px;
     padding-top: 2px;
   }
@@ -520,26 +625,26 @@
   }
 
   .tool-card {
-    background: #06070a;
+    background: var(--nev-bg);
     padding: 24px;
     transition: background 0.2s;
   }
 
-  .tool-card:hover { background: #0e0f16; }
+  .tool-card:hover { background: var(--nev-surface); }
 
   .tool-icon {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--red);
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--nev-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
   }
 
   .tool-name {
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 6px;
-    color: #fff;
+    color: var(--nev-ink);
   }
 
   .tool-desc {
@@ -555,29 +660,6 @@
     align-items: center;
   }
 
-  .back-nav-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    color: #a0a5b5;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .back-nav-btn:hover {
-    color: #ffffff;
-    background: rgba(255, 0, 51, 0.12);
-    border-color: rgba(255, 0, 51, 0.45);
-    transform: translateX(-3px);
-  }
 
   .back-nav-btn svg {
     width: 14px;
@@ -622,7 +704,7 @@
   }
 
   .footer-top-btn:hover {
-    color: #ffffff;
+    color: var(--nev-ink);
   }
 
   /* RESPONSIVE */
@@ -701,10 +783,6 @@
     .hero-tags {
       gap: 6px;
     }
-    .tag {
-      font-size: 10px;
-      padding: 4px 10px;
-    }
     .hero-top-nav {
       margin-bottom: 24px;
     }
@@ -714,244 +792,4 @@
     }
   }
 </style>
-</head>
-<body>
-
-<div class="cyber-grid-overlay"></div>
-
-<div class="page-container">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-top-nav">
-      <a href="{{ url('/#divisions') }}" class="back-nav-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        <span>KEMBALI KE DIVISI</span>
-      </a>
-    </div>
-    <div class="hero-label">DETAIL DIVISI — INFRASTRUKTUR SISTEM</div>
-    <h1 class="hero-title">SYS<span>ADMIN</span></h1>
-    <p class="hero-desc">
-      Mengelola dan memelihara infrastruktur server, sistem operasi, serta layanan jaringan untuk memastikan sistem beroperasi optimal 24/7. Mulai dari provisioning, otomasi, hingga pemantauan performa tinggi.
-    </p>
-    <div class="hero-tags">
-      <span class="tag">Linux</span>
-      <span class="tag">Windows Server</span>
-      <span class="tag">Otomasi</span>
-      <span class="tag">Jaringan</span>
-      <span class="tag">DevOps</span>
-    </div>
-  </section>
-
-  <!-- SYSTEM STATUS TICKER -->
-  <div class="ticker-wrap">
-    <div class="ticker-label">SYSTEM STATUS</div>
-    <div class="ticker-viewport">
-      <div class="ticker-track">
-        <span class="ticker-item">PROXMOX VE HYPERVISOR — CLUSTER UPTIME 99.99%</span>
-        <span class="ticker-item">DOCKER SWARM SERVICES — 32/32 CONTAINERS HEALTHY</span>
-        <span class="ticker-item">KUBERNETES CONTROL PLANE — ALL NODES READY</span>
-        <span class="ticker-item">ZFS STORAGE POOL — SCRUB COMPLETED 0 ERRORS</span>
-        <span class="ticker-item">ANSIBLE AUTOMATION PLAYBOOK — 0 FAILED TASKS</span>
-        <span class="ticker-item">NGINX EDGE REVERSE PROXY — HTTP/2 200 OK</span>
-        <span class="ticker-item">DATABASE REPLICATION LAG — 0.00 SECONDS NOMINAL</span>
-        <span class="ticker-item">AUTOMATED OFF-SITE BACKUP — SNAPSHOT VERIFIED</span>
-        <!-- duplicated for seamless loop -->
-        <span class="ticker-item">PROXMOX VE HYPERVISOR — CLUSTER UPTIME 99.99%</span>
-        <span class="ticker-item">DOCKER SWARM SERVICES — 32/32 CONTAINERS HEALTHY</span>
-        <span class="ticker-item">KUBERNETES CONTROL PLANE — ALL NODES READY</span>
-        <span class="ticker-item">ZFS STORAGE POOL — SCRUB COMPLETED 0 ERRORS</span>
-        <span class="ticker-item">ANSIBLE AUTOMATION PLAYBOOK — 0 FAILED TASKS</span>
-        <span class="ticker-item">NGINX EDGE REVERSE PROXY — HTTP/2 200 OK</span>
-        <span class="ticker-item">DATABASE REPLICATION LAG — 0.00 SECONDS NOMINAL</span>
-        <span class="ticker-item">AUTOMATED OFF-SITE BACKUP — SNAPSHOT VERIFIED</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- TEAM SECTION (PERSIS DENGAN REFERENSI DESAIN) -->
-  <section class="team-section">
-    <div class="team-header">
-      <div>
-        <div class="section-label">TALENTA DIVISI</div>
-        <h2 class="section-title">Anggota Tim</h2>
-      </div>
-      <div class="team-count">{{ ($totalAnggota ?? 0) > 0 ? $totalAnggota : 4 }} ANGGOTA AKTIF</div>
-    </div>
-
-    @php
-      $dummyPhotos = [
-        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=360&auto=format&fit=crop&q=80',
-        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=360&auto=format&fit=crop&q=80',
-        'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=360&auto=format&fit=crop&q=80',
-        'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=360&auto=format&fit=crop&q=80',
-      ];
-      $sampleMembers = [
-        ['nama' => 'M. Abdad Mubarok', 'jurusan' => 'Teknik Informatika'],
-        ['nama' => 'Muhammad Abdul Rasyid', 'jurusan' => 'S1 Teknik Biomedis'],
-        ['nama' => 'Bagas Wahyu Dwi Utomo', 'jurusan' => 'S1 Teknik Telekomunikasi'],
-        ['nama' => 'Raditya Rizki Adi Putra', 'jurusan' => 'S1 Teknik Telekomunikasi'],
-      ];
-
-      $formatMemberName = function($name) {
-        $name = preg_replace('/([A-Za-z]\.)([A-Za-z])/', '$1 $2', $name);
-        return ucwords(strtolower(trim($name)));
-      };
-    @endphp
-
-    <div class="team-grid">
-      @if (isset($anggota) && $anggota->count() > 0)
-        @foreach ($anggota as $item)
-          <div class="member-card">
-            <div class="member-circle-wrap">
-              @if ($item->foto)
-                <img src="{{ Storage::disk('s3')->url($item->foto) }}"
-                     alt="{{ $item->nama }}"
-                     class="member-avatar-img"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="member-initials-fallback" style="display: none;">
-                  <span class="member-initials-text">{{ strtoupper(substr($item->nama, 0, 2)) }}<span class="dot">.</span></span>
-                </div>
-              @else
-                <div class="member-initials-fallback">
-                  <span class="member-initials-text">{{ strtoupper(substr($item->nama, 0, 2)) }}<span class="dot">.</span></span>
-                </div>
-              @endif
-            </div>
-
-            <div class="member-name">{{ $formatMemberName($item->nama) }}</div>
-            <div class="member-role">{{ $item->jurusan }}</div>
-            <span class="member-status">ACTIVE</span>
-          </div>
-        @endforeach
-      @else
-        @foreach ($sampleMembers as $sm)
-          <div class="member-card">
-            <div class="member-circle-wrap">
-              <div class="member-initials-fallback">
-                <span class="member-initials-text">{{ strtoupper(substr($sm['nama'], 0, 2)) }}<span class="dot">.</span></span>
-              </div>
-            </div>
-
-            <div class="member-name">{{ $formatMemberName($sm['nama']) }}</div>
-            <div class="member-role">{{ $sm['jurusan'] }}</div>
-            <span class="member-status">ACTIVE</span>
-          </div>
-        @endforeach
-      @endif
-    </div>
-  </section>
-
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat-item">
-      <div class="stat-number">{{ ($totalAnggota ?? 0) > 0 ? $totalAnggota : 4 }}</div>
-      <div class="stat-label">Anggota Aktif</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">99.9%</div>
-      <div class="stat-label">Target Uptime</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">47</div>
-      <div class="stat-label">Server Dikelola</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">24/7</div>
-      <div class="stat-label">Monitoring Sistem</div>
-    </div>
-  </div>
-
-  <!-- CONTENT GRID -->
-  <div class="content-grid">
-    <!-- RESPONSIBILITIES -->
-    <div class="content-left">
-      <div class="section-label">TANGGUNG JAWAB &amp; PERAN</div>
-      <h2 class="section-title">Fokus Utama Divisi</h2>
-      <ul class="resp-list">
-        <li class="resp-item">
-          <span class="resp-num">01</span>
-          <span class="resp-text">
-            <strong>Penyediaan &amp; Konfigurasi Server</strong>
-            Menyiapkan dan mengonfigurasi server baru, dari bare-metal hingga virtual machine (VM), termasuk hardening keamanan dan optimasi performa.
-          </span>
-        </li>
-        <li class="resp-item">
-          <span class="resp-num">02</span>
-          <span class="resp-text">
-            <strong>Manajemen Jaringan &amp; Layanan</strong>
-            Mengelola infrastruktur jaringan internal, routing, firewall, dan VPN untuk konektivitas yang aman dan stabil.
-          </span>
-        </li>
-        <li class="resp-item">
-          <span class="resp-num">03</span>
-          <span class="resp-text">
-            <strong>Monitoring &amp; Deteksi Dini</strong>
-            Menerapkan sistem pemantauan real-time dengan Nagios, Grafana, dan alerting otomatis untuk deteksi kendala lebih cepat.
-          </span>
-        </li>
-        <li class="resp-item">
-          <span class="resp-num">04</span>
-          <span class="resp-text">
-            <strong>Cadangan Data &amp; Pemulihan</strong>
-            Strategi pencadangan berkala terstruktur dan prosedur pemulihan bencana untuk menjamin keberlanjutan operasional.
-          </span>
-        </li>
-        <li class="resp-item">
-          <span class="resp-num">05</span>
-          <span class="resp-text">
-            <strong>Otomasi &amp; Scripting</strong>
-            Mengotomatiskan tugas operasional rutin menggunakan Ansible, Bash, dan Python demi efisiensi tinggi.
-          </span>
-        </li>
-      </ul>
-    </div>
-
-    <!-- TOOLS & TECH STACK -->
-    <div class="content-right">
-      <div class="section-label">ALAT &amp; TEKNOLOGI</div>
-      <h2 class="section-title">Tech Stack Unggulan</h2>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <div class="tool-icon">INFRASTRUKTUR</div>
-          <div class="tool-name">Proxmox VE</div>
-          <div class="tool-desc">Platform virtualisasi enterprise untuk mengelola VM dan container berbasis KVM serta LXC.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">OTOMASI</div>
-          <div class="tool-name">Ansible</div>
-          <div class="tool-desc">Manajemen konfigurasi dan otomasi deployment yang konsisten serta terstruktur.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">MONITORING</div>
-          <div class="tool-name">Nagios</div>
-          <div class="tool-desc">Pemantauan infrastruktur menyeluruh dengan notifikasi real-time dan dashboard komprehensif.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">SISTEM OPERASI</div>
-          <div class="tool-name">Linux</div>
-          <div class="tool-desc">Lingkungan OS utama — Ubuntu, Debian, dan RHEL untuk berbagai beban kerja server produksi.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">CONTAINER</div>
-          <div class="tool-name">Docker</div>
-          <div class="tool-desc">Kontainerisasi untuk deployment aplikasi yang portabel, terisolasi, dan mudah diskalakan.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">ENTERPRISE</div>
-          <div class="tool-name">Windows Server</div>
-          <div class="tool-desc">Active Directory, DNS, DHCP, dan manajemen user terpusat di lingkungan Windows Server.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-
-</div>
-
-<!-- UNIVERSAL FOOTER -->
-@include('pages.footer.conten')
-
-</body>
-</html>
+@endpush

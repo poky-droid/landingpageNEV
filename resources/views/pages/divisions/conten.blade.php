@@ -2,23 +2,23 @@
   <div class="top-row">
     <!-- JUDUL SECTION: DIVISI RISET (PUTIH & AKSEN MERAH SENADA DENGAN APA ITU NEV) -->
     <div class="division-header-wrap">
-      <div class="division-tag-pill">FOKUS RISET</div>
-      <h2 class="division-title">Divisi <span class="title-accent">Riset</span></h2>
+      <div class="division-tag-pill">RESEARCH FOCUS</div>
+      <h2 class="division-title">Research <span class="nev-wipe">Divisions</span></h2>
     </div>
 
     <!-- KONTEN UTAMA: HEADLINE & STATS SEJAJAR LURUS KESAMPING -->
     <div class="headline-stats-row">
       <div class="headline-col">
-        <h3 class="headline">Eksplorasi 3 Bidang Utama <span>Teknologi Digital</span></h3>
-        <p class="top-desc">Tiga unit riset spesialis yang saling terhubung dalam menjaga, mengkoneksikan, dan mengelola infrastruktur modern.</p>
+        <h3 class="headline">Exploring 3 Core Areas of <span>Digital Technology</span></h3>
+        <p class="top-desc">Three specialized research units that work together to secure, connect, and manage modern infrastructure.</p>
       </div>
 
       <div class="stats-row">
-        <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Divisi Riset</div></div>
+        <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Research Divisions</div></div>
         <div class="divider"></div>
-        <div class="stat-box"><div class="stat-num">{{ max(20, (int)($totalAnggota ?? 0)) }}+</div><div class="stat-lbl">Anggota Aktif</div></div>
+        <div class="stat-box"><div class="stat-num">{{ $totalAnggota ?? 0 }}</div><div class="stat-lbl">Active Members</div></div>
         <div class="divider"></div>
-        <div class="stat-box"><div class="stat-num">100%</div><div class="stat-lbl">Kolaboratif</div></div>
+        <div class="stat-box"><div class="stat-num">100%</div><div class="stat-lbl">Collaborative</div></div>
       </div>
     </div>
   </div>
@@ -29,77 +29,77 @@
 
     <!-- DIVISI 1 -->
     <div class="division-item" data-index="0">
-      <span class="num">01</span>
+      <span class="num nev-num">01</span>
       <h1>Sysadmin</h1>
       <div class="tags">
-        <span class="tag">Linux</span>
-        <span class="tag">Windows Server</span>
-        <span class="tag">Automation</span>
+        <span class="nev-tag">Linux</span>
+        <span class="nev-tag">Windows Server</span>
+        <span class="nev-tag">Automation</span>
       </div>
       <span class="arrow">→</span>
     </div>
     <div class="detail-panel" id="detail-0">
       <div class="detail-inner">
-        <p class="detail-desc">Mengelola dan memelihara infrastruktur server, sistem operasi, serta layanan jaringan agar seluruh ekosistem komputasi berjalan lancar 24/7. Mulai dari konfigurasi, otomatisasi, hingga pemantauan performa dan ketersediaan sistem.</p>
+        <p class="detail-desc">Manages and maintains server infrastructure, operating systems, and network services so the entire computing ecosystem runs smoothly 24/7. From configuration and automation to performance and availability monitoring.</p>
         <div class="detail-meta">
-          <div class="meta-item"><span class="meta-label">Bidang Fokus</span><span class="meta-value">Server & Infrastruktur Cloud</span></div>
-          <div class="meta-item"><span class="meta-label">Teknologi Utama</span><span class="meta-value">Ansible, Nagios, Proxmox</span></div>
-          <div class="meta-item"><span class="meta-label">Total Anggota</span><span class="meta-value">{{ ($totalSysadminMembers ?? 0) >= 4 ? $totalSysadminMembers : 4 }} Anggota</span></div>
+          <div class="meta-item"><span class="meta-label">Focus Area</span><span class="meta-value">Servers & Cloud Infrastructure</span></div>
+          <div class="meta-item"><span class="meta-label">Core Technologies</span><span class="meta-value">Ansible, Nagios, Proxmox</span></div>
+          <div class="meta-item"><span class="meta-label">Total Members</span><span class="meta-value">{{ $totalSysadminMembers ?? 0 }} Members</span></div>
         </div>
       </div>
     </div>
     <div class="see-more-wrap" id="see-more-0">
-      <a href="/Sysadmin" class="see-more-btn">Lihat Detail Divisi <span>↗</span></a>
+      <a href="/Sysadmin" class="nev-btn nev-btn-secondary nev-btn-sm">View division details</a>
     </div>
 
     <!-- DIVISI 2 -->
     <div class="division-item" data-index="1">
-      <span class="num">02</span>
+      <span class="num nev-num">02</span>
       <h1>Cyber Security</h1>
       <div class="tags">
-        <span class="tag">Penetration Testing</span>
-        <span class="tag">OSINT</span>
-        <span class="tag">Forensics</span>
+        <span class="nev-tag">Penetration Testing</span>
+        <span class="nev-tag">OSINT</span>
+        <span class="nev-tag">Forensics</span>
       </div>
       <span class="arrow">→</span>
     </div>
     <div class="detail-panel" id="detail-1">
       <div class="detail-inner">
-        <p class="detail-desc">Melindungi aset dan infrastruktur digital dari ancaman siber melalui analisis kerentanan, ethical hacking, audit keamanan berkala, serta penanganan insiden untuk menjaga integritas dan ketahanan sistem.</p>
+        <p class="detail-desc">Protects digital assets and infrastructure from cyber threats through vulnerability analysis, ethical hacking, periodic security audits, and incident handling to preserve system integrity and resilience.</p>
         <div class="detail-meta">
-          <div class="meta-item"><span class="meta-label">Bidang Fokus</span><span class="meta-value">Keamanan Ofensif & Defensif</span></div>
-          <div class="meta-item"><span class="meta-label">Teknologi Utama</span><span class="meta-value">Burp Suite, Metasploit, Wireshark</span></div>
-          <div class="meta-item"><span class="meta-label">Total Anggota</span><span class="meta-value">{{ ($totalCybersecurityMembers ?? 0) >= 8 ? $totalCybersecurityMembers : 8 }} Anggota</span></div>
+          <div class="meta-item"><span class="meta-label">Focus Area</span><span class="meta-value">Offensive & Defensive Security</span></div>
+          <div class="meta-item"><span class="meta-label">Core Technologies</span><span class="meta-value">Burp Suite, Metasploit, Wireshark</span></div>
+          <div class="meta-item"><span class="meta-label">Total Members</span><span class="meta-value">{{ $totalCybersecurityMembers ?? 0 }} Members</span></div>
         </div>
       </div>
     </div>
     <div class="see-more-wrap" id="see-more-1">
-      <a href="/Cyber-Security" class="see-more-btn">Lihat Detail Divisi <span>↗</span></a>
+      <a href="/Cyber-Security" class="nev-btn nev-btn-secondary nev-btn-sm">View division details</a>
     </div>
 
     <!-- DIVISI 3 -->
     <div class="division-item" data-index="2">
-      <span class="num">03</span>
+      <span class="num nev-num">03</span>
       <h1>Network</h1>
       <div class="tags">
-        <span class="tag">Routing</span>
-        <span class="tag">Firewall</span>
-        <span class="tag">VPN</span>
+        <span class="nev-tag">Routing</span>
+        <span class="nev-tag">Firewall</span>
+        <span class="nev-tag">VPN</span>
       </div>
       <span class="arrow">→</span>
     </div>
     <div class="detail-panel" id="detail-2">
       <div class="detail-inner">
-        <p class="detail-desc">Merancang dan mengoptimalkan arsitektur jaringan yang andal, berkecepatan tinggi, dan aman. Mulai dari konfigurasi router & switch enterprise hingga penerapan protokol keamanan jaringan modern.</p>
+        <p class="detail-desc">Designs and optimizes reliable, high-speed, and secure network architectures. From enterprise router &amp; switch configuration to modern network security protocols.</p>
         <div class="detail-meta">
-          <div class="meta-item"><span class="meta-label">Bidang Fokus</span><span class="meta-value">Arsitektur & Konektivitas Jaringan</span></div>
-          <div class="meta-item"><span class="meta-label">Teknologi Utama</span><span class="meta-value">Cisco, pfSense, GNS3</span></div>
-          <div class="meta-item"><span class="meta-label">Total Anggota</span><span class="meta-value">{{ ($totalNetworkingMembers ?? 0) >= 10 ? $totalNetworkingMembers : 10 }} Anggota</span></div>
+          <div class="meta-item"><span class="meta-label">Focus Area</span><span class="meta-value">Network Architecture & Connectivity</span></div>
+          <div class="meta-item"><span class="meta-label">Core Technologies</span><span class="meta-value">Cisco, pfSense, GNS3</span></div>
+          <div class="meta-item"><span class="meta-label">Total Members</span><span class="meta-value">{{ $totalNetworkingMembers ?? 0 }} Members</span></div>
         </div>
       </div>
     </div>
     <div class="see-more-wrap" id="see-more-2">
-      <a href="/Network" class="see-more-btn">Lihat Detail Divisi <span>↗</span></a>
+      <a href="/Network" class="nev-btn nev-btn-secondary nev-btn-sm">View division details</a>
     </div>
 </br>
 
@@ -139,12 +139,12 @@
 
   .wrap {
     background: transparent;
-    color: #fff;
+    color: var(--nev-ink);
     padding: 50px 16px 85px;
     max-width: 1180px;
     width: 100%;
     margin: 0 auto;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--nev-font);
     position: relative;
     z-index: 2;
   }
@@ -172,7 +172,7 @@
     transform: translateX(-50%);
     width: 440px;
     height: 160px;
-    background: radial-gradient(circle, rgba(255, 0, 51, 0.2) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 49, 49, 0.2) 0%, transparent 70%);
     filter: blur(45px);
     pointer-events: none;
     z-index: 0;
@@ -184,7 +184,7 @@
     font-weight: 600;
     letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--nev-ink-2);
     margin-bottom: 14px;
     position: relative;
     z-index: 1;
@@ -193,7 +193,7 @@
   .division-title {
     font-size: clamp(1.65rem, 2.4vw, 2.15rem);
     font-weight: 700;
-    color: #ffffff;
+    color: var(--nev-ink);
     line-height: 1.2;
     letter-spacing: -0.4px;
     margin: 0;
@@ -201,8 +201,8 @@
   }
 
   .division-title .title-accent {
-    color: #FF0033;
-    text-shadow: 0 0 24px rgba(255, 0, 51, 0.45);
+    color: var(--nev-ink);
+    text-shadow: none;
   }
 
   .headline-stats-row {
@@ -222,17 +222,17 @@
     font-size: clamp(1.22rem, 1.6vw, 1.48rem);
     font-weight: 700;
     line-height: 1.35;
-    color: #eee;
+    color: var(--nev-ink);
     margin-bottom: 12px;
     letter-spacing: -0.3px;
   }
   .headline span {
-    color: #FF0033;
-    text-shadow: 0 0 20px rgba(255, 0, 51, 0.4);
+    color: var(--nev-accent);
+    text-shadow: none;
   }
 
   .top-desc {
-    color: rgba(255, 255, 255, 0.62);
+    color: var(--nev-ink-2);
     font-size: 14px;
     line-height: 1.7;
     max-width: 480px;
@@ -251,14 +251,14 @@
   .stat-num {
     font-size: 2.1rem;
     font-weight: 800;
-    color: #FF0033;
-    text-shadow: 0 0 16px rgba(255, 0, 51, 0.4);
+    color: var(--nev-ink);
+    text-shadow: none;
     line-height: 1;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
   }
   .stat-lbl {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--nev-ink-2);
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-top: 6px;
@@ -267,13 +267,13 @@
   .divider {
     width: 1px;
     height: 44px;
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--nev-surface-2);
   }
 
   /* HR */
   hr.line {
     border: none;
-    border-top: 1px solid #1a1a1a;
+    border-top: 1px solid var(--nev-line);
     margin: 0 0 10px;
   }
 
@@ -285,28 +285,23 @@
     justify-content: space-between;
     align-items: center;
     padding: 28px 0;
-    border-bottom: 1px solid #111;
+    border-bottom: 1px solid var(--nev-line);
     cursor: pointer;
     transition: 0.3s;
     gap: 12px;
   }
 
   .division-item .num {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: #444;
-    letter-spacing: 1px;
     min-width: 36px;
     flex-shrink: 0;
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+    transition: color 0.2s ease;
   }
 
   .division-item h1 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--nev-font);
     font-size: clamp(1.45rem, 2.2vw, 1.95rem);
     font-weight: 700;
-    color: #bbb;
+    color: var(--nev-ink-2);
     letter-spacing: -0.3px;
     line-height: 1.25;
     transition: color 0.3s ease, text-shadow 0.3s ease;
@@ -324,52 +319,42 @@
     max-width: 300px;
   }
 
-  .tag {
-    font-size: 11px;
-    color: #444;
-    border: 1px solid #222;
-    padding: 4px 12px;
-    border-radius: 20px;
-    transition: 0.3s;
-    white-space: nowrap;
-  }
-
   .arrow {
     font-size: 1.4rem;
-    color: #333;
+    color: var(--nev-ink);
     transition: 0.3s;
     flex-shrink: 0;
   }
 
   .division-item:hover .num,
   .division-item.active .num {
-    color: #FF0033;
-    text-shadow: 0 0 20px rgba(255, 0, 51, 0.45);
+    color: var(--nev-ink);
+    text-shadow: none;
   }
 
   .division-item:hover h1 {
-    color: #FF0033;
-    text-shadow: 0 0 30px rgba(255, 0, 51, 0.4);
+    color: var(--nev-ink);
+    text-shadow: none;
   }
   .division-item:hover .arrow {
-    color: #FF0033;
+    color: var(--nev-ink);
     transform: translateX(8px);
   }
   .division-item:hover .tag {
-    border-color: rgba(255, 0, 51, 0.3);
-    color: #888;
+    border-color: var(--nev-line-strong);
+    color: var(--nev-muted);
   }
 
   .division-item.active h1 {
-    color: #FF0033;
-    text-shadow: 0 0 30px rgba(255, 0, 51, 0.4);
+    color: var(--nev-ink);
+    text-shadow: none;
   }
   .division-item.active .arrow {
-    color: #FF0033;
+    color: var(--nev-ink);
   }
   .division-item.active .tag {
-    border-color: rgba(255, 0, 51, 0.35);
-    color: #aaa;
+    border-color: var(--nev-line-strong);
+    color: var(--nev-muted);
   }
 
   /* DETAIL PANEL */
@@ -392,7 +377,7 @@
   }
 
   .detail-desc {
-    color: #666;
+    color: var(--nev-muted);
     font-size: 14px;
     line-height: 1.8;
     max-width: 420px;
@@ -407,11 +392,11 @@
   .meta-item { display: flex; flex-direction: column; gap: 2px; }
   .meta-label {
     font-size: 10px;
-    color: #333;
+    color: var(--nev-ink);
     text-transform: uppercase;
     letter-spacing: 1px;
   }
-  .meta-value { font-size: 13px; color: #aaa; }
+  .meta-value { font-size: 13px; color: var(--nev-muted); }
 
   /* SEE MORE */
   .see-more-wrap {
@@ -419,39 +404,12 @@
     max-height: 0;
     opacity: 0;
     transition: max-height 0.4s ease, opacity 0.3s;
-    border-bottom: 1px solid #111;
+    border-bottom: 1px solid var(--nev-line);
   }
+  .see-more-wrap .nev-btn { margin: 12px 0 12px 48px; }
   .see-more-wrap.open {
-    max-height: 60px;
+    max-height: 72px;
     opacity: 1;
-  }
-  .see-more-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #FF0033;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 14px 0 14px 48px;
-    transition: color 0.25s ease, text-shadow 0.25s ease;
-  }
-  .see-more-btn span {
-    transition: transform 0.25s ease, color 0.25s ease;
-    display: inline-block;
-    color: inherit;
-  }
-  .see-more-btn:hover,
-  .see-more-btn:focus {
-    color: #ffffff !important;
-    text-decoration: none;
-    text-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
-  }
-  .see-more-btn:hover span,
-  .see-more-btn:focus span {
-    transform: translate(4px, -4px);
-    color: #ffffff !important;
   }
 
   /* BOTTOM ROW */
@@ -461,28 +419,11 @@
     align-items: center;
     margin-top: 50px;
     padding-top: 30px;
-    border-top: 1px solid #111;
+    border-top: 1px solid var(--nev-line);
     gap: 20px;
   }
-  .cta-text { color: #555; font-size: 13px; }
-  .cta-text span { color: #FF0033; }
-
-  .join-btn {
-    background: transparent;
-    border: 1px solid #FF0033;
-    color: #FF0033;
-    padding: 12px 28px;
-    font-size: 13px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: 0.3s;
-    text-transform: uppercase;
-    flex-shrink: 0;
-  }
-  .join-btn:hover {
-    background: #FF0033;
-    color: #000;
-  }
+  .cta-text { color: var(--nev-ink-2); font-size: 13px; }
+  .cta-text span { color: var(--nev-accent-text); }
 
   /* TABLET */
   @media (max-width: 768px) {
@@ -549,13 +490,10 @@
     }
     .meta-item { min-width: 120px; }
 
-    .see-more-btn { padding: 14px 0; }
-
     .bottom-row {
       flex-direction: column;
       align-items: flex-start;
       gap: 16px;
     }
-    .join-btn { width: 100%; text-align: center; }
   }
 </style>

@@ -1,5 +1,7 @@
 @extends('pages.layout.master')
 
+@section('title', $paper['title'])
+
 @section('content')
 
 <!-- CYBER GRID OVERLAY (PERSIS MENU NEWS & MODULES) -->
@@ -15,7 +17,7 @@
                     <line x1="19" y1="12" x2="5" y2="12"></line>
                     <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
-                <span>Kembali ke Halaman Publikasi</span>
+                <span>Back to Publications</span>
             </a>
         </nav>
 
@@ -26,14 +28,14 @@
             <div class="pub-detail-left">
 
                 <!-- 1. TOP HERO CARD: TITLE, AUTHORS, VENUE -->
-                <div class="pub-card pub-hero-detail-card">
+                <div class="pub-card nev-card pub-hero-detail-card">
                     
                     <!-- Badges Row -->
                     <div class="pub-badges-row">
-                        <span class="badge-type">{{ $paper['badge_type'] }}</span>
-                        <span class="badge-year">{{ $paper['year'] }}</span>
+                        <span class="nev-tag">{{ $paper['badge_type'] }}</span>
+                        <span class="nev-tag">{{ $paper['year'] }}</span>
                         @if($paper['peer_reviewed'])
-                        <span class="badge-peer">
+                        <span class="nev-tag">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
@@ -47,19 +49,19 @@
 
                     <!-- Authors Section -->
                     <div class="pub-authors-section">
-                        <span class="sec-label">PENULIS</span>
+                        <span class="sec-label">AUTHORS</span>
                         <div class="authors-pills-row">
-                            @foreach($paper['authors'] as $author)
-                            <div class="author-pill">
+                            @foreach(($paper['authors'] ?? []) as $author)
+                            <div class="nev-tag">
                                 <span class="author-name">{{ $author['name'] }}</span>
-                                <sup class="author-affil-sup">{{ $author['affil'] }}</sup>
+                                <sup class="author-affil-sup">{{ $author['affil'] ?? '' }}</sup>
                             </div>
                             @endforeach
                         </div>
 
                         <!-- Affiliations List -->
                         <div class="affiliations-list">
-                            @foreach($paper['affiliations'] as $idx => $affil)
+                            @foreach(($paper['affiliations'] ?? []) as $idx => $affil)
                             <p class="affil-item"><span class="affil-idx">{{ $idx }}.</span> {{ $affil }}</p>
                             @endforeach
                         </div>
@@ -77,19 +79,19 @@
                             </svg>
                         </div>
                         <div class="venue-content">
-                            <span class="venue-label">DITERBITKAN DALAM</span>
+                            <span class="venue-label">PUBLISHED IN</span>
                             <h3 class="venue-title">{{ $paper['venue']['name'] }}</h3>
                             <p class="venue-issn">{{ $paper['venue']['issn'] }}</p>
                             
                             <div class="venue-meta-footer">
-                                <span class="meta-tag meta-tag-loc">
+                                <span class="nev-tag">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                                         <circle cx="12" cy="10" r="3"></circle>
                                     </svg>
                                     {{ $paper['venue']['location'] }}
                                 </span>
-                                <span class="meta-tag meta-tag-date">
+                                <span class="nev-tag">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                                         <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -105,7 +107,7 @@
                 </div>
 
                 <!-- 2. CONTENT TABS CARD (Ringkasan & Abstrak, Kontribusi Penulis, Referensi) -->
-                <div class="pub-card pub-tabs-card">
+                <div class="pub-card nev-card pub-tabs-card">
 
                     <!-- Tab Header Buttons -->
                     <div class="pub-tab-nav" role="tablist">
@@ -116,14 +118,14 @@
                             Kontribusi Penulis
                         </button>
                         <button type="button" class="tab-btn" data-tab="tab-references" role="tab" aria-selected="false">
-                            Referensi ({{ count($paper['references']) }})
+                            Referensi ({{ count($paper['references'] ?? []) }})
                         </button>
                     </div>
 
                     <!-- TAB PANE 1: RINGKASAN & ABSTRAK -->
                     <div class="tab-content active" id="tab-overview" role="tabpanel">
                         <div class="abstract-section">
-                            <span class="sec-label">ABSTRAK</span>
+                            <span class="sec-label">ABSTRACT</span>
                             <p class="abstract-body">
                                 {{ $paper['abstract'] }}
                             </p>
@@ -131,10 +133,10 @@
 
                         <!-- Topik Riset & Kata Kunci -->
                         <div class="keywords-section">
-                            <span class="sec-label">TOPIK RISET &amp; KATA KUNCI</span>
+                            <span class="sec-label">RESEARCH TOPICS &amp; KEYWORDS</span>
                             <div class="keywords-pills-row">
-                                @foreach($paper['keywords'] as $kw)
-                                <span class="keyword-pill">{{ $kw }}</span>
+                                @foreach(($paper['keywords'] ?? []) as $kw)
+                                <span class="nev-tag">{{ $kw }}</span>
                                 @endforeach
                             </div>
                         </div>
@@ -149,9 +151,9 @@
                                 </svg>
                             </div>
                             <div class="notice-content">
-                                <h4 class="notice-title">Pemberitahuan Repositori</h4>
+                                <h4 class="notice-title">Repository Notice</h4>
                                 <p class="notice-desc">
-                                    Makalah ini telah terindeks dan diterbitkan dalam prosiding konferensi resmi. Distribusi pra-cetak (pre-print) dan akses terbuka dikelola sesuai kebijakan penerbit serta pedoman repositori IEEE / Lab NEV.
+                                    This paper has been indexed and published in the official conference proceedings. Pre-print distribution and open access are managed in accordance with the publisher's policy and the IEEE / NEV Lab repository guidelines.
                                 </p>
                             </div>
                         </div>
@@ -159,9 +161,9 @@
 
                     <!-- TAB PANE 2: KONTRIBUSI PENULIS -->
                     <div class="tab-content" id="tab-contribution" role="tabpanel" style="display: none;">
-                        <span class="sec-label">PERNYATAAN KONTRIBUSI PENULIS (CRediT)</span>
+                        <span class="sec-label">AUTHOR CONTRIBUTION STATEMENT (CRediT)</span>
                         <div class="contributions-list">
-                            @foreach($paper['contributions'] as $contrib)
+                            @foreach(($paper['contributions'] ?? []) as $contrib)
                             <div class="contrib-item">
                                 <div class="contrib-bullet">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -174,11 +176,11 @@
                         </div>
                     </div>
 
-                    <!-- TAB PANE 3: DAFTAR PUSTAKA -->
+                    <!-- TAB PANE 3: REFERENCES -->
                     <div class="tab-content" id="tab-references" role="tabpanel" style="display: none;">
-                        <span class="sec-label">DAFTAR PUSTAKA ({{ count($paper['references']) }})</span>
+                        <span class="sec-label">REFERENCES ({{ count($paper['references'] ?? []) }})</span>
                         <ol class="references-list">
-                            @foreach($paper['references'] as $ref)
+                            @foreach(($paper['references'] ?? []) as $ref)
                             <li class="ref-item">
                                 <span class="ref-text">{{ $ref }}</span>
                             </li>
@@ -192,7 +194,7 @@
 
             <!-- ================= RIGHT COLUMN (SIDEBAR) ================= -->
             <aside class="pub-detail-sidebar">
-                <div class="pub-card pub-sidebar-card">
+                <div class="pub-card nev-card pub-sidebar-card">
 
                     <!-- Sidebar Header -->
                     <div class="sidebar-header">
@@ -203,22 +205,31 @@
                                 <line x1="9" y1="21" x2="9" y2="9"></line>
                             </svg>
                         </div>
-                        <h2 class="sidebar-title">Akses &amp; Metadata</h2>
+                        <h2 class="sidebar-title">Access &amp; Metadata</h2>
                     </div>
 
                     <!-- Primary Action Button -->
-                    <a href="{{ $paper['doi_url'] }}" target="_blank" rel="noopener noreferrer" class="btn-primary-publisher">
-                        <span>Lihat di Situs Penerbit</span>
+                    @if($paper['doi_url'])
+                    <a href="{{ $paper['doi_url'] }}" target="_blank" rel="noopener noreferrer" class="nev-btn nev-btn-primary" style="width:100%;">
+                        <span>View on Publisher Site</span>
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="7" y1="17" x2="17" y2="7"></line>
                             <polyline points="7 7 17 7 17 17"></polyline>
                         </svg>
                     </a>
+                    @endif
 
+                    @if($paper->pdf_url)
+                    <a href="{{ $paper->pdf_url }}" target="_blank" rel="noopener" class="nev-btn nev-btn-secondary" style="margin-top:10px;width:100%;">
+                        <span>Download PDF</span>
+                    </a>
+                    @endif
+
+                    @if($paper['doi'])
                     <!-- DOI Record Row -->
                     <div class="doi-record-row">
-                        <span class="doi-label">Catatan DOI</span>
-                        <a href="{{ $paper['doi_url'] }}" target="_blank" rel="noopener noreferrer" class="doi-pill" title="Buka DOI">
+                        <span class="doi-label">DOI Record</span>
+                        <a href="{{ $paper['doi_url'] }}" target="_blank" rel="noopener noreferrer" class="nev-tag" title="Open DOI">
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 5px; flex-shrink: 0;">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -227,13 +238,14 @@
                             <span>{{ $paper['doi'] }}</span>
                         </a>
                     </div>
+                    @endif
 
                     <div class="sidebar-divider"></div>
 
                     <!-- Citation Header -->
                     <div class="citation-header-row">
-                        <span class="citation-title">FORMAT SITASI IEEE</span>
-                        <span class="citation-badge">Standar</span>
+                        <span class="citation-title">IEEE CITATION FORMAT</span>
+                        <span class="nev-tag">Standard</span>
                     </div>
 
                     <!-- Monospace Citation Box -->
@@ -242,12 +254,12 @@
                     </div>
 
                     <!-- Copy Citation Button -->
-                    <button type="button" class="btn-copy-citation" id="copyCitationBtn">
+                    <button type="button" class="nev-btn nev-btn-secondary nev-btn-sm btn-copy-citation" id="copyCitationBtn">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                         </svg>
-                        <span id="copyBtnText">Salin Sitasi</span>
+                        <span id="copyBtnText">Copy Citation</span>
                     </button>
 
                     <div class="sidebar-divider"></div>
@@ -255,23 +267,23 @@
                     <!-- Metadata Table (Key-Value) -->
                     <div class="metadata-table">
                         <div class="meta-row">
-                            <span class="meta-key">Tipe Dokumen</span>
+                            <span class="meta-key">Document Type</span>
                             <span class="meta-val">{{ $paper['document_type'] }}</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-key">Tahun Publikasi</span>
+                            <span class="meta-key">Publication Year</span>
                             <span class="meta-val meta-badge-year">{{ $paper['publication_year'] }}</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-key">Grup Riset</span>
+                            <span class="meta-key">Research Group</span>
                             <span class="meta-val val-group">{{ $paper['research_group'] }}</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-key">Lisensi / Akses</span>
+                            <span class="meta-key">License / Access</span>
                             <span class="meta-val val-license">{{ $paper['license'] }}</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-key">Telaah Sejawat</span>
+                            <span class="meta-key">Peer Review</span>
                             <span class="meta-val val-peer">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -280,7 +292,7 @@
                             </span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-key">Halaman</span>
+                            <span class="meta-key">Pages</span>
                             <span class="meta-val">{{ $paper['pages'] }}</span>
                         </div>
                     </div>
@@ -306,25 +318,25 @@
 body {
     min-height: 100vh;
     margin: 0;
-    background-color: #080808;
+    background-color: var(--nev-bg);
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgb(var(--nev-ink-rgb) / 0.033) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--nev-ink-rgb) / 0.033) 1px, transparent 1px);
     background-size: 66px 66px;
     background-attachment: fixed;
-    color: #fff;
+    color: var(--nev-ink);
     overflow-x: hidden;
     position: relative;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--nev-font);
 }
 
 .cyber-grid-overlay {
     position: fixed;
     inset: 0;
-    background-color: #080808;
+    background-color: var(--nev-bg);
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgb(var(--nev-ink-rgb) / 0.033) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--nev-ink-rgb) / 0.033) 1px, transparent 1px);
     background-size: 66px 66px;
     pointer-events: none;
     z-index: 0;
@@ -367,21 +379,21 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #94a3b8;
+    color: var(--nev-muted);
     text-decoration: none;
     font-size: 13.5px;
     font-weight: 500;
     transition: all 0.2s ease;
     padding: 6px 12px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--nev-surface);
+    border: 1px solid var(--nev-line);
 }
 
 .back-link:hover {
-    color: #ff3355;
-    border-color: rgba(255, 0, 51, 0.35);
-    background: rgba(255, 0, 51, 0.08);
+    color: var(--nev-accent-strong);
+    border-color: var(--nev-line-strong);
+    background: var(--nev-surface-2);
     transform: translateX(-2px);
 }
 
@@ -401,16 +413,6 @@ body {
     }
 }
 
-/* Base Card Style */
-.pub-card {
-    background: linear-gradient(180deg, #101017 0%, #0c0c12 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(12px);
-}
-
 /* =========================================================
    1. HERO CARD (LEFT TOP)
    ========================================================= */
@@ -427,46 +429,11 @@ body {
     margin-bottom: 18px;
 }
 
-.badge-type {
-    background: rgba(255, 0, 51, 0.12);
-    border: 1px solid rgba(255, 0, 51, 0.32);
-    color: #ff385c;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 4px 12px;
-    border-radius: 6px;
-    text-transform: uppercase;
-}
-
-.badge-year {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #e2e8f0;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
-}
-
-.badge-peer {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #cbd5e1;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
-}
-
 .pub-detail-title {
     font-size: 26px;
     line-height: 1.35;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--nev-ink);
     margin: 0 0 22px 0;
     letter-spacing: -0.015em;
 }
@@ -483,7 +450,7 @@ body {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #94a3b8;
+    color: var(--nev-muted);
     text-transform: uppercase;
     margin-bottom: 10px;
 }
@@ -495,28 +462,8 @@ body {
     margin-bottom: 14px;
 }
 
-.author-pill {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 3px;
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 500;
-    color: #f1f5f9;
-    transition: all 0.2s ease;
-}
-
-.author-pill:hover {
-    border-color: rgba(255, 0, 51, 0.35);
-    background: rgba(255, 0, 51, 0.08);
-    color: #ff3355;
-}
-
 .author-affil-sup {
-    color: #ff3355;
+    color: var(--nev-accent-strong);
     font-weight: 700;
     font-size: 10px;
     margin-left: 2px;
@@ -524,33 +471,33 @@ body {
 
 .affiliations-list {
     margin-top: 10px;
-    border-left: 2px solid rgba(255, 255, 255, 0.1);
+    border-left: 2px solid var(--nev-line);
     padding-left: 14px;
 }
 
 .affil-item {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--nev-muted);
     line-height: 1.5;
     margin: 4px 0;
 }
 
 .affil-idx {
-    color: #64748b;
+    color: var(--nev-muted);
     font-weight: 600;
 }
 
 /* Published in Box */
 .published-in-box {
     margin-top: 28px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(99, 102, 241, 0.04) 100%);
+    background: linear-gradient(135deg, rgb(var(--nev-ink-rgb) / 0.018) 0%, rgba(99, 102, 241, 0.04) 100%);
     border: 1px solid rgba(129, 140, 248, 0.2);
     border-radius: 12px;
     padding: 20px 22px;
     display: flex;
     gap: 18px;
     align-items: flex-start;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 1px 0 rgb(var(--nev-shadow-rgb) / 0.003);
 }
 
 .venue-icon-wrapper {
@@ -563,8 +510,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #a5b4fc;
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+    color: var(--nev-ink-2);
+    box-shadow: 0 4px 12px rgb(var(--nev-shadow-rgb) / 0.012);
 }
 
 .venue-content {
@@ -576,7 +523,7 @@ body {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #818cf8;
+    color: var(--nev-muted);
     text-transform: uppercase;
     margin-bottom: 4px;
 }
@@ -584,14 +531,14 @@ body {
 .venue-title {
     font-size: 15px;
     font-weight: 600;
-    color: #f8fafc;
+    color: var(--nev-ink);
     margin: 0 0 4px 0;
     line-height: 1.4;
 }
 
 .venue-issn {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--nev-muted);
     margin: 0 0 12px 0;
 }
 
@@ -599,28 +546,6 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-}
-
-.meta-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    padding: 4px 11px;
-    border-radius: 6px;
-    font-weight: 500;
-}
-
-.meta-tag.meta-tag-loc,
-.meta-tag.meta-tag-date {
-    color: #cbd5e1;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.meta-tag.meta-tag-loc svg,
-.meta-tag.meta-tag-date svg {
-    color: #ff3355;
 }
 
 /* =========================================================
@@ -632,8 +557,8 @@ body {
 
 .pub-tab-nav {
     display: flex;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(13, 13, 18, 0.7);
+    border-bottom: 1px solid var(--nev-line);
+    background: rgb(var(--nev-ink-rgb) / 0.084);
     padding: 0 24px;
     gap: 8px;
     overflow-x: auto;
@@ -643,7 +568,7 @@ body {
     background: transparent;
     border: none;
     border-bottom: 2px solid transparent;
-    color: #94a3b8;
+    color: var(--nev-muted);
     font-size: 13.5px;
     font-weight: 600;
     padding: 16px 16px 14px 16px;
@@ -653,13 +578,13 @@ body {
 }
 
 .tab-btn:hover {
-    color: #f8fafc;
+    color: var(--nev-ink);
 }
 
 .tab-btn.active {
-    color: #ffffff;
-    border-bottom-color: #ff0033;
-    background: linear-gradient(180deg, transparent 0%, rgba(255, 0, 51, 0.08) 100%);
+    color: var(--nev-ink);
+    border-bottom-color: var(--nev-line-strong);
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 49, 49, 0.08) 100%);
 }
 
 .tab-content {
@@ -676,7 +601,7 @@ body {
 .abstract-body {
     font-size: 14.5px;
     line-height: 1.75;
-    color: #cbd5e1;
+    color: var(--nev-ink);
     margin: 0 0 28px 0;
     text-align: justify;
 }
@@ -689,27 +614,6 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-}
-
-/* Clean Neutral Keyword Pills with NEV Red Hover */
-.keyword-pill {
-    font-size: 12px;
-    font-weight: 500;
-    padding: 5px 12px;
-    border-radius: 6px;
-    transition: all 0.2s ease;
-    cursor: default;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #94a3b8;
-}
-
-.keyword-pill:hover {
-    background: rgba(255, 0, 51, 0.08);
-    border-color: rgba(255, 0, 51, 0.35);
-    color: #ff3355;
-    box-shadow: 0 0 10px rgba(255, 0, 51, 0.2);
-    transform: translateY(-1px);
 }
 
 /* Amber Repository Notice */
@@ -732,13 +636,13 @@ body {
 .notice-title {
     font-size: 13px;
     font-weight: 700;
-    color: #fbbf24;
+    color: var(--nev-ink-2);
     margin: 0 0 4px 0;
 }
 
 .notice-desc {
     font-size: 12px;
-    color: #d1d5db;
+    color: var(--nev-ink);
     line-height: 1.55;
     margin: 0;
 }
@@ -754,15 +658,15 @@ body {
     display: flex;
     gap: 12px;
     align-items: flex-start;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    border: 1px solid var(--nev-line);
     border-radius: 10px;
     padding: 12px 16px;
     transition: border-color 0.2s ease;
 }
 
 .contrib-item:hover {
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--nev-line);
 }
 
 .contrib-bullet {
@@ -774,12 +678,12 @@ body {
 }
 
 .contrib-bullet {
-    color: #ff3355;
+    color: var(--nev-accent-strong);
 }
 
 .contrib-text {
     font-size: 13px;
-    color: #cbd5e1;
+    color: var(--nev-ink);
     line-height: 1.6;
     margin: 0;
 }
@@ -795,13 +699,13 @@ body {
 
 .ref-item {
     font-size: 12.5px;
-    color: #94a3b8;
+    color: var(--nev-muted);
     line-height: 1.6;
     padding-left: 4px;
 }
 
 .ref-text {
-    color: #cbd5e1;
+    color: var(--nev-ink);
 }
 
 /* =========================================================
@@ -824,45 +728,20 @@ body {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: rgba(255, 0, 51, 0.12);
-    border: 1px solid rgba(255, 0, 51, 0.28);
+    background: var(--nev-surface-2);
+    border: 1px solid var(--nev-line-strong);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ff3355;
+    color: var(--nev-accent-strong);
     flex-shrink: 0;
 }
 
 .sidebar-title {
     font-size: 16px;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--nev-ink);
     margin: 0;
-}
-
-.btn-primary-publisher {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 12px 18px;
-    background: linear-gradient(135deg, #ff0033, #c40027);
-    color: #ffffff;
-    font-size: 13.5px;
-    font-weight: 600;
-    border-radius: 10px;
-    text-decoration: none;
-    box-shadow: 0 4px 16px rgba(255, 0, 51, 0.35);
-    transition: all 0.2s ease;
-    box-sizing: border-box;
-}
-
-.btn-primary-publisher:hover {
-    background: linear-gradient(135deg, #ff1a47, #d9002c);
-    box-shadow: 0 6px 20px rgba(255, 0, 51, 0.55);
-    transform: translateY(-1px);
-    color: #ffffff;
 }
 
 .doi-record-row {
@@ -875,38 +754,13 @@ body {
 
 .doi-label {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--nev-muted);
     font-weight: 500;
-}
-
-.doi-pill {
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 11px;
-    color: #94a3b8;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 4px 10px;
-    border-radius: 6px;
-    text-decoration: none;
-    max-width: 180px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-}
-
-.doi-pill:hover {
-    color: #ff3355;
-    border-color: rgba(255, 0, 51, 0.35);
-    background: rgba(255, 0, 51, 0.08);
-    box-shadow: 0 0 10px rgba(255, 0, 51, 0.2);
 }
 
 .sidebar-divider {
     height: 1px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--nev-surface-2);
     margin: 22px 0;
 }
 
@@ -921,62 +775,31 @@ body {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.06em;
-    color: #64748b;
-}
-
-.citation-badge {
-    font-size: 10px;
-    color: #94a3b8;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: var(--nev-muted);
 }
 
 .citation-codebox {
-    background: #07070a;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--nev-bg);
+    border: 1px solid var(--nev-line);
     border-radius: 8px;
     padding: 12px 14px;
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: 'IBM Plex Mono', 'Fira Code', monospace;
     font-size: 11px;
     line-height: 1.55;
-    color: #cbd5e1;
+    color: var(--nev-ink);
     word-break: break-word;
     margin-bottom: 12px;
 }
 
-.btn-copy-citation {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    width: 100%;
-    padding: 9px 14px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 8px;
-    color: #e2e8f0;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
+
 
 .btn-copy-citation:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.2);
+    background: var(--nev-surface-2);
+    color: var(--nev-ink);
+    border-color: var(--nev-line-strong);
 }
 
-.btn-copy-citation.copied {
-    background: rgba(16, 185, 129, 0.15);
-    border-color: rgba(16, 185, 129, 0.4);
-    color: #34d399;
-}
+.btn-copy-citation.copied { color: var(--nev-muted); }
 
 /* Metadata Table */
 .metadata-table {
@@ -993,32 +816,32 @@ body {
 }
 
 .meta-key {
-    color: #94a3b8;
+    color: var(--nev-muted);
 }
 
 .meta-val {
-    color: #e2e8f0;
+    color: var(--nev-ink);
     font-weight: 500;
     text-align: right;
 }
 
 .meta-val.val-group {
-    color: #ff3355;
+    color: var(--nev-accent-strong);
     font-weight: 600;
-    background: rgba(255, 0, 51, 0.08);
-    border: 1px solid rgba(255, 0, 51, 0.2);
+    background: var(--nev-surface-2);
+    border: 1px solid var(--nev-line-strong);
     padding: 2px 8px;
     border-radius: 5px;
     font-size: 11.5px;
 }
 
 .meta-val.val-license {
-    color: #38bdf8;
+    color: var(--nev-muted);
     font-weight: 500;
 }
 
 .meta-val.val-peer {
-    color: #34d399;
+    color: var(--nev-muted);
     font-weight: 500;
     display: inline-flex;
     align-items: center;
@@ -1026,9 +849,9 @@ body {
 }
 
 .meta-val.meta-badge-year {
-    color: #f1f5f9;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--nev-ink);
+    background: var(--nev-surface);
+    border: 1px solid var(--nev-line);
     padding: 2px 8px;
     border-radius: 5px;
     font-size: 11.5px;
@@ -1076,10 +899,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const textToCopy = citationBox.innerText.trim();
             navigator.clipboard.writeText(textToCopy).then(() => {
                 copyBtn.classList.add('copied');
-                copyText.textContent = '✓ Tersalin!';
+                copyText.textContent = 'Copied';
                 setTimeout(() => {
                     copyBtn.classList.remove('copied');
-                    copyText.textContent = 'Salin Sitasi';
+                    copyText.textContent = 'Copy Citation';
                 }, 2200);
             }).catch(err => {
                 console.error('Failed to copy text: ', err);

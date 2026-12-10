@@ -1,5 +1,8 @@
 @extends('pages.layout.master')
 
+@section('title', $news->judul)
+@section('meta_description', \Illuminate\Support\Str::limit($news->ringkasan, 155))
+
 @section('content')
 
 <!-- CYBER GRID OVERLAY -->
@@ -10,16 +13,16 @@
 
         <!-- 1. TOP BREADCRUMB & BACK NAVIGATION -->
         <nav class="editorial-topbar">
-            <a href="{{ url('/news') }}" class="editorial-back-btn">
+            <a href="{{ url('/news') }}" class="nev-btn nev-btn-secondary nev-btn-sm">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                <span>Kembali ke Halaman Berita</span>
+                <span>Back to News</span>
             </a>
 
             <div class="editorial-breadcrumb">
                 <span class="bread-dot"></span>
                 <a href="{{ url('/news') }}" class="bread-link">NEWS</a>
                 <span class="bread-sep">/</span>
-                <span class="bread-current">{{ Str::limit($news->judul ?? 'Detail Warta', 36) }}</span>
+                <span class="bread-current">{{ Str::limit($news->judul ?? 'News Detail', 36) }}</span>
             </div>
         </nav>
 
@@ -30,14 +33,14 @@
                     $slideList = (isset($news->gambar_list) && count($news->gambar_list) > 0) 
                         ? $news->gambar_list 
                         : [
-                            $news->gambar_url ?? asset('images/news/makrab-cover.jpg')
+                            $news->gambar_url
                         ];
                 @endphp
                 <div class="editorial-slide-track">
                     @foreach($slideList as $index => $imgUrl)
                         <div class="editorial-slide-item {{ $index === 0 ? 'active-slide' : '' }}">
-                            <img src="{{ $imgUrl }}" alt="" class="editorial-backdrop-blur" aria-hidden="true">
-                            <img src="{{ $imgUrl }}" alt="{{ $news->judul }} - Slide {{ $index + 1 }}" class="editorial-hero-img">
+                            <img loading="lazy" decoding="async" src="{{ $imgUrl }}" alt="" class="editorial-backdrop-blur" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="{{ $imgUrl }}" alt="{{ $news->judul }} - Slide {{ $index + 1 }}" class="editorial-hero-img">
                         </div>
                     @endforeach
                 </div>
@@ -55,21 +58,21 @@
             </div>
             <div class="editorial-hero-caption">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-                <span>Dokumentasi Resmi Kegiatan &amp; Arsip Riset Laboratorium Network Evolution Telkom University</span>
+                <span>Official Activity Documentation &amp; Research Archive of the Network Evolution Laboratory, Telkom University</span>
             </div>
         </div>
 
         <!-- 3. ARTICLE HEADLINE & META ROW (PERSIS REFERENSI) -->
         <header class="editorial-article-head">
             <div class="editorial-title-row">
-                <h1 class="editorial-title">{{ $news->judul ?? 'Recap of Mini Research Expo HMTT 2026: NEV Tampil di Panggung Riset' }}</h1>
+                <h1 class="editorial-title">{{ $news->judul }}</h1>
                 
                 <!-- Action Buttons: Bookmark & Share -->
                 <div class="editorial-actions">
-                    <button type="button" class="action-icon-btn" id="bookmarkBtn" title="Simpan Artikel" aria-label="Bookmark">
+                    <button type="button" class="action-icon-btn" id="bookmarkBtn" title="Save article" aria-label="Bookmark">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                     </button>
-                    <button type="button" class="action-icon-btn" id="shareBtn" title="Bagikan Artikel" aria-label="Share">
+                    <button type="button" class="action-icon-btn" id="shareBtn" title="Share article" aria-label="Share">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
                     </button>
                 </div>
@@ -79,18 +82,18 @@
             <div class="editorial-meta-row">
                 <div class="meta-author-group">
                     <span class="source-circle-badge">NEV</span>
-                    <span class="meta-byline">Oleh <strong>{{ $news->anggota->nama ?? 'Humas & Kemitraan' }}</strong></span>
+                    <span class="meta-byline">By <strong>{{ $news->penulis_label }}</strong></span>
                 </div>
                 <span class="meta-dot">•</span>
                 <span class="meta-date">
-                    {{ $news->tanggal_format ?? (\Carbon\Carbon::parse($news->created_at)->locale('id')->translatedFormat('l, d M Y') ?? '12 Des 2025') }}
+                    {{ $news->tanggal?->translatedFormat('l, d M Y') }}
                 </span>
                 <span class="meta-dot">•</span>
                 <a href="{{ url('/news') }}" class="meta-category-red">
-                    {{ $news->kategori ?? 'STUDI BANDING' }}
+                    {{ $news->kategori }}
                 </a>
                 <span class="meta-dot">•</span>
-                <span class="meta-read-time">{{ $news->read_time ?? '5 menit baca' }}</span>
+                <span class="meta-read-time">{{ $news->read_time_label }}</span>
             </div>
         </header>
 
@@ -102,35 +105,26 @@
                 
                 <!-- Lead Paragraph / Ringkasan Awal (Italic, Persis Referensi) -->
                 @if(!empty($news->lead_text))
-                    <p class="editorial-lead">{{ $news->lead_text }}</p>
+                    <p class="editorial-lead" lang="id">{{ $news->lead_text }}</p>
                 @elseif(!empty($news->deskripsi))
-                    <p class="editorial-lead">{{ $news->deskripsi }}</p>
+                    <p class="editorial-lead" lang="id">{{ $news->deskripsi }}</p>
                 @endif
 
                 <!-- Story Body Paragraphs -->
                 <div class="editorial-prose">
                     @if(isset($news->paragraphs) && is_array($news->paragraphs) && count($news->paragraphs) > 0)
                         @foreach($news->paragraphs as $p)
-                            <p>{!! nl2br(e($p)) !!}</p>
+                            <p lang="id">{!! nl2br(e($p)) !!}</p>
                         @endforeach
                     @elseif(!empty($news->deskripsi))
-                        <p>{{ $news->deskripsi }}</p>
-                        <p>Partisipasi aktif dalam kegiatan ini mencerminkan dedikasi laboratorium Network Evolution dalam terus berkontribusi nyata pada kemajuan ekosistem pendidikan teknologi telekomunikasi dan komputasi jaringan.</p>
-                        <p>Seluruh fungsionaris dan peneliti muda saling bahu-membahu menyuguhkan eksplorasi teknis yang komprehensif, mulai dari pengujian arsitektur transmisi hingga simulasi skenario lalu lintas jaringan skala besar.</p>
-                    @else
-                        <p>Network Evolution (NEV) terus mendorong keterlibatan mahasiswa dalam kegiatan ilmiah, riset laboratorium terapan, serta kolaborasi lintas disiplin ilmu.</p>
+                        <p lang="id">{!! nl2br(e($news->deskripsi)) !!}</p>
                     @endif
 
                     <!-- Pullquote Callout (Gaya Redaksi Modern) -->
                     @if(!empty($news->quote))
                         <blockquote class="editorial-pullquote">
                             <span class="pullquote-symbol">“</span>
-                            <p>{{ $news->quote }}</p>
-                        </blockquote>
-                    @else
-                        <blockquote class="editorial-pullquote">
-                            <span class="pullquote-symbol">“</span>
-                            <p>Di NEV, ini bukan hanya tentang konfigurasi jaringan komputer, melainkan tentang membangun fondasi teknologi masa depan dan teamwork yang tangguh.</p>
+                            <p lang="id">{{ $news->quote }}</p>
                         </blockquote>
                     @endif
 
@@ -138,12 +132,12 @@
                     @if(isset($news->konten) && $news->konten->count() > 0)
                         @foreach($news->konten->sortBy('urutan') as $konten)
                             @if($konten->tipe === 'text')
-                                <div class="editorial-rich-block">
-                                    {!! $konten->isi_text !!}
+                                <div class="editorial-rich-block" lang="id">
+                                    {!! nl2br(e($konten->isi_text)) !!}
                                 </div>
                             @elseif($konten->tipe === 'image' && $konten->file_url)
                                 <figure class="editorial-inline-media">
-                                    <img src="{{ $konten->file_url }}" alt="Dokumentasi Tambahan" class="editorial-inline-img">
+                                    <img loading="lazy" decoding="async" src="{{ $konten->file_url }}" alt="Additional documentation" class="editorial-inline-img">
                                 </figure>
                             @elseif($konten->tipe === 'file' && $konten->file_url)
                                 <div class="editorial-file-attachment">
@@ -151,11 +145,11 @@
                                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                                     </div>
                                     <div class="file-details">
-                                        <span class="file-title">Berkas Resmi Lampiran</span>
-                                        <span class="file-sub">Dokumen riset pendukung format PDF/DOCX</span>
+                                        <span class="file-title">Official Attachment</span>
+                                        <span class="file-sub">Supporting research document (PDF/DOCX)</span>
                                     </div>
-                                    <a href="{{ $konten->file_url }}" class="file-download-btn" download>
-                                        <span>Unduh Berkas</span>
+                                    <a href="{{ $konten->file_url }}" class="nev-btn nev-btn-secondary nev-btn-sm" download>
+                                        <span>Download File</span>
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                                     </a>
                                 </div>
@@ -166,18 +160,18 @@
 
                 <!-- Topic Tags Footer -->
                 <div class="editorial-tags-wrap">
-                    <span class="tags-label">TOPIK TERKAIT</span>
+                    <span class="tags-label">RELATED TOPICS</span>
                     <div class="tags-badge-list">
                         @if(isset($news->tags) && is_array($news->tags))
                             @foreach($news->tags as $tag)
-                                <a href="{{ url('/news') }}" class="tag-pill">{{ $tag }}</a>
+                                <a href="{{ url('/news') }}" class="nev-tag">{{ $tag }}</a>
                             @endforeach
                         @else
-                            <a href="{{ url('/news') }}" class="tag-pill">#NetworkEvolution</a>
-                            <a href="{{ url('/news') }}" class="tag-pill">#RisetJaringan</a>
-                            <a href="{{ url('/news') }}" class="tag-pill">#TelkomUniversity</a>
-                            <a href="{{ url('/news') }}" class="tag-pill">#AdaptiveNetwork</a>
-                            <a href="{{ url('/news') }}" class="tag-pill">#OraKonekOraKepenak</a>
+                            <a href="{{ url('/news') }}" class="nev-tag">#NetworkEvolution</a>
+                            <a href="{{ url('/news') }}" class="nev-tag">#RisetJaringan</a>
+                            <a href="{{ url('/news') }}" class="nev-tag">#TelkomUniversity</a>
+                            <a href="{{ url('/news') }}" class="nev-tag">#AdaptiveNetwork</a>
+                            <a href="{{ url('/news') }}" class="nev-tag">#OraKonekOraKepenak</a>
                         @endif
                     </div>
                 </div>
@@ -202,14 +196,14 @@
                                         <div class="trend-card-main">
                                             <a href="{{ url('/news/' . $trend->id) }}" class="trend-hero-thumb-link">
                                                 <div class="trend-hero-thumb-wrap">
-                                                    <img src="{{ $trend->gambar_url }}" alt="{{ $trend->judul }}" class="trend-hero-thumb">
-                                                    <div class="trend-hero-badge">{{ $trend->kategori }}</div>
+                                                    <img loading="lazy" decoding="async" src="{{ $trend->gambar_url }}" alt="{{ $trend->judul }}" class="trend-hero-thumb">
+                                                    <div class="nev-tag trend-hero-badge">{{ $trend->kategori }}</div>
                                                 </div>
                                             </a>
                                             <h4 class="trend-hero-title">
                                                 <a href="{{ url('/news/' . $trend->id) }}">{{ $trend->judul }}</a>
                                             </h4>
-                                            <span class="trend-hero-date">{{ $trend->tanggal_format }} • {{ $trend->read_time }}</span>
+                                            <span class="trend-hero-date">{{ $trend->tanggal_format }} • {{ $trend->read_time_label }}</span>
                                         </div>
                                     </div>
                                 @else
@@ -219,36 +213,19 @@
                                         <div class="mini-trend-content">
                                             <div class="mini-trend-row">
                                                 <a href="{{ url('/news/' . $trend->id) }}" class="mini-trend-thumb-wrap">
-                                                    <img src="{{ $trend->gambar_url }}" alt="{{ $trend->judul }}" class="mini-trend-thumb">
+                                                    <img loading="lazy" decoding="async" src="{{ $trend->gambar_url }}" alt="{{ $trend->judul }}" class="mini-trend-thumb">
                                                 </a>
                                                 <div class="mini-trend-info">
                                                     <h4 class="mini-trend-title">
                                                         <a href="{{ url('/news/' . $trend->id) }}">{{ $trend->judul }}</a>
                                                     </h4>
-                                                    <span class="mini-trend-meta">{{ $trend->kategori }} • {{ $trend->tanggal_format }} • {{ $trend->read_time }}</span>
+                                                    <span class="mini-trend-meta">{{ $trend->kategori }} • {{ $trend->tanggal_format }} • {{ $trend->read_time_label }}</span>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 @endif
                             @endforeach
-                        @else
-                            <!-- FALLBACK IF DIRECT ACCESSED -->
-                            <div class="trending-item featured-trend">
-                                <span class="trend-rank-num">1</span>
-                                <div class="trend-card-main">
-                                    <a href="{{ url('/news/1') }}" class="trend-hero-thumb-link">
-                                        <div class="trend-hero-thumb-wrap">
-                                            <img src="{{ asset('images/news/studibanding-cover.jpg') }}" alt="Studi Banding Telkom University" class="trend-hero-thumb">
-                                            <div class="trend-hero-badge">STUDI BANDING</div>
-                                        </div>
-                                    </a>
-                                    <h4 class="trend-hero-title">
-                                        <a href="{{ url('/news/1') }}">Recap of Studi Banding: Diskusi &amp; Sharing Bersama Telkom University Bandung</a>
-                                    </h4>
-                                    <span class="trend-hero-date">12 Des 2025 • 5 menit baca</span>
-                                </div>
-                            </div>
                         @endif
                     </div>
                 </div>
@@ -264,7 +241,7 @@
 
 <!-- TOAST NOTIFICATION COPY LINK -->
 <div id="copyToast" class="editorial-toast" role="alert" aria-live="polite">
-    Link artikel berhasil disalin ke clipboard! 📋
+    Link artikel berhasil disalin ke clipboard.
 </div>
 
 <!-- FOOTER (KONSISTEN DENGAN WEB NEV) -->
@@ -276,32 +253,33 @@
 
 @push('styles')
 <style>
+.trend-hero-thumb-wrap .trend-hero-badge { position: absolute; left: 10px; bottom: 10px; }
 /* ============================================================
    EDITORIAL NEWS DETAIL PAGE (THEMED FOR NETWORK EVOLUTION)
    100% Replication of User's Reference Layout in Dark Mode
    Typography: Inter
    ============================================================ */
 :root {
-    --n-bg-dark: #080808;
-    --n-panel-bg: rgba(255, 255, 255, 0.05);
-    --n-card-bg: rgba(0, 0, 0, 0.35);
-    --n-card-hover: rgba(255, 255, 255, 0.08);
-    --n-border-subtle: rgba(255, 255, 255, 0.08);
-    --n-border-light: rgba(255, 255, 255, 0.16);
-    --n-accent-red: #FF0033;
-    --n-text-primary: #ffffff;
-    --n-text-muted: rgba(255, 255, 255, 0.65);
-    --n-text-body: rgba(255, 255, 255, 0.82);
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --n-bg-dark: var(--nev-bg);
+    --n-panel-bg: var(--nev-surface);
+    --n-card-bg: var(--nev-surface);
+    --n-card-hover: var(--nev-surface-2);
+    --n-border-subtle: var(--nev-line);
+    --n-border-light: var(--nev-line-strong);
+    --n-accent-red: var(--nev-accent);
+    --n-text-primary: var(--nev-ink);
+    --n-text-muted: var(--nev-muted);
+    --n-text-body: var(--nev-ink-2);
+    --font-sans: var(--nev-font);
 }
 
 body {
     margin: 0;
     padding: 0;
-    background-color: #080808 !important;
+    background-color: var(--nev-bg) !important;
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgb(var(--nev-ink-rgb) / 0.033) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--nev-ink-rgb) / 0.033) 1px, transparent 1px);
     background-size: 66px 66px;
     background-attachment: fixed;
     color: var(--n-text-primary) !important;
@@ -313,10 +291,10 @@ body {
 .cyber-grid-overlay {
     position: fixed;
     inset: 0;
-    background-color: #080808;
+    background-color: var(--nev-bg);
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgb(var(--nev-ink-rgb) / 0.033) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--nev-ink-rgb) / 0.033) 1px, transparent 1px);
     background-size: 66px 66px;
     pointer-events: none;
     z-index: 0;
@@ -347,28 +325,6 @@ body {
     flex-wrap: wrap;
 }
 
-.editorial-back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #94a3b8;
-    font-size: 13.5px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.editorial-back-btn:hover {
-    color: #ff3355;
-    border-color: rgba(255, 0, 51, 0.35);
-    background: rgba(255, 0, 51, 0.08);
-    transform: translateX(-2px);
-}
-
 .editorial-breadcrumb {
     display: flex;
     align-items: center;
@@ -391,7 +347,7 @@ body {
 }
 
 .editorial-breadcrumb .bread-link:hover {
-    color: #fff;
+    color: var(--nev-ink);
 }
 
 .editorial-breadcrumb .bread-sep {
@@ -399,7 +355,7 @@ body {
 }
 
 .editorial-breadcrumb .bread-current {
-    color: #fff;
+    color: var(--nev-ink);
     font-weight: 600;
 }
 
@@ -415,9 +371,9 @@ body {
     height: clamp(340px, 52vw, 580px);
     border-radius: 12px;
     overflow: hidden;
-    background: #030508;
+    background: var(--nev-bg);
     border: 1px solid var(--n-border-subtle);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 20px 45px rgb(var(--nev-shadow-rgb) / 0.135);
 }
 
 .editorial-slide-track {
@@ -471,7 +427,7 @@ body {
     object-fit: contain !important;
     object-position: center;
     display: block;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 10px 40px rgb(var(--nev-shadow-rgb) / 0.135);
     transition: transform 0.6s ease;
 }
 
@@ -487,11 +443,11 @@ body {
     align-items: center;
     gap: 12px;
     z-index: 5;
-    background: rgba(4, 4, 6, 0.7);
+    background: rgb(var(--nev-ink-rgb) / 0.084);
     padding: 6px 14px;
-    border-radius: 20px;
+    border-radius: 8px;
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--nev-line);
 }
 
 .editorial-slider-dots {
@@ -504,7 +460,7 @@ body {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.4);
+    background: var(--nev-surface-2);
     cursor: pointer;
     transition: all 0.28s ease;
 }
@@ -512,13 +468,13 @@ body {
 .hero-dot.active {
     width: 20px;
     border-radius: 8px;
-    background: var(--n-accent-red, #FF0033);
+    background: var(--n-accent-red, var(--nev-accent));
 }
 
 .editorial-slider-badge {
     font-size: 0.74rem;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--nev-ink);
     letter-spacing: 0.04em;
 }
 
@@ -539,7 +495,7 @@ body {
 .editorial-hero-vignette {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(4, 4, 6, 0.45) 100%);
+    background: linear-gradient(180deg, rgb(var(--nev-ink-rgb) / 0.006) 0%, rgb(var(--nev-ink-rgb) / 0.054) 100%);
     pointer-events: none;
 }
 
@@ -574,7 +530,7 @@ body {
     font-weight: 800;
     line-height: 1.25;
     letter-spacing: -0.02em;
-    color: #ffffff;
+    color: var(--nev-ink);
     margin: 0;
     flex: 1;
 }
@@ -590,7 +546,7 @@ body {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--nev-surface);
     border: 1px solid var(--n-border-subtle);
     color: var(--n-text-muted);
     display: flex;
@@ -601,16 +557,16 @@ body {
 }
 
 .action-icon-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.25);
+    background: var(--nev-surface-2);
+    color: var(--nev-ink);
+    border-color: var(--nev-line-strong);
     transform: translateY(-2px);
 }
 
 .action-icon-btn.bookmarked {
-    background: rgba(255, 0, 51, 0.15);
+    background: var(--nev-surface-2);
     color: var(--n-accent-red);
-    border-color: rgba(255, 0, 51, 0.4);
+    border-color: var(--nev-line-strong);
 }
 
 /* Meta Row (Persis Referensi CNN / Editorial) */
@@ -631,7 +587,7 @@ body {
 
 .source-circle-badge {
     background: var(--n-accent-red);
-    color: #fff;
+    color: var(--nev-ink);
     font-size: 0.62rem;
     font-weight: 900;
     letter-spacing: 0.05em;
@@ -645,7 +601,7 @@ body {
 }
 
 .meta-byline strong {
-    color: #ffffff;
+    color: var(--nev-ink);
     font-weight: 600;
 }
 
@@ -695,10 +651,10 @@ body {
     font-size: 1.12rem;
     font-style: italic;
     line-height: 1.72;
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--nev-ink);
     margin: 0 0 24px;
     padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid var(--nev-line);
 }
 
 .editorial-prose p {
@@ -712,7 +668,7 @@ body {
 .editorial-pullquote {
     margin: 30px 0;
     padding: 20px 24px 20px 30px;
-    background: rgba(255, 0, 51, 0.04);
+    background: var(--nev-surface-2);
     border-left: 4px solid var(--n-accent-red);
     border-radius: 0 8px 8px 0;
     position: relative;
@@ -731,7 +687,7 @@ body {
     font-size: 1.08rem;
     font-style: italic;
     line-height: 1.65;
-    color: #ffffff;
+    color: var(--nev-ink);
     margin: 0;
 }
 
@@ -772,7 +728,7 @@ body {
     width: 44px;
     height: 44px;
     border-radius: 6px;
-    background: rgba(255, 0, 51, 0.1);
+    background: var(--nev-surface-2);
     color: var(--n-accent-red);
     display: flex;
     align-items: center;
@@ -791,32 +747,12 @@ body {
 .file-title {
     font-weight: 700;
     font-size: 0.92rem;
-    color: #fff;
+    color: var(--nev-ink);
 }
 
 .file-sub {
     font-size: 0.74rem;
     color: var(--n-text-muted);
-}
-
-.file-download-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border-radius: 6px;
-    background: var(--n-accent-red);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.22s ease;
-}
-
-.file-download-btn:hover {
-    background: #e0002d;
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(255, 0, 51, 0.35);
 }
 
 /* Topic Tags */
@@ -841,24 +777,6 @@ body {
     gap: 8px;
 }
 
-.tag-pill {
-    padding: 6px 14px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--n-border-subtle);
-    color: var(--n-text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.22s ease;
-}
-
-.tag-pill:hover {
-    background: rgba(255, 0, 51, 0.08);
-    color: #ff3355;
-    border-color: rgba(255, 0, 51, 0.35);
-}
-
 
 
 /* ── RIGHT SIDEBAR: TRENDING POST (PERSIS REFERENSI) ── */
@@ -879,7 +797,7 @@ body {
 .trending-section-title {
     font-size: 1.28rem;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--nev-ink);
     margin: 0 0 20px;
     letter-spacing: -0.01em;
 }
@@ -923,7 +841,7 @@ body {
     aspect-ratio: 16 / 10;
     border-radius: 10px;
     overflow: hidden;
-    background: #000;
+    background: var(--nev-bg);
     border: 1px solid var(--n-border-subtle);
     margin-bottom: 12px;
 }
@@ -940,19 +858,6 @@ body {
     transform: scale(1.04);
 }
 
-.trend-hero-badge {
-    position: absolute;
-    bottom: 8px;
-    left: 8px;
-    background: #0288d1;
-    color: #fff;
-    font-size: 0.6rem;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 4px;
-    letter-spacing: 0.04em;
-}
-
 .trend-hero-title {
     font-size: 0.96rem;
     font-weight: 700;
@@ -961,7 +866,7 @@ body {
 }
 
 .trend-hero-title a {
-    color: #ffffff;
+    color: var(--nev-ink);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -994,7 +899,7 @@ body {
     border-radius: 8px;
     overflow: hidden;
     flex-shrink: 0;
-    background: #000;
+    background: var(--nev-bg);
     border: 1px solid var(--n-border-subtle);
 }
 
@@ -1027,7 +932,7 @@ body {
 }
 
 .mini-trend-title a {
-    color: #ffffff;
+    color: var(--nev-ink);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -1049,14 +954,14 @@ body {
     position: fixed;
     bottom: 28px;
     right: 28px;
-    background: #111622;
-    color: #fff;
+    background: var(--nev-surface);
+    color: var(--nev-ink);
     border: 1px solid var(--n-accent-red);
     padding: 12px 20px;
     border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 600;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 0, 51, 0.2);
+    box-shadow: 0 10px 25px rgb(var(--nev-shadow-rgb) / 0.144);
     z-index: 9999;
     opacity: 0;
     transform: translateY(20px);

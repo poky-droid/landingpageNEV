@@ -1,5 +1,7 @@
 @extends('pages.layout.master')
 
+@section('title', 'News')
+
 @section('content')
 
 <!-- CYBER GRID OVERLAY (PERSIS MENU MODULES) -->
@@ -22,25 +24,25 @@
 body {
     min-height: 100vh;
     margin: 0;
-    background-color: #080808;
+    background-color: var(--nev-bg);
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgba(15, 23, 42, 0.033) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.033) 1px, transparent 1px);
     background-size: 66px 66px;
     background-attachment: fixed;
-    color: #fff;
+    color: var(--nev-ink);
     overflow-x: hidden;
     position: relative;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--nev-font);
 }
 
 .cyber-grid-overlay {
     position: fixed;
     inset: 0;
-    background-color: #080808;
+    background-color: var(--nev-bg);
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgba(15, 23, 42, 0.033) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.033) 1px, transparent 1px);
     background-size: 66px 66px;
     pointer-events: none;
     z-index: 0;

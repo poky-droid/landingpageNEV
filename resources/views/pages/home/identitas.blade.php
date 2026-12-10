@@ -6,16 +6,16 @@
             
             <div class="identitas-inner-content">
                 <!-- SUB-BAB / TAG ATAS (KECIL ELEGAN) -->
-                <div class="identitas-tag-pill">TENTANG KAMI</div>
+                <div class="identitas-tag-pill">ABOUT US</div>
 
                 <!-- JUDUL SECTION DI TENGAH: "Apa itu NEV?" DENGAN AKSEN MERAH -->
                 <h2 class="identitas-main-title">
-                    Apa itu <span class="title-accent">NEV?</span>
+                    What is <span class="nev-wipe">NEV</span>
                 </h2>
 
                 <!-- PARAGRAF PENJELASAN DI BAWAHNYA: RATA TENGAH, BERSIH, MUDAH DIBACA -->
                 <p class="identitas-desc">
-                    <strong class="desc-highlight">NEV (Network Evolution)</strong> adalah kelompok riset mahasiswa <strong class="desc-highlight">Telkom University Purwokerto</strong> yang berdedikasi dalam eksplorasi dan pengembangan riset terapan di bidang <em>Networking</em>, <em>System Administration</em>, dan <em>Cyber Security</em> untuk mencetak talenta serta infrastruktur teknologi digital masa depan.
+                    <strong class="desc-highlight">NEV (Network Evolution)</strong> is a student research group at <strong class="desc-highlight">Telkom University Purwokerto</strong> dedicated to exploring and advancing applied research in <em>Networking</em>, <em>System Administration</em>, and <em>Cyber Security</em> to develop talent and the digital infrastructure of the future.
                 </p>
             </div>
 
@@ -54,11 +54,11 @@
    ========================================================== */
 .identitas-glass-strip {
     width: 100% !important;
-    background: rgba(14, 14, 18, 0.75);
+    background: rgb(var(--nev-ink-rgb) / 0.09);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--nev-line);
+    border-bottom: 1px solid var(--nev-line);
     border-left: none !important;
     border-right: none !important;
     border-radius: 0 !important;
@@ -67,7 +67,7 @@
     text-align: center;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 16px 40px rgb(var(--nev-shadow-rgb) / 0.09);
 }
 
 /* Ambient Glow Merah Halus di Bagian Tengah Atas Strip */
@@ -79,7 +79,7 @@
     transform: translateX(-50%);
     width: 480px;
     height: 180px;
-    background: radial-gradient(circle, rgba(255, 0, 51, 0.18) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 49, 49, 0.18) 0%, transparent 70%);
     filter: blur(45px);
     pointer-events: none;
 }
@@ -102,7 +102,7 @@
     font-weight: 600;
     letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--nev-ink-2);
     margin-bottom: 16px;
 }
 
@@ -112,15 +112,15 @@
 .identitas-main-title {
     font-size: clamp(1.65rem, 2.4vw, 2.15rem);
     font-weight: 700;
-    color: #ffffff;
+    color: var(--nev-ink);
     line-height: 1.2;
     letter-spacing: -0.4px;
     margin: 0 0 16px 0;
 }
 
 .title-accent {
-    color: #FF0033;
-    text-shadow: 0 0 24px rgba(255, 0, 51, 0.5);
+    color: var(--nev-ink);
+    text-shadow: none;
 }
 
 /* ==========================================================
@@ -130,19 +130,19 @@
     font-size: clamp(0.98rem, 1.15vw, 1.06rem);
     font-weight: 400;
     line-height: 1.8;
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--nev-ink);
     max-width: 960px;
     margin: 0 auto;
     letter-spacing: 0.1px;
 }
 
 .desc-highlight {
-    color: #ffffff;
+    color: var(--nev-ink);
     font-weight: 600;
 }
 
 .identitas-desc em {
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--nev-ink);
     font-style: normal;
     font-weight: 500;
 }

@@ -1,26 +1,199 @@
-@include('pages.layout.navbar')
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NEV — Divisi Networking</title>
-<link rel="icon" type="image/png" href="{{ asset('images/logoatas.png') }}">
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+@extends('pages.layout.master')
+
+@section('title', 'Networking Division')
+
+@section('content')
+<div class="cyber-grid-overlay"></div>
+
+<div class="page-container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top-nav">
+      <a href="{{ url('/#divisions') }}" class="nev-btn nev-btn-secondary nev-btn-sm back-nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Back to divisions</span>
+      </a>
+    </div>
+    <div class="hero-label">DIVISION DETAIL — NETWORK CONNECTIVITY</div>
+    <h1 class="hero-title">NET<span>WORK</span></h1>
+    <p class="hero-desc">
+      Designs, implements, and secures enterprise-scale network infrastructure. From LAN/WAN architecture to SDN and perimeter security, this team keeps connectivity fast, reliable, and protected.
+    </p>
+    <div class="hero-tags">
+      <span class="nev-tag">Cisco</span>
+      <span class="nev-tag">Routing &amp; Switching</span>
+      <span class="nev-tag">Firewall</span>
+      <span class="nev-tag">VPN</span>
+      <span class="nev-tag">SDN</span>
+      <span class="nev-tag">BGP / OSPF</span>
+    </div>
+  </section>
+
+  <!-- NETWORK TELEMETRY TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">LIVE TELEMETRY</div>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <span class="ticker-item">BGP ROUTING CONVERGED — AS64512 FULL TABLES</span>
+        <span class="ticker-item">CORE SWITCH LATENCY — 0.38MS NOMINAL</span>
+        <span class="ticker-item">OSPF ADJACENCY FULL — AREA 0.0.0.0 SYNCHRONIZED</span>
+        <span class="ticker-item">PACKET LOSS RATE — 0.00% ZERO DROPS</span>
+        <span class="ticker-item">100G TRUNK INTERFACE — 802.1Q ACTIVE 98.4% CAPACITY</span>
+        <span class="ticker-item">SD-WAN TUNNEL MESH — JITTER &lt; 1.1MS OPTIMAL</span>
+        <span class="ticker-item">MPLS L3VPN FORWARDING — VRF-CORP REACHABLE</span>
+        <span class="ticker-item">QOS PRIORITY QUEUE — VOICE &amp; VIDEO TRAFFIC VERIFIED</span>
+        <!-- duplicated for seamless loop -->
+        <span class="ticker-item">BGP ROUTING CONVERGED — AS64512 FULL TABLES</span>
+        <span class="ticker-item">CORE SWITCH LATENCY — 0.38MS NOMINAL</span>
+        <span class="ticker-item">OSPF ADJACENCY FULL — AREA 0.0.0.0 SYNCHRONIZED</span>
+        <span class="ticker-item">PACKET LOSS RATE — 0.00% ZERO DROPS</span>
+        <span class="ticker-item">100G TRUNK INTERFACE — 802.1Q ACTIVE 98.4% CAPACITY</span>
+        <span class="ticker-item">SD-WAN TUNNEL MESH — JITTER &lt; 1.1MS OPTIMAL</span>
+        <span class="ticker-item">MPLS L3VPN FORWARDING — VRF-CORP REACHABLE</span>
+        <span class="ticker-item">QOS PRIORITY QUEUE — VOICE &amp; VIDEO TRAFFIC VERIFIED</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM SECTION (PERSIS DENGAN REFERENSI DESAIN) -->
+  <section class="team-section">
+    <div class="team-header">
+      <div>
+        <div class="section-label">DIVISION TALENT</div>
+        <h2 class="section-title">Team Members</h2>
+      </div>
+      <div class="team-count">{{ $totalAnggota }} ACTIVE MEMBERS</div>
+    </div>
+
+    @include('pages.divisions._members')
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-number">{{ $totalAnggota }}</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">10G</div>
+      <div class="stat-label">Core Bandwidth</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">128</div>
+      <div class="stat-label">Network Devices</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Active Monitoring</div>
+    </div>
+  </div>
+
+  <!-- CONTENT GRID -->
+  <div class="content-grid">
+    <!-- RESPONSIBILITIES -->
+    <div class="content-left">
+      <div class="section-label">RESPONSIBILITIES &amp; ROLES</div>
+      <h2 class="section-title">Division Focus Areas</h2>
+      <ul class="resp-list">
+        <li class="resp-item">
+          <span class="resp-num">01</span>
+          <span class="resp-text">
+            <strong>Network Design &amp; Architecture</strong>
+            Designs scalable, redundant LAN, WAN, and hybrid cloud network topologies that meet industry needs.
+          </span>
+        </li>
+        <li class="resp-item">
+          <span class="resp-num">02</span>
+          <span class="resp-text">
+            <strong>Routing &amp; Switching</strong>
+            Configures and optimizes dynamic routing protocols (BGP, OSPF, EIGRP), VLAN management, and inter-switch trunking.
+          </span>
+        </li>
+        <li class="resp-item">
+          <span class="resp-num">03</span>
+          <span class="resp-text">
+            <strong>Network &amp; Perimeter Security</strong>
+            Deploys firewalls, IDS/IPS, network segmentation, and zero-trust architecture for comprehensive protection.
+          </span>
+        </li>
+        <li class="resp-item">
+          <span class="resp-num">04</span>
+          <span class="resp-text">
+            <strong>VPN &amp; Remote Access</strong>
+            Builds and manages site-to-site connections and remote-access VPNs using IPSec, WireGuard, and SSL/TLS tunnels.
+          </span>
+        </li>
+        <li class="resp-item">
+          <span class="resp-num">05</span>
+          <span class="resp-text">
+            <strong>Traffic Monitoring &amp; Optimization</strong>
+            Real-time traffic analysis, in-depth troubleshooting, and throughput performance optimization with NetFlow, SNMP, and Wireshark.
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- TOOLS & TECH STACK -->
+    <div class="content-right">
+      <div class="section-label">TOOLS &amp; TECHNOLOGY</div>
+      <h2 class="section-title">Featured Tech Stack</h2>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon">ROUTING</div>
+          <div class="tool-name">Cisco IOS</div>
+          <div class="tool-desc">Enterprise routing and switching platform for large-scale, high-availability network configurations.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">FIREWALL</div>
+          <div class="tool-name">pfSense</div>
+          <div class="tool-desc">Open-source FreeBSD-based router and firewall with highly flexible enterprise-grade security features.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">MONITORING</div>
+          <div class="tool-name">Zabbix / PRTG</div>
+          <div class="tool-desc">Comprehensive network monitoring with real-time traffic visualization, instant alerts, and historical analysis.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">SDN</div>
+          <div class="tool-name">OpenDaylight</div>
+          <div class="tool-desc">Software-Defined Networking controller for modern, centralized network automation and orchestration.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">VPN</div>
+          <div class="tool-name">WireGuard</div>
+          <div class="tool-desc">Modern VPN protocol with advanced cryptography, high-speed performance, and streamlined configuration.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">ANALYSIS</div>
+          <div class="tool-name">Wireshark</div>
+          <div class="tool-desc">Packet analyzer for deep inspection, protocol troubleshooting, and forensic analysis of network traffic.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</div>
+
+<!-- UNIVERSAL FOOTER -->
+@include('pages.footer.conten')
+@endsection
+
+@push('styles')
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --red: #FF0033;
+    --red: #FF3131;
     --red-dim: rgba(255, 0, 51, 0.15);
-    --bg: #040406;
-    --bg2: #090a0f;
-    --bg3: #11131a;
-    --text: #f0f0f0;
-    --muted: #8A8A8A;
-    --border: rgba(255, 255, 255, 0.08);
+    --bg: var(--nev-bg);
+    --bg2: var(--nev-surface);
+    --bg3: var(--nev-surface-2);
+    --text: var(--nev-ink);
+    --muted: var(--nev-muted);
+    --border: var(--nev-line);
   }
 
   html { scroll-behavior: smooth; }
@@ -28,7 +201,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--nev-font);
     overflow-x: hidden;
   }
 
@@ -37,8 +210,8 @@
     position: fixed;
     inset: 0;
     background-image: 
-        linear-gradient(rgba(255, 0, 51, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 0, 51, 0.035) 1px, transparent 1px);
+        linear-gradient(rgba(255, 49, 49, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 49, 49, 0.035) 1px, transparent 1px);
     background-size: 48px 48px;
     pointer-events: none;
     z-index: 0;
@@ -68,7 +241,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 0, 51, 0.25) 20%, #FF0033 50%, rgba(255, 0, 51, 0.25) 80%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 49, 49, 0.25) 20%, var(--nev-accent) 50%, rgba(255, 49, 49, 0.25) 80%, transparent 100%);
     box-shadow: none;
     animation: scanline 4.5s linear infinite;
     opacity: 0.4;
@@ -86,7 +259,7 @@
   .hero-label {
     font-size: 11px;
     font-weight: 600;
-    color: var(--red);
+    color: var(--nev-accent-text);
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 20px;
@@ -112,7 +285,7 @@
     text-transform: uppercase;
   }
 
-  .hero-title span { color: var(--red); text-shadow: 0 0 30px rgba(255, 0, 51, 0.4); }
+  .hero-title span { color: var(--red); text-shadow: none; }
 
   .hero-desc {
     max-width: 580px;
@@ -128,32 +301,11 @@
     flex-wrap: wrap;
   }
 
-  .tag {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: transparent;
-    padding: 6px 14px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: #7a7a7a;
-    letter-spacing: 0.5px;
-    border-radius: 0;
-    transition: all 0.2s ease;
-    user-select: none;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .tag:hover {
-    border-color: var(--red);
-    color: #ffffff;
-    background: rgba(255, 0, 51, 0.06);
-  }
-
   /* NETWORK TELEMETRY TICKER */
   .ticker-wrap {
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    background: #090a0f;
+    background: var(--nev-bg);
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -167,7 +319,7 @@
     font-size: 9.5px;
     font-weight: 600;
     color: #fff;
-    background: #e02020;
+    background: var(--nev-accent-strong);
     padding: 0 18px;
     height: 100%;
     display: flex;
@@ -206,7 +358,7 @@
   .ticker-item {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
-    color: #777777;
+    color: var(--nev-muted);
     letter-spacing: 1px;
     text-transform: uppercase;
     display: inline-flex;
@@ -217,7 +369,7 @@
 
   .ticker-item::before {
     content: '▸';
-    color: #e02020;
+    color: var(--nev-accent-strong);
     font-size: 9px;
     line-height: 1;
   }
@@ -245,7 +397,7 @@
   .section-label {
     font-size: 11px;
     font-weight: 600;
-    color: var(--red);
+    color: var(--nev-accent-text);
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 8px;
@@ -255,7 +407,7 @@
     font-size: clamp(1.8rem, 3.2vw, 2.5rem);
     font-weight: 800;
     letter-spacing: -0.03em;
-    color: #fff;
+    color: var(--nev-ink);
     margin: 0;
   }
 
@@ -278,7 +430,7 @@
   }
 
   .member-card {
-    background: #06070a;
+    background: var(--nev-bg);
     border-right: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     padding: 36px 28px;
@@ -293,39 +445,24 @@
   }
 
   /* RED ACCENT LINE ON LEFT BORDER UPON HOVER */
-  .member-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2.5px;
-    height: 0;
-    background: #FF0033;
-    box-shadow: 0 0 10px rgba(255, 0, 51, 0.7);
-    transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 5;
-  }
 
   .member-card:hover {
-    background: #0d0e14;
+    background: var(--nev-surface);
   }
 
-  .member-card:hover::before {
-    height: 100%;
-  }
 
   .member-circle-wrap {
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--nev-surface);
     overflow: hidden;
     margin: 0 0 24px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
     position: relative;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 24px rgb(var(--nev-shadow-rgb) / 0.072);
     flex-shrink: 0;
   }
 
@@ -345,7 +482,7 @@
   .member-initials-fallback {
     width: 100%;
     height: 100%;
-    background: #ffffff;
+    background: var(--nev-surface);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -359,10 +496,10 @@
   }
 
   .member-initials-text {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--nev-font);
     font-size: 38px;
     font-weight: 800;
-    color: #0b0c10;
+    color: var(--nev-ink);
     letter-spacing: -0.04em;
     line-height: 1;
     display: flex;
@@ -370,7 +507,7 @@
   }
 
   .member-initials-text .dot {
-    color: #FF0033;
+    color: var(--nev-accent);
     font-size: 42px;
     line-height: 0;
     margin-left: 2px;
@@ -379,7 +516,7 @@
   .member-name {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--nev-ink);
     margin-bottom: 6px;
     line-height: 1.3;
     letter-spacing: -0.01em;
@@ -393,25 +530,11 @@
     line-height: 1.4;
   }
 
-  .member-status {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    color: #00FF66;
-    border: 1px solid rgba(0, 255, 102, 0.35);
-    background: rgba(0, 255, 102, 0.04);
-    padding: 4px 10px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    margin-top: auto;
-  }
-
   /* STATS ROW */
   .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--red);
+    border-top: 1px solid var(--nev-line-strong);
     border-bottom: 1px solid var(--border);
   }
 
@@ -426,25 +549,7 @@
   .stat-item:last-child { border-right: none; }
   .stat-item:hover { background: var(--bg2); }
 
-  .stat-item::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 0; height: 2px;
-    background: var(--red);
-    transition: width 0.35s ease;
-  }
 
-  .stat-item:hover::after { width: 100%; }
-
-  .stat-number {
-    font-size: clamp(1.65rem, 2.4vw, 2.15rem);
-    font-weight: 700;
-    color: var(--red);
-    line-height: 1.2;
-    margin-bottom: 8px;
-    letter-spacing: -0.4px;
-  }
 
   .stat-label {
     font-size: 11px;
@@ -488,8 +593,9 @@
 
   .resp-num {
     font-size: 12px;
-    font-weight: 700;
-    color: var(--red);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--nev-muted);
     min-width: 24px;
     padding-top: 2px;
   }
@@ -520,26 +626,26 @@
   }
 
   .tool-card {
-    background: #06070a;
+    background: var(--nev-bg);
     padding: 24px;
     transition: background 0.2s;
   }
 
-  .tool-card:hover { background: #0e0f16; }
+  .tool-card:hover { background: var(--nev-surface); }
 
   .tool-icon {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--red);
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--nev-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
   }
 
   .tool-name {
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 6px;
-    color: #fff;
+    color: var(--nev-ink);
   }
 
   .tool-desc {
@@ -555,29 +661,6 @@
     align-items: center;
   }
 
-  .back-nav-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    color: #a0a5b5;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .back-nav-btn:hover {
-    color: #ffffff;
-    background: rgba(255, 0, 51, 0.12);
-    border-color: rgba(255, 0, 51, 0.45);
-    transform: translateX(-3px);
-  }
 
   .back-nav-btn svg {
     width: 14px;
@@ -622,7 +705,7 @@
   }
 
   .footer-top-btn:hover {
-    color: #ffffff;
+    color: var(--nev-ink);
   }
 
   /* RESPONSIVE */
@@ -701,10 +784,6 @@
     .hero-tags {
       gap: 6px;
     }
-    .tag {
-      font-size: 10px;
-      padding: 4px 10px;
-    }
     .hero-top-nav {
       margin-bottom: 24px;
     }
@@ -714,245 +793,4 @@
     }
   }
 </style>
-</head>
-<body>
-
-<div class="cyber-grid-overlay"></div>
-
-<div class="page-container">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-top-nav">
-      <a href="{{ url('/#divisions') }}" class="back-nav-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        <span>KEMBALI KE DIVISI</span>
-      </a>
-    </div>
-    <div class="hero-label">DETAIL DIVISI — KONEKTIVITAS JARINGAN</div>
-    <h1 class="hero-title">NET<span>WORK</span></h1>
-    <p class="hero-desc">
-      Merancang, mengimplementasikan, dan mengamankan infrastruktur jaringan skala enterprise. Mulai dari arsitektur LAN/WAN hingga SDN dan keamanan perimeter, tim ini menjaga konektivitas tetap cepat, andal, dan terlindungi.
-    </p>
-    <div class="hero-tags">
-      <span class="tag">Cisco</span>
-      <span class="tag">Routing &amp; Switching</span>
-      <span class="tag">Firewall</span>
-      <span class="tag">VPN</span>
-      <span class="tag">SDN</span>
-      <span class="tag">BGP / OSPF</span>
-    </div>
-  </section>
-
-  <!-- NETWORK TELEMETRY TICKER -->
-  <div class="ticker-wrap">
-    <div class="ticker-label">LIVE TELEMETRY</div>
-    <div class="ticker-viewport">
-      <div class="ticker-track">
-        <span class="ticker-item">BGP ROUTING CONVERGED — AS64512 FULL TABLES</span>
-        <span class="ticker-item">CORE SWITCH LATENCY — 0.38MS NOMINAL</span>
-        <span class="ticker-item">OSPF ADJACENCY FULL — AREA 0.0.0.0 SYNCHRONIZED</span>
-        <span class="ticker-item">PACKET LOSS RATE — 0.00% ZERO DROPS</span>
-        <span class="ticker-item">100G TRUNK INTERFACE — 802.1Q ACTIVE 98.4% CAPACITY</span>
-        <span class="ticker-item">SD-WAN TUNNEL MESH — JITTER &lt; 1.1MS OPTIMAL</span>
-        <span class="ticker-item">MPLS L3VPN FORWARDING — VRF-CORP REACHABLE</span>
-        <span class="ticker-item">QOS PRIORITY QUEUE — VOICE &amp; VIDEO TRAFFIC VERIFIED</span>
-        <!-- duplicated for seamless loop -->
-        <span class="ticker-item">BGP ROUTING CONVERGED — AS64512 FULL TABLES</span>
-        <span class="ticker-item">CORE SWITCH LATENCY — 0.38MS NOMINAL</span>
-        <span class="ticker-item">OSPF ADJACENCY FULL — AREA 0.0.0.0 SYNCHRONIZED</span>
-        <span class="ticker-item">PACKET LOSS RATE — 0.00% ZERO DROPS</span>
-        <span class="ticker-item">100G TRUNK INTERFACE — 802.1Q ACTIVE 98.4% CAPACITY</span>
-        <span class="ticker-item">SD-WAN TUNNEL MESH — JITTER &lt; 1.1MS OPTIMAL</span>
-        <span class="ticker-item">MPLS L3VPN FORWARDING — VRF-CORP REACHABLE</span>
-        <span class="ticker-item">QOS PRIORITY QUEUE — VOICE &amp; VIDEO TRAFFIC VERIFIED</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- TEAM SECTION (PERSIS DENGAN REFERENSI DESAIN) -->
-  <section class="team-section">
-    <div class="team-header">
-      <div>
-        <div class="section-label">TALENTA DIVISI</div>
-        <h2 class="section-title">Anggota Tim</h2>
-      </div>
-      <div class="team-count">{{ ($totalAnggota ?? 0) > 0 ? $totalAnggota : 10 }} ANGGOTA AKTIF</div>
-    </div>
-
-    @php
-      $sampleMembers = [
-        ['nama' => 'Bagas Wahyu Dwi Utomo', 'jurusan' => 'S1 Teknik Telekomunikasi'],
-        ['nama' => 'Raditya Rizki Adi Putra', 'jurusan' => 'S1 Teknik Telekomunikasi'],
-        ['nama' => 'M. Abdad Mubarok', 'jurusan' => 'Teknik Informatika'],
-        ['nama' => 'Muhammad Abdul Rasyid', 'jurusan' => 'S1 Teknik Biomedis'],
-        ['nama' => 'Fadhil Nur Hidayat', 'jurusan' => 'S1 Teknik Telekomunikasi'],
-        ['nama' => 'Arya Pratama Wijaya', 'jurusan' => 'S1 Teknik Informatika'],
-        ['nama' => 'Dimas Wahyu Ramadhan', 'jurusan' => 'S1 Teknik Elektro'],
-        ['nama' => 'Farhan Dwi Kurniawan', 'jurusan' => 'S1 Teknik Telekomunikasi'],
-        ['nama' => 'Ilham Maulana Putra', 'jurusan' => 'S1 Rekayasa Perangkat Lunak'],
-        ['nama' => 'Naufal Rizky Ramadhan', 'jurusan' => 'S1 Sistem Informasi'],
-      ];
-
-      $formatMemberName = function($name) {
-        $name = preg_replace('/([A-Za-z]\.)([A-Za-z])/', '$1 $2', $name);
-        return ucwords(strtolower(trim($name)));
-      };
-    @endphp
-
-    <div class="team-grid">
-      @if (isset($anggota) && $anggota->count() > 0)
-        @foreach ($anggota as $item)
-          <div class="member-card">
-            <div class="member-circle-wrap">
-              @if ($item->foto)
-                <img src="{{ Storage::disk('s3')->url($item->foto) }}"
-                     alt="{{ $item->nama }}"
-                     class="member-avatar-img"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="member-initials-fallback" style="display: none;">
-                  <span class="member-initials-text">{{ strtoupper(substr($item->nama, 0, 2)) }}<span class="dot">.</span></span>
-                </div>
-              @else
-                <div class="member-initials-fallback">
-                  <span class="member-initials-text">{{ strtoupper(substr($item->nama, 0, 2)) }}<span class="dot">.</span></span>
-                </div>
-              @endif
-            </div>
-
-            <div class="member-name">{{ $formatMemberName($item->nama) }}</div>
-            <div class="member-role">{{ $item->jurusan }}</div>
-            <span class="member-status">ACTIVE</span>
-          </div>
-        @endforeach
-      @else
-        @foreach ($sampleMembers as $sm)
-          <div class="member-card">
-            <div class="member-circle-wrap">
-              <div class="member-initials-fallback">
-                <span class="member-initials-text">{{ strtoupper(substr($sm['nama'], 0, 2)) }}<span class="dot">.</span></span>
-              </div>
-            </div>
-
-            <div class="member-name">{{ $formatMemberName($sm['nama']) }}</div>
-            <div class="member-role">{{ $sm['jurusan'] }}</div>
-            <span class="member-status">ACTIVE</span>
-          </div>
-        @endforeach
-      @endif
-    </div>
-  </section>
-
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat-item">
-      <div class="stat-number">{{ ($totalAnggota ?? 0) > 0 ? $totalAnggota : 10 }}</div>
-      <div class="stat-label">Anggota Aktif</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">10G</div>
-      <div class="stat-label">Bandwidth Inti</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">128</div>
-      <div class="stat-label">Perangkat Jaringan</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">24/7</div>
-      <div class="stat-label">Monitoring Aktif</div>
-    </div>
-  </div>
-
-  <!-- CONTENT GRID -->
-  <div class="content-grid">
-    <!-- RESPONSIBILITIES -->
-    <div class="content-left">
-      <div class="section-label">TANGGUNG JAWAB &amp; PERAN</div>
-      <h2 class="section-title">Fokus Utama Divisi</h2>
-      <ul class="resp-list">
-        <li class="resp-item">
-          <span class="resp-num">01</span>
-          <span class="resp-text">
-            <strong>Desain &amp; Arsitektur Jaringan</strong>
-            Merancang topologi jaringan LAN, WAN, dan hybrid cloud yang terukur, redundan, dan sesuai kebutuhan industri.
-          </span>
-        </li>
-        <li class="resp-item">
-          <span class="resp-num">02</span>
-          <span class="resp-text">
-            <strong>Routing &amp; Switching</strong>
-            Mengonfigurasi dan mengoptimasi protokol routing dinamis (BGP, OSPF, EIGRP), manajemen VLAN, dan inter-switch trunking.
-          </span>
-        </li>
-        <li class="resp-item">
-          <span class="resp-num">03</span>
-          <span class="resp-text">
-            <strong>Keamanan Jaringan &amp; Perimeter</strong>
-            Menerapkan firewall, IDS/IPS, segmentasi jaringan, dan arsitektur zero-trust untuk perlindungan komprehensif.
-          </span>
-        </li>
-        <li class="resp-item">
-          <span class="resp-num">04</span>
-          <span class="resp-text">
-            <strong>VPN &amp; Akses Jarak Jauh</strong>
-            Membangun dan mengelola koneksi site-to-site serta VPN akses jarak jauh dengan IPSec, WireGuard, dan terowongan SSL/TLS.
-          </span>
-        </li>
-        <li class="resp-item">
-          <span class="resp-num">05</span>
-          <span class="resp-text">
-            <strong>Pemantauan Lalu Lintas &amp; Optimasi</strong>
-            Analisis traffic real-time, troubleshooting mendalam, dan optimasi performa throughput dengan NetFlow, SNMP, dan Wireshark.
-          </span>
-        </li>
-      </ul>
-    </div>
-
-    <!-- TOOLS & TECH STACK -->
-    <div class="content-right">
-      <div class="section-label">ALAT &amp; TEKNOLOGI</div>
-      <h2 class="section-title">Tech Stack Unggulan</h2>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <div class="tool-icon">ROUTING</div>
-          <div class="tool-name">Cisco IOS</div>
-          <div class="tool-desc">Platform routing dan switching enterprise untuk konfigurasi jaringan berskala besar dan berkeandalan tinggi.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">FIREWALL</div>
-          <div class="tool-name">pfSense</div>
-          <div class="tool-desc">Router dan firewall open-source berbasis FreeBSD dengan fitur keamanan enterprise yang sangat fleksibel.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">MONITORING</div>
-          <div class="tool-name">Zabbix / PRTG</div>
-          <div class="tool-desc">Pemantauan jaringan menyeluruh dengan visualisasi traffic real-time, peringatan instan, dan analisis histori.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">SDN</div>
-          <div class="tool-name">OpenDaylight</div>
-          <div class="tool-desc">Controller Software-Defined Networking untuk otomasi dan orkestrasi jaringan terpusat modern.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">VPN</div>
-          <div class="tool-name">WireGuard</div>
-          <div class="tool-desc">Protokol VPN modern dengan kriptografi canggih, performa kecepatan tinggi, dan konfigurasi yang efisien.</div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">ANALISIS</div>
-          <div class="tool-name">Wireshark</div>
-          <div class="tool-desc">Packet analyzer untuk inspeksi mendalam, troubleshooting protokol, dan analisis forensik lalu lintas data.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-
-</div>
-
-<!-- UNIVERSAL FOOTER -->
-@include('pages.footer.conten')
-
-</body>
-</html>
+@endpush

@@ -40,8 +40,8 @@
 body {
     min-height: 100vh;
     margin: 0;
-    background: #040406;
-    color: #fff;
+    background: var(--nev-bg);
+    color: var(--nev-ink);
     overflow-x: hidden;
     position: relative;
 }
@@ -51,7 +51,7 @@ body {
     position: fixed;
     width: 100%;
     height: 100%;
-    background: #040406;
+    background: var(--nev-bg);
     top: 0;
     left: 0;
     z-index: 0;
@@ -63,8 +63,8 @@ body {
     position: fixed;
     inset: 0;
     background-image: 
-        linear-gradient(rgba(255, 0, 51, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 0, 51, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(255, 49, 49, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 49, 49, 0.05) 1px, transparent 1px);
     background-size: 48px 48px;
     pointer-events: none;
     z-index: 1;
@@ -101,7 +101,7 @@ body {
 }
 
 .visimisi-section {
-    background: #000000 !important;
+    background: var(--nev-bg) !important;
     position: relative;
     z-index: 5;
     height: auto !important;
@@ -112,13 +112,13 @@ body {
 .divisions-section {
     position: relative;
     z-index: 5;
-    background-color: #060608 !important;
+    background-color: var(--nev-bg) !important;
     background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        linear-gradient(rgb(var(--nev-ink-rgb) / 0.027) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--nev-ink-rgb) / 0.027) 1px, transparent 1px);
     background-size: 36px 36px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--nev-line);
+    border-bottom: 1px solid var(--nev-line);
     height: auto !important;
     min-height: 0 !important;
     margin: 0 !important;
@@ -128,7 +128,7 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 25%, rgba(255, 0, 51, 0.05) 0%, transparent 65%);
+    background: radial-gradient(circle at 50% 25%, rgba(255, 49, 49, 0.05) 0%, transparent 65%);
     pointer-events: none;
     z-index: 1;
 }
@@ -163,19 +163,19 @@ body {
 
 @push('scripts')
 <!-- Particles CDN -->
-<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     /* Initialize Particles dengan Jaring-Jaring yang Jelas */
-    if (typeof particlesJS !== 'undefined') {
+    if (typeof particlesJS !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         particlesJS("particles-js", {
             particles: {
                 number: {
-                    value: 85,
+                    value: (window.innerWidth < 768 ? 28 : 55),
                     density: { enable: true, value_area: 800 }
                 },
-                color: { value: "#ff0033" },
+                color: { value: "#FF3131" },
                 shape: { type: "circle" },
                 opacity: {
                     value: 0.8,
@@ -188,13 +188,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 line_linked: {
                     enable: true,
                     distance: 160,
-                    color: "#ffffff",
+                    color: (document.documentElement.dataset.theme === 'dark' ? "#343a43" : "#c7ccd4"),
                     opacity: 0.5,
                     width: 1.25
                 },
                 move: {
                     enable: true,
-                    speed: 2.2,
+                    speed: 1.1,
                     direction: "none",
                     random: false,
                     straight: false,

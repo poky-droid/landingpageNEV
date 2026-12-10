@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Network Evolution</title>
-</head>
-<body>
-@include('pages.layout.navbar')
+@extends('pages.layout.master')
 
+@section('title', 'About')
+
+@section('content')
 <section class="about-section">
 
   <!-- ── HERO ── -->
@@ -16,15 +11,20 @@
       <div class="grid-lines"></div>
       <div class="glow-orb orb1"></div>
       <div class="glow-orb orb2"></div>
+      <svg class="orn-quarter" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100A100 100 0 0 1 0 100Z" fill="#FF3131"/></svg>
+      <svg class="orn-globe" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-width="1">
+        <defs><linearGradient id="ornG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0B0D"/><stop offset="1" stop-color="#FF3131"/></linearGradient></defs>
+        <g stroke="url(#ornG)"><circle cx="100" cy="100" r="90"/><ellipse cx="100" cy="100" rx="90" ry="35"/><ellipse cx="100" cy="100" rx="35" ry="90"/><ellipse cx="100" cy="100" rx="62" ry="90"/><path d="M10 100H190M100 10V190"/></g>
+      </svg>
     </div>
-    <div class="pill fade-in"><span class="pill-dot"></span>Network Evolution</div>
+    <div class="nev-tag fade-in about-kicker">Network Evolution</div>
     <h1 class="hero-title fade-up">
       <span class="dim">We build the</span><br>
       <span class="red">future</span> <span class="white">of networks</span>
     </h1>
-    <p class="hero-sub fade-up">A research-driven community pushing the boundaries of networking, cybersecurity, and digital infrastructure.</p>
+    <p class="hero-sub fade-up">A student research laboratory at Telkom University Purwokerto focused on networking, cybersecurity, and system administration.</p>
     <div class="hero-cta fade-up">
-      <a href="/#divisions" class="btn-primary">Explore Divisions</a>
+      <a href="/#divisions" class="nev-btn nev-btn-primary">Explore divisions</a>
     </div>
   </div>
 
@@ -47,16 +47,12 @@
   <!-- ── ABOUT PROSE ── -->
   <div class="inner-section">
     <div class="section-label reveal">Who We Are</div>
-    <h2 class="section-title reveal">A forward-thinking<br>platform for digital pioneers</h2>
     <div class="prose-grid">
       <div class="prose-card reveal left">
         <p>NETWORK EVOLUTION is dedicated to exploring the latest advancements in networking, cybersecurity, and digital infrastructure.</p>
       </div>
       <div class="prose-card reveal">
-        <p>Our mission is to empower individuals and organizations with knowledge, tools, and insights to thrive in the rapidly evolving digital world.</p>
-      </div>
-      <div class="prose-card reveal right">
-        <p>We focus on research, education, and innovation to bridge the gap between technology and human interaction.</p>
+        <p>We run bootcamps, knowledge-sharing sessions, and research projects so members gain hands-on infrastructure experience.</p>
       </div>
     </div>
   </div>
@@ -66,19 +62,19 @@
     <div class="section-label reveal">Core Principles</div>
     <h2 class="section-title reveal">Vision & Mission</h2>
     <div class="vm-grid vm-grid-single">
-      <div class="vm-card vision reveal left">
-        <div class="vm-number">01</div>
+      <div class="vm-card nev-card vision reveal left">
+        <div class="vm-number nev-num">01</div>
         <span class="vm-tag">Vision</span>
         <h2>Our Vision</h2>
         <p>To establish NEV as a collaborative, disciplined, and progressive research group. A place where all members grow in technical expertise and professional skills, while producing scientific work that has a tangible impact on the advancement of networking, system administration, and cybersecurity.</p>
 
         <div class="vm-divider"></div>
 
-        <div class="vm-number" style="margin-top: 8px;">02</div>
+        <div class="vm-number nev-num" style="margin-top: 8px;">02</div>
         <span class="vm-tag">Mission</span>
         <h2>Our Mission</h2>
         <ul class="vm-list">
-          <li><span class="vm-bullet"></span>Build a supportive and collaborative learning ecosystem.</li>
+          <li><span class="vm-bullet"></span>Guide new members through structured modules and hands-on practice.</li>
           <li><span class="vm-bullet"></span>Strengthen networking, system administration, and cybersecurity skills through research.</li>
           <li><span class="vm-bullet"></span>Develop professional soft skills: communication, leadership, and teamwork.</li>
           <li><span class="vm-bullet"></span>Encourage a consistent culture of research, knowledge sharing, and documentation.</li>
@@ -96,30 +92,30 @@
     <div class="values-grid reveal">
       <div class="value-item">
         <div class="value-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#FF0033" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
         </div>
         <h3>Research First</h3>
         <p>Research as the foundation of every decision and innovation.</p>
       </div>
       <div class="value-item">
         <div class="value-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#FF0033" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
-        <h3>Kolaboratif</h3>
+        <h3>Collaborative</h3>
         <p>Growing together is stronger than moving forward alone.</p>
       </div>
       <div class="value-item">
         <div class="value-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#FF0033" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
-        <h3>Progresif</h3>
+        <h3>Progressive</h3>
         <p>Always moving forward, adaptable to technological changes.</p>
       </div>
       <div class="value-item">
         <div class="value-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#FF0033" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <h3>Integritas</h3>
+        <h3>Integrity</h3>
         <p>Disciplined, honest, and responsible in every work.</p>
       </div>
     </div>
@@ -127,22 +123,23 @@
 
 </section>
 @include('pages.footer.conten')
+@endsection
 
+@push('styles')
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; }
 
 .about-section {
-    background: #060608;
-    font-family: 'Inter', sans-serif;
-    color: #fff;
+    background: var(--nev-bg);
+    font-family: var(--nev-font);
+    color: var(--nev-ink);
     overflow: hidden;
 }
 body {
     margin: 0;
     padding: 0;
-    background: #000;
+    background: var(--nev-bg);
     min-height: 100%;
     overflow-x: hidden;
 }
@@ -162,37 +159,30 @@ body {
 }
 
 .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+.orn-quarter { position: absolute; left: 0; top: 0; width: clamp(90px, 14vw, 180px); height: auto; }
+.orn-globe { position: absolute; right: 4%; bottom: 6%; width: clamp(110px, 16vw, 220px); height: auto; opacity: .35; }
+[data-theme="dark"] .orn-globe { opacity: .5; }
+@media (max-width: 560px) { .orn-globe { display: none; } .orn-quarter { width: 52px; } }
+
 
 .grid-lines {
     position: absolute; inset: 0;
     background-image:
-        linear-gradient(rgba(255,0,51,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,0,51,0.04) 1px, transparent 1px);
+        linear-gradient(rgba(255, 49, 49, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 49, 49, 0.04) 1px, transparent 1px);
     background-size: 60px 60px;
 }
 
 .glow-orb { position: absolute; border-radius: 50%; filter: blur(80px); }
 .orb1 {
     width: 500px; height: 500px;
-    background: #FF0033; opacity: 0.12;
+    background: var(--nev-accent); opacity: 0.12;
     top: -150px; left: 50%; transform: translateX(-50%);
 }
 .orb2 {
     width: 250px; height: 250px;
-    background: #FF0033; opacity: 0.06;
+    background: var(--nev-accent); opacity: 0.06;
     bottom: 0; right: 8%;
-}
-
-.pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
-    color: #FF0033; border: 1px solid rgba(255,0,51,0.3);
-    padding: 6px 18px; border-radius: 999px; margin-bottom: 28px;
-    position: relative; z-index: 1;
-}
-.pill-dot {
-    width: 6px; height: 6px; border-radius: 50%; background: #FF0033;
-    animation: blink 2s infinite;
 }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
@@ -204,13 +194,13 @@ body {
     margin-bottom: 20px;
     position: relative; z-index: 1;
 }
-.hero-title .white { color: #fff; }
-.hero-title .red   { color: #FF0033; }
-.hero-title .dim   { color: rgba(255,255,255,0.2); }
+.hero-title .white { color: var(--nev-ink); }
+.hero-title .red   { color: var(--nev-accent); }
+.hero-title .dim   { color: var(--nev-muted); }
 
 .hero-sub {
     max-width: 460px;
-    color: #666;
+    color: var(--nev-muted);
     font-size: clamp(0.85rem, 3vw, 1rem);
     line-height: 1.75;
     font-weight: 300;
@@ -224,43 +214,33 @@ body {
     position: relative; z-index: 1;
 }
 
-.btn-primary {
-    background: #FF0033; color: #fff; border: none;
-    padding: 13px 30px; border-radius: 8px;
-    font-size: 0.88rem; font-weight: 600; letter-spacing: 0.5px;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.2s;
-    display: inline-block;
-}
-.btn-primary:hover { background: #cc0028; transform: translateY(-2px); color: #fff; }
-
 .btn-outline {
-    background: transparent; color: #fff;
-    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent; color: var(--nev-ink);
+    border: 1px solid var(--nev-line);
     padding: 13px 30px; border-radius: 8px;
     font-size: 0.88rem; font-weight: 500;
     text-decoration: none; transition: all 0.2s; display: inline-block;
 }
-.btn-outline:hover { border-color: rgba(255,0,51,0.5); color: #FF0033; }
+.btn-outline:hover { border-color: var(--nev-line-strong); color: var(--nev-accent-text); }
 
 /* ── STATS STRIP ── */
 .stats-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid rgba(255,255,255,0.06);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-top: 1px solid var(--nev-line);
+    border-bottom: 1px solid var(--nev-line);
 }
 .stat-item {
     padding: 32px 20px; text-align: center;
-    border-right: 1px solid rgba(255,255,255,0.06);
+    border-right: 1px solid var(--nev-line);
 }
 .stat-item:last-child { border-right: none; }
 .stat-num {
     font-size: 2.2rem; font-weight: 800;
-    color: #FF0033; letter-spacing: -1px;
+    color: var(--nev-accent); letter-spacing: -1px;
 }
 .stat-lbl {
-    font-size: 0.68rem; color: #555;
+    font-size: 0.68rem; color: var(--nev-ink-2);
     letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px;
 }
 
@@ -270,13 +250,13 @@ body {
 .section-label {
     display: flex; align-items: center; gap: 10px;
     font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
-    color: #FF0033; margin-bottom: 16px;
+    color: var(--nev-accent-text); margin-bottom: 16px;
 }
-.section-label::before { content:''; width: 24px; height: 1px; background: #FF0033; }
+.section-label::before { content:''; width: 24px; height: 1px; background: var(--nev-accent); }
 
 .section-title {
     font-size: clamp(1.4rem, 3.5vw, 2.2rem);
-    font-weight: 700; color: #fff;
+    font-weight: 700; color: var(--nev-ink);
     letter-spacing: -0.5px; margin-bottom: 0; line-height: 1.25;
 }
 
@@ -287,13 +267,13 @@ body {
     gap: 20px; margin-top: 32px;
 }
 .prose-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(255,255,255,0.06);
+    background: transparent;
+    border: 1px solid var(--nev-line);
     border-radius: 12px; padding: 24px;
     transition: border-color 0.3s;
 }
-.prose-card:hover { border-color: rgba(255,0,51,0.2); }
-.prose-card p { color: #777; font-size: 0.9rem; line-height: 1.8; font-weight: 300; margin: 0; }
+.prose-card:hover { border-color: var(--nev-line-strong); }
+.prose-card p { color: var(--nev-muted); font-size: 0.9rem; line-height: 1.8; font-weight: 300; margin: 0; }
 
 /* ── VISION MISSION ── */
 .vm-grid {
@@ -307,43 +287,35 @@ body {
     margin-left: auto;
     margin-right: auto;
 }
-.vm-card {
-    border-radius: 16px; padding: 40px;
-    position: relative; overflow: hidden;
-    transition: transform 0.35s, box-shadow 0.35s;
-}
-.vm-card.vision  { background: rgba(255,0,51,0.06); border: 1px solid rgba(255,0,51,0.2); }
-.vm-card:hover   { transform: translateY(-6px); }
-.vm-card.vision:hover  { box-shadow: 0 24px 60px rgba(255,0,51,0.15); }
+.vm-card { padding: 32px; position: relative; overflow: hidden; }
+.vm-number { margin-bottom: 12px; }
+.about-kicker { margin-bottom: 24px; position: relative; z-index: 1; }
+
+
+.vm-card.vision:hover  { box-shadow: none; }
 
 .vm-divider {
     border: none;
-    border-top: 1px solid rgba(255,0,51,0.15);
+    border-top: 1px solid var(--nev-line-strong);
     margin: 32px 0;
 }
 
-.vm-number {
-    font-size: 4.5rem; font-weight: 900; line-height: 1;
-    letter-spacing: -3px; opacity: 0.1; color: #FF0033; margin-bottom: 16px;
-}
-
 .vm-tag {
-    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
-    color: #FF0033; margin-bottom: 12px; display: block;
-}
-.vm-card h2 { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 16px; }
-.vm-card p  { color: #888; font-size: 0.88rem; line-height: 1.8; font-weight: 300; }
+    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--nev-muted); margin-bottom: 8px; display: block;}
+.vm-card h2 { font-size: 1.3rem; font-weight: 700; color: var(--nev-ink); margin-bottom: 16px; }
+.vm-card p  { color: var(--nev-muted); font-size: 0.88rem; line-height: 1.8; font-weight: 300; }
 
 .vm-list { list-style: none; padding: 0; margin: 0; }
 .vm-list li {
-    color: #888; font-size: 0.85rem; line-height: 1.7; font-weight: 300;
-    padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--nev-muted); font-size: 0.85rem; line-height: 1.7; font-weight: 300;
+    padding: 9px 0; border-bottom: 1px solid var(--nev-line);
     display: flex; gap: 12px; align-items: flex-start;
 }
 .vm-list li:last-child { border-bottom: none; }
 .vm-bullet {
     width: 4px; height: 4px; min-width: 4px; border-radius: 50%;
-    background: #FF0033; margin-top: 9px; flex-shrink: 0;
+    background: var(--nev-accent); margin-top: 9px; flex-shrink: 0;
 }
 
 /* ── CORE VALUES ── */
@@ -351,20 +323,19 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 1px;
-    background: rgba(255,255,255,0.06);
-    border-radius: 16px; overflow: hidden; margin-top: 32px;
+    background: var(--nev-surface);
+    border: 1px solid var(--nev-line); border-radius: 8px; overflow: hidden; margin-top: 32px;
 }
-.value-item { background: #060608; padding: 28px 24px; transition: background 0.3s; }
-.value-item:hover { background: rgba(255,0,51,0.05); }
+.value-item { background: var(--nev-bg); padding: 28px 24px; transition: background 0.3s; }
+
 .value-icon {
-    width: 36px; height: 36px; border-radius: 8px;
-    border: 1px solid rgba(255,0,51,0.3);
+    width: 36px; height: 36px; border-radius: 6px;
+    border: 1px solid var(--nev-line); color: var(--nev-ink-2);
     display: flex; align-items: center; justify-content: center;
-    margin-bottom: 16px;
-}
+    margin-bottom: 16px;}
 .value-icon svg { width: 18px; height: 18px; }
-.value-item h3 { font-size: 0.9rem; font-weight: 600; color: #fff; margin: 0 0 8px; }
-.value-item p  { font-size: 0.8rem; color: #555; line-height: 1.7; font-weight: 300; margin: 0; }
+.value-item h3 { font-size: 0.9rem; font-weight: 600; color: var(--nev-ink); margin: 0 0 8px; }
+.value-item p  { font-size: 0.8rem; color: var(--nev-ink-2); line-height: 1.7; font-weight: 300; margin: 0; }
 
 /* ── REVEAL ANIMATIONS ── */
 .fade-in { animation: fadeIn 0.8s ease both; }
@@ -395,8 +366,6 @@ body {
     .orb1 { width: 260px; height: 260px; opacity: 0.08; top: -80px; }
     .orb2 { display: none; }
     .grid-lines { background-size: 40px 40px; }
-
-    .pill { font-size: 9px; letter-spacing: 1.5px; padding: 5px 12px; margin-bottom: 20px; }
     .hero-title { letter-spacing: -0.5px; margin-bottom: 16px; }
     .hero-sub { font-size: 0.875rem; margin-bottom: 28px; }
 
@@ -406,7 +375,7 @@ body {
     .stats-strip { grid-template-columns: 1fr; }
     .stat-item {
         border-right: none;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
+        border-bottom: 1px solid var(--nev-line);
         padding: 20px 16px;
     }
     .stat-item:last-child { border-bottom: none; }
@@ -417,13 +386,12 @@ body {
 
     .vm-grid { grid-template-columns: 1fr; gap: 16px; }
     .vm-card { padding: 28px 22px; }
-    .vm-card:hover { transform: none; box-shadow: none; }
-    .vm-number { font-size: 3rem; }
+
     .vm-divider { margin: 24px 0; }
 
     .values-grid { grid-template-columns: repeat(2, 1fr); }
     .value-item { padding: 20px 16px; }
-    .value-item:hover { background: #060608; }
+    .value-item:hover { background: var(--nev-bg); }
 
     .reveal.left, .reveal.right { transform: translateY(24px); }
 }
@@ -440,7 +408,9 @@ body {
     .hero-cta { max-width: 100%; }
 }
 </style>
+@endpush
 
+@push('scripts')
 <script>
 const revealEls = document.querySelectorAll('.reveal');
 const observer  = new IntersectionObserver(entries => {
@@ -448,5 +418,4 @@ const observer  = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 revealEls.forEach(el => observer.observe(el));
 </script>
-</body>
-</html>
+@endpush
