@@ -10,7 +10,7 @@ class ModulKonten extends Model
     protected $table = 'modul_konten';
     public $timestamps = false;
 
-    protected $fillable = ['modul_id', 'tipe', 'isi_text', 'isi_file', 'urutan'];
+    protected $fillable = ['modul_id', 'tipe', 'isi_text', 'bahasa', 'isi_file', 'urutan'];
 
     public function modul()
     {

@@ -1,8 +1,7 @@
 {{-- Daftar modul dari database. Data: $moduls (ModulController@index) --}}
 <section class="nev-modules" aria-labelledby="modulesHeading">
   <header class="nev-modules-head">
-    <p class="eyebrow">Learning Modules</p>
-    <h2 id="modulesHeading" class="nev-modules-title">Practical &amp; Learning Modules</h2>
+    <h2 id="modulesHeading" class="nev-modules-title">Learning Modules</h2>
     @if($divisiList->isNotEmpty())
     <div class="nev-modules-filter" role="tablist" aria-label="Filter by division">
       <button type="button" class="nev-btn nev-btn-secondary nev-btn-sm nev-chip is-active" data-filter="all">All</button>
@@ -18,8 +17,7 @@
   @else
   <div class="nev-modules-grid">
     @foreach($moduls as $m)
-    <a href="{{ $m->link }}" class="nev-module-card nev-card" data-reveal data-divisi="d{{ $m->divisi_id }}"
-       @if($m->url_eksternal) target="_blank" rel="noopener" @if(str_contains($m->url_eksternal, 'medium.networkevolution.my.id')) data-transition="medium" @endif @endif>
+    <a href="{{ $m->link }}" class="nev-module-card nev-card" data-reveal data-divisi="d{{ $m->divisi_id }}">
       <div class="nev-module-media nev-zoom">
         @if($m->cover_url)
         <img class="nev-module-cover" src="{{ $m->cover_url }}" alt="" loading="lazy" decoding="async">
@@ -34,7 +32,8 @@
         </div>
         <h3 class="nev-module-title">{{ $m->nama_modul }}</h3>
         @if($m->deskripsi)<p class="nev-module-desc">{{ \Illuminate\Support\Str::limit($m->deskripsi, 140) }}</p>@endif
-        <span class="nev-module-cta"><span class="nev-link">{{ $m->url_eksternal ? 'Read on Medium' : 'Open module' }}</span></span>
+        @if($m->anggota)<p class="nev-module-author">{{ $m->anggota->nama }}</p>@endif
+        <span class="nev-module-cta"><span class="nev-link">Read module</span></span>
       </div>
     </a>
     @endforeach
@@ -58,6 +57,7 @@
 .nev-module-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .nev-module-meta { display: flex; gap: 6px; flex-wrap: wrap; }
 .nev-module-title { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin: 0; color: var(--nev-ink); }
+.nev-module-author { font-size: .8rem; color: var(--nev-muted); margin: 0; }
 .nev-module-desc { font-size: .9rem; line-height: 1.55; color: var(--nev-muted); margin: 0; }
 .nev-module-cta { margin-top: auto; padding-top: 6px; font-size: .85rem; font-weight: 600; }
 .nev-modules-empty { text-align: center; color: var(--nev-muted); background: var(--nev-surface); border: 1px dashed var(--nev-line-strong); border-radius: 8px; padding: 32px 20px; margin: 0; }

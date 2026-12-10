@@ -63,7 +63,7 @@ class ModulResource extends Resource
                 TextInput::make('urutan')->numeric()->default(0),
                 Textarea::make('deskripsi')->rows(3)->columnSpanFull(),
                 TextInput::make('url_eksternal')->label('Link eksternal (Medium, GitHub, dll.)')->url()->columnSpanFull()
-                    ->helperText('Jika diisi dan isi modul kosong, kartu modul langsung membuka link ini.'),
+                    ->helperText('Opsional. Tampil sebagai tautan "Originally published on NEV Medium" di akhir artikel.'),
                 FileUpload::make('cover')->image()->imageEditor()->disk(Media::disk())->visibility('public')->directory('modul')->maxSize(4096),
                 Toggle::make('is_published')->label('Terbitkan')->default(true)->inline(false),
             ]),
@@ -73,13 +73,20 @@ class ModulResource extends Resource
                     ->collapsible()->cloneable()
                     ->itemLabel(fn (array $state) => match ($state['tipe'] ?? null) {
                         'image' => 'Foto', 'file' => 'Lampiran',
+                        'heading' => 'Judul: ' . \Illuminate\Support\Str::limit($state['isi_text'] ?? '', 50),
+                        'code' => 'Kode: ' . \Illuminate\Support\Str::limit($state['isi_text'] ?? '', 50),
                         default => \Illuminate\Support\Str::limit($state['isi_text'] ?? 'Paragraf', 60),
                     })
                     ->schema([
-                        Select::make('tipe')->options(['text' => 'Paragraf', 'image' => 'Foto', 'file' => 'File lampiran'])
+                        Select::make('tipe')->options(['text' => 'Paragraf', 'heading' => 'Judul bagian (heading)', 'code' => 'Blok kode / perintah', 'image' => 'Foto', 'file' => 'File lampiran'])
                             ->default('text')->required()->live(),
-                        Textarea::make('isi_text')->label('Paragraf')->rows(4)
-                            ->visible(fn (Get $get) => $get('tipe') === 'text')->required(fn (Get $get) => $get('tipe') === 'text'),
+                        Textarea::make('isi_text')->label(fn (Get $get) => match ($get('tipe')) { 'heading' => 'Judul bagian', 'code' => 'Kode / perintah', default => 'Paragraf' })
+                            ->rows(fn (Get $get) => $get('tipe') === 'code' ? 8 : 4)
+                            ->extraInputAttributes(fn (Get $get) => $get('tipe') === 'code' ? ['style' => 'font-family: monospace'] : [])
+                            ->helperText(fn (Get $get) => $get('tipe') === 'text' ? 'Tebal: **teks**' : null)
+                            ->visible(fn (Get $get) => in_array($get('tipe'), ['text', 'heading', 'code']))->required(fn (Get $get) => in_array($get('tipe'), ['text', 'heading', 'code'])),
+                        TextInput::make('bahasa')->label('Bahasa kode (opsional)')->placeholder('bash')->maxLength(30)
+                            ->visible(fn (Get $get) => $get('tipe') === 'code'),
                         FileUpload::make('isi_file')->label('File')->disk(Media::disk())->visibility('public')->directory('modul')
                             ->image(fn (Get $get) => $get('tipe') === 'image')
                             ->maxSize(5120)

@@ -9,7 +9,7 @@ class ModulController extends Controller
 {
     public function index()
     {
-        $moduls = Modul::published()->with('divisi')->orderBy('urutan')->latest('created_at')->get();
+        $moduls = Modul::published()->with(['divisi', 'anggota'])->orderBy('urutan')->latest('created_at')->get();
 
         return view('pages.modul.index', [
             'moduls'      => $moduls,
@@ -26,10 +26,6 @@ class ModulController extends Controller
         if (! $modul) {
             return redirect('/modules');
         }
-        if ($modul->url_eksternal && $modul->konten->isEmpty()) {
-            return redirect()->away($modul->url_eksternal);
-        }
-
         return view('pages.modul.show', compact('modul'));
     }
 }

@@ -58,9 +58,9 @@ class Modul extends Model
         return Media::url($this->cover);
     }
 
-    /** Link utama kartu modul: artikel eksternal (Medium) jika ada, kalau tidak halaman detail */
+    /** Link kartu modul: selalu halaman detail di situs ini */
     public function getLinkAttribute(): string
     {
-        return $this->url_eksternal ?: url('/modules/' . $this->id);
+        return url('/modules/' . $this->id);
     }
 }

@@ -3,7 +3,9 @@
   "3 modul dari medium.networkevolution.my.id/modul (diakses 10 Des 2026). Judul dinormalkan ke Title Case; bahasa asli dipertahankan.",
   "deskripsi null = tidak tercantum di sumber; isi lewat admin bila perlu. level tidak tercantum di sumber.",
   "Modul LXC punya 5 penulis di sumber; kolom anggota_id hanya 1, jadi dipakai penulis pertama.",
-  "cover null: gambar thumbnail artikel ada di resourse.tutorialku.my.id yang tidak bisa diakses (10 Des 2026); isi lewat admin atau unduh manual ke public/images/modules/<slug>.webp lalu isi path."
+  "konten: diimpor dari halaman url_eksternal (10 Des 2026). Baris teks yang di-wrap keras di sumber digabung menjadi paragraf; **teks** = tebal. Gambar/lampiran di resourse.tutorialku.my.id tidak bisa diakses dan dilewati.",
+  "konten: diimpor dari halaman url_eksternal (10 Des 2026). Baris teks yang di-wrap keras di sumber digabung menjadi paragraf; **teks** = tebal. Gambar/lampiran di resourse.tutorialku.my.id tidak bisa diakses dan dilewati.",
+  "konten: diimpor dari halaman url_eksternal (10 Des 2026). Baris teks yang di-wrap keras di sumber digabung menjadi paragraf; **teks** = tebal. Gambar/lampiran di resourse.tutorialku.my.id tidak bisa diakses dan dilewati."
  ],
  "modules": [
   {
@@ -17,7 +19,126 @@
    "level": null,
    "url_eksternal": "https://medium.networkevolution.my.id/modul/NGINX-WEB-SERVER-INSTALLATION-ON-LINUX",
    "urutan": 1,
-   "cover": null
+   "cover": "/images/modules/nginx-web-server-installation-on-linux.webp",
+   "konten": [
+    {
+     "tipe": "text",
+     "isi_text": "Web server adalah perangkat lunak yang berfungsi untuk menerima, memproses, dan memberikan respons terhadap permintaan (request) dari client, seperti web browser, melalui protokol HTTP atau HTTPS. Ketika pengguna mengakses sebuah website, browser akan mengirimkan request ke web server. Selanjutnya, web server akan mengambil sumber daya yang diminta, seperti file HTML, CSS, JavaScript, gambar, maupun hasil pemrosesan aplikasi, kemudian mengirimkannya kembali kepada client sehingga halaman website dapat ditampilkan."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Salah satu web server yang paling populer adalah Nginx (dibaca \"Engine-X\"). Nginx merupakan web server open-source yang dikenal memiliki performa tinggi, ringan, dan mampu menangani ribuan koneksi secara bersamaan dengan penggunaan sumber daya yang efisien. Selain berfungsi sebagai web server, Nginx juga dapat digunakan sebagai reverse proxy, load balancer, HTTP cache, dan API gateway. Karena stabilitas, keamanan, dan kecepatannya, Nginx menjadi salah satu web server yang paling banyak digunakan di dunia."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Sebelum sebuah website atau aplikasi web dapat diakses oleh pengguna melalui internet maupun jaringan lokal, diperlukan proses instalasi web server pada sistem operasi. Pada sistem operasi Linux, instalasi Nginx merupakan langkah awal dalam membangun lingkungan server yang siap digunakan untuk melayani permintaan dari client. Setelah proses instalasi selesai, administrator dapat melakukan konfigurasi lebih lanjut, seperti membuat virtual host, mengaktifkan HTTPS menggunakan SSL/TLS, mengonfigurasi reverse proxy, hingga mengoptimalkan performa server."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Secara sederhana, web server dapat dianalogikan seperti seorang resepsionis di sebuah gedung perkantoran. Ketika seorang tamu (client) datang dan meminta informasi atau ingin bertemu dengan seseorang, resepsionis akan menerima permintaan tersebut, mencari tujuan yang dimaksud, kemudian memberikan informasi atau mengarahkan tamu ke tempat yang tepat. Demikian pula dengan web server, setiap kali browser mengirimkan request untuk mengakses sebuah website, web server akan memproses permintaan tersebut, mengambil data yang diperlukan, kemudian mengirimkan respons kembali kepada pengguna."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Nginx menggunakan arsitektur event-driven dan asynchronous, yaitu sebuah pendekatan yang memungkinkan satu proses menangani banyak koneksi secara bersamaan tanpa harus membuat proses atau thread baru untuk setiap client. Arsitektur ini membuat Nginx mampu memberikan performa tinggi dengan penggunaan CPU dan memori yang lebih efisien dibandingkan model web server tradisional yang menggunakan satu proses atau thread untuk setiap koneksi."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Secara umum, Nginx terdiri dari dua komponen utama, yaitu Master Process dan Worker Process. Master Process bertugas membaca file konfigurasi, mengelola Worker Process, serta melakukan proses reload atau restart konfigurasi tanpa menghentikan layanan. Sementara itu, Worker Process bertanggung jawab menerima dan memproses seluruh request dari client. Jumlah Worker Process dapat disesuaikan dengan jumlah inti (core) prosesor agar kinerja server lebih optimal."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Alur kerja Nginx dimulai ketika browser mengirimkan request HTTP atau HTTPS ke server. Request tersebut diterima oleh Worker Process yang aktif. Berdasarkan konfigurasi yang telah ditentukan, Nginx akan memutuskan bagaimana request diproses. Apabila yang diminta adalah file statis, seperti HTML, CSS, JavaScript, atau gambar, Nginx akan langsung mengambil file tersebut dari direktori web dan mengirimkannya kembali kepada client. Namun, apabila request memerlukan pemrosesan aplikasi, misalnya aplikasi Laravel, Nginx akan meneruskan request tersebut ke PHP-FPM. Setelah aplikasi menghasilkan respons, Nginx akan mengirimkan hasilnya kembali ke browser pengguna."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Secara sederhana, cara kerja Nginx dapat dianalogikan seperti petugas penerima tamu di sebuah gedung perkantoran. Setiap tamu yang datang akan diterima oleh petugas, kemudian diarahkan ke ruangan yang sesuai berdasarkan kebutuhannya. Jika tamu hanya memerlukan dokumen, petugas dapat langsung memberikannya. Namun, jika tamu ingin bertemu dengan staf tertentu, petugas akan menghubungi staf tersebut terlebih dahulu sebelum menyampaikan hasilnya kepada tamu. Dengan mekanisme ini, seluruh permintaan dapat diproses secara cepat, teratur, dan efisien."
+    },
+    {
+     "tipe": "heading",
+     "isi_text": "Spesifikasi Kebutuhan"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Komponen Spesifikasi Minimum"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "CPU 1 Core"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "RAM 512 MB"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Ruang Penyimpanan 10 GB"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Sistem Operasi Ubuntu, Debian, CentOS, RHEL, atau FreeBSD"
+    },
+    {
+     "tipe": "heading",
+     "isi_text": "LANGKAH KERJA"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "1. Update repository dengan perintah"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "sudo apt update && upgrade -y",
+     "bahasa": "bash"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "2. Install nginx"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "sudo apt install nginx -y",
+     "bahasa": "bash"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "3. Check status nginx dan pastikan statsunya active (running )"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "sudo systemctl status nginx",
+     "bahasa": "bash"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "4. Check ip"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "ip a",
+     "bahasa": "bash"
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/nginx-web-server-installation-on-linux/01.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "5. Buka di browser dengan ip yang sudah di dapat dengan format"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "http://IP_server_anda",
+     "bahasa": "bash"
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/nginx-web-server-installation-on-linux/02.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "ketika nginx ter install dengan benar maka tampilan awalnya akan seperti diatas"
+    }
+   ]
   },
   {
    "nama_modul": "Konfigurasi OSPF Multi Area pada GNS3",
@@ -30,7 +151,218 @@
    "level": null,
    "url_eksternal": "https://medium.networkevolution.my.id/modul/KONFIGURASI-OSPF-MULTI-AREA-PADA-GNS3",
    "urutan": 2,
-   "cover": null
+   "cover": "/images/modules/konfigurasi-ospf-multi-area-gns3.webp",
+   "konten": [
+    {
+     "tipe": "text",
+     "isi_text": "Halo Nevers!"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Di modul ini kita bakal mempelajari salah satu Dynamic Routing di perangkat Cisco menggunakan aplikasi GNS3, yang sangat penting dan sering sekali dipakai di lingkungan infrastruktur enterprise. Selamat membaca ya!"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Open Shortest Path First (OSPF) merupakan protokol routing dinamis berbasis linkstate yang digunakan dalam satu Autonomous System (AS). OSPF dirancang untuk jaringan berskala menengah hingga besar karena memiliki konvergensi yang cepat, mendukung subnetting (VLSM), serta mampu membagi jaringan ke dalam beberapa area. Pada implementasi yang lebih kompleks, OSPF menggunakan konsep Multi Area, yaitu pembagian jaringan menjadi beberapa area untuk meningkatkan efisiensi dan skalabilitas. Dalam desain ini terdapat Area 0 (Backbone Area) sebagai pusat koneksi, serta area lain yang disebut non-backbone area seperti Area 1 atau Area 2. Pembagian area bertujuan untuk mengurangi beban pemrosesan dan membatasi penyebaran informasi routing."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "OSPF bekerja menggunakan konsep link-state, di mana setiap router membangun gambaran topologi jaringan dalam bentuk Link-State Database (LSDB). Proses kerja OSPF secara umum meliputi:"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "1.     Pembentukan neighbor menggunakan paket Hello."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "2.     Pertukaran informasi link-state dalam bentuk LSA (Link-State Advertisement)."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "3.     Pembentukan LSDB yang identik dalam satu area."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "4.     Perhitungan jalur terpendek menggunakan algoritma Shortest Path First (SPF)."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pada OSPF Multi Area, prinsip utamanya adalah membatasi perhitungan SPF hanya dalam lingkup area masing-masing. Informasi antar area tidak dikirim secara detail, melainkan diringkas oleh router khusus yang disebut Area Border Router (ABR). Dengan cara ini, ukuran LSDB menjadi lebih kecil dan proses perhitungan routing lebih efisien."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Area 0 berperan sebagai backbone yang menghubungkan semua area. Setiap area non-backbone harus memiliki koneksi ke Area 0 agar pertukaran informasi routing antar area dapat berjalan dengan baik."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Komponen OSPF Multi Area:"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "**1.     Area 0 (Backbone)**"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Area 0 merupakan inti dari seluruh struktur OSPF Multi Area. Semua area lain harus terhubung ke area ini. Backbone area berfungsi sebagai jalur transit pertukaran informasi antar area."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "**2.     Non-Backbone Area**"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Non-backbone area adalah area selain Area 0, misalnya Area 1 atau Area 2. Area ini biasanya digunakan untuk membagi jaringan berdasarkan lokasi atau departemen. Router dalam area ini hanya menyimpan informasi topologi dalam lingkup area tersebut."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "**3.     Area Border Router (ABR)**"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "ABR adalah router yang memiliki minimal satu interface di Area 0 dan satu interface di area lain. ABR berfungsi sebagai penghubung antar area dan bertanggung jawab meneruskan serta meringkas informasi routing."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "**4.     Stub Area**"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Stub Area adalah tipe area khusus yang tidak menerima LSA Type 5 (external route). Sebagai pengganti, ABR memberikan default route (0.0.0.0/0) ke area tersebut. Stub Area cocok untuk jaringan cabang yang tidak membutuhkan informasi routing eksternal secara detail."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "**5.     NSSA (Not So Stubby Area)**"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "NSSA merupakan pengembangan dari Stub Area yang tetap memungkinkan adanya route eksternal. Pada NSSA, route eksternal menggunakan LSA Type 7 yang kemudian diubah oleh ABR menjadi LSA Type 5 saat diteruskan ke backbone."
+    },
+    {
+     "tipe": "text",
+     "isi_text": "**6.     Jenis LSA (Link-State Advertisment)**"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Beberapa jenis LSA yang umum dalam OSPF Multi Area:"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "a.      Type 1 : Router LSA"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "b.     Type 2 : Network LSA"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "c.      Type 3 : Summary LSA (antar area)"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "d.     Type 5 : External LSA"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "e.      Type 7 : NSSA External LSA"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pemahaman tentang jenis LSA membantu dalam analisis routing table dan proses troubleshooting."
+    },
+    {
+     "tipe": "heading",
+     "isi_text": "LANGKAH PENGERJAAN"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Buat TOPOLOGI pada GNS3 seperti pada gambar dibawah ini"
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/konfigurasi-ospf-multi-area-gns3/01.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi IP Address untuk Router 1"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "Cisco-Router1#conf t\nCisco-Router1(config)#int fa 0/0\nCisco-Router1(config-if)#ip add 10.10.10.1 255.255.255.252\nCisco-Router1(config-if)#no sh\nCisco-Router1(config-if)#int\nCisco-Router1(config-if)#int fa1/0\nCisco-Router1(config-if)#ip add 192.168.1.1 255.255.255.0\nCisco-Router1(config-if)#no sh\nCisco-Router1(config-if)#do wr\nCisco-Router1(config-if)#",
+     "bahasa": "cisco"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi IP Address untuk Router 2"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "Cisco-Router2#conf t\nCisco-Router2(config)#int fa0/0\nCisco-Router2(config-if)#ip add 10.10.10.2 255.255.255.252\nCisco-Router2(config-if)#no sh\nCisco-Router2(config-if)#int fa\nCisco-Router2(config-if)#int fa 1/0\nCisco-Router2(config-if)#ip add 23.23.23.1 255.255.255.252\nCisco-Router2(config-if)#no sh\nCisco-Router2(config-if)#int fa\nCisco-Router2(config-if)#int fa 2/0\nCisco-Router2(config-if)#ip add 24.24.24.1 255.255.255.252\nCisco-Router2(config-if)#no sh\nCisco-Router2(config-if)#do wr\nCisco-Router2(config-if)#",
+     "bahasa": "cisco"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi IP Address untuk Router 3"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "Cisco-Router3#conf t\nCisco-Router3(config)#int fa 0/0\nCisco-Router3(config-if)#ip add 23.23.23.2 255.255.255.252\nCisco-Router3(config-if)#no sh\nCisco-Router3(config-if)#int fa1/0\nCisco-Router3(config-if)#\nCisco-Router3(config-if)#ip add 192.168.2.1 255.255.255.0\nCisco-Router3(config-if)#no sh\nCisco-Router3(config-if)#do wr\nCisco-Router3(config-if)#\nCisco-Router3(config-if)#",
+     "bahasa": "cisco"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi IP Address untuk Router 4"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "Cisco-Router4#conf t\nCisco-Router4(config)#int fa 0/0\nCisco-Router4(config-if)#ip add 24.24.24.2 255.255.255.252\nCisco-Router4(config-if)#no sh\nCisco-Router4(config-if)#int fa\nCisco-Router4(config-if)#int fa1/0\nCisco-Router4(config-if)#\nCisco-Router4(config-if)#ip add 192.168.3.1 255.255.255.0\nCisco-Router4(config-if)#no sh\nCisco-Router4(config-if)#do wr\nCisco-Router4(config-if)#",
+     "bahasa": "cisco"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi IP Address untuk setiap PC"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "PC1> ip 192.168.1.2/24 192.168.1.1\nPC1> save\nPC1>\nPC2> ip 192.168.2.2/24 192.168.2.1\nPC2> save\nPC2>\nPC3> ip 192.168.3.2/24 192.168.3.1\nPC3> save\nPC3>",
+     "bahasa": "cisco"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi OSPF STUB pada Router 1"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "Cisco-Router1(config)#router os\nCisco-Router1(config)#router ospf 99\nCisco-Router1(config-router)#network 10.10.10.0 0.0.0.3 area 1\nCisco-Router1(config-router)#network 192.168.1.0 0.0.0.255 area 1\nCisco-Router1(config-router)#area 1 stub\nCisco-Router1(config-router)#",
+     "bahasa": "cisco"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi OSPF ABR pada Router 2"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "Cisco-Router2(config)#router ospf 99\nCisco-Router2(config-router)#netw\nCisco-Router2(config-router)#network 10.10.10.0 0.0.0.3 area 1\nCisco-Router2(config-router)#network 23.23.23.0 0.0.0.3 area 0\nCisco-Router2(config-router)#network 24.24.24.0 0.0.0.3 area 2\nCisco-Router2(config-router)#area 1 stub\nCisco-Router2(config-router)#area 2 nssa\nCisco-Router2(config-router)#do wr\nCisco-Router2(config-router)#",
+     "bahasa": "cisco"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi OSPF Backbone pada Router 3"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "Cisco-Router3(config)#router ospf 99\nCisco-Router3(config-router)#net 23.23.23.0 0.0.0.3 area 0\nCisco-Router3(config-router)#net 192.168.2.0 0.0.0.255 area 0\nCisco-Router3(config-router)#net 192.168.2.0 0.0.0.255 area 0\nCisco-Router3(config-router)#do wr\nCisco-Router3(config-router)#",
+     "bahasa": "cisco"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Konfigurasi OSPF NSSA pada Router 4"
+    },
+    {
+     "tipe": "code",
+     "isi_text": "Cisco-Router4(config)#router ospf 99\nCisco-Router4(config-router)#net 24.24.24.0 0.0.0.3 area 2\nCisco-Router4(config-router)#net 192.168.3.0 0.0.0.255 area 2\nCisco-Router4(config-router)#area 2 nssa\nCisco-Router4(config-router)#do wr\nCisco-Router4(config-router)#",
+     "bahasa": "cisco"
+    }
+   ]
   },
   {
    "nama_modul": "Installing LXC Container in Proxmox",
@@ -47,7 +379,105 @@
    "level": null,
    "url_eksternal": "https://medium.networkevolution.my.id/modul/cara-install-LXC-container-di-proxmox",
    "urutan": 3,
-   "cover": null
+   "cover": "/images/modules/installing-lxc-container-in-proxmox.webp",
+   "konten": [
+    {
+     "tipe": "heading",
+     "isi_text": "langkah langkah"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Masuk Proxmox VE > Login akun proxmox yang sudah ada > klik **“ Create CT “.**"
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/01.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Masukkan **CT ID** sesuai preferensi masing-masing > isi kolom **Hostname** dan **Password** sesuai keinginan > isi kolom **Confirm Password** sama seperti password yang dibuat > klik **Next**"
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/02.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pada menu **Template** Klik OS yang ingin digunakan untuk LXC, contoh menggunakan Ubuntu 22.04 > Klik **Next**."
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/03.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pada menu **Disks** > Kolom **“Disk Size (GiB)”** isi dengan kepentingan masing-masing seperti contoh semisal 8 GB > klik **Next**."
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/04.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pada menu **CPU** > Kolom **“Cores”** isi dengan kebutuhan masing-masing, seperti contoh 1 cores > klik **Next**."
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/05.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pada menu **Memory** > kolom **“Memory (MiB)”**, isi dengan kebutuhan masing-masing, contoh menggunakan 4096 MB > kolom **“Swap (MiB)”**, isi juga dengan kebutuhan masing-masing > klik **Next**."
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/06.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pada menu **Network** > aktifkan **IPV4** dengan memilih menu **DHCP**, agar mendapatkan IP Address dari Server > Klik **Next**"
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/07.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pada menu **DNS** di skip saja > Klik **Next**."
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/08.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Pada menu **Confirm** > centang pada kotak **“Start After Created”** untuk menyalakan secara otomatis jika sudah selesai > Klik **Finish**."
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/09.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Tunggu hingga **Output** mengeluarkan script **TASK OK** > tutup tab tersebut dengan menekan **X** pada pojok kanan atas"
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/10.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "Jika sudah selesai > masuk ke **Console** > isi username dan password yang sudah dibuat tadi di awal > lalu **Enter**."
+    },
+    {
+     "tipe": "image",
+     "isi_file": "/images/modules/installing-lxc-container-in-proxmox/11.webp"
+    },
+    {
+     "tipe": "text",
+     "isi_text": "link download"
+    }
+   ]
   }
  ]
 }
