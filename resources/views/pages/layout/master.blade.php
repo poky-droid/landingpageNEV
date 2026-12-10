@@ -36,17 +36,17 @@
     <style>
         /* ===== NEV design tokens — light theme, mengikuti dashboard NEXMON ===== */
         :root {
-            --nev-bg: #ffffff;
-            --nev-surface: #ffffff;
-            --nev-surface-2: #f5f1ea;
-            --nev-paper: #f5f1ea;
+            --nev-bg: #eceef1;
+            --nev-surface: #f7f8fa;
+            --nev-surface-2: #e6e9ed;
+            --nev-paper: #e6e9ed;
             --nev-ink: #0a0b0d;
             --nev-ink-2: #3b3f46;
             --nev-muted: #5f6672;
-            --nev-line: #e7e3dc;
-            --nev-line-strong: #d3cec4;
+            --nev-line: #dadde2;
+            --nev-line-strong: #c3c8cf;
             --nev-accent: #ff3131;
-            --nev-accent-text: #d91e1e;
+            --nev-accent-text: #c81a1a; /* sedikit lebih gelap dari brand #D91E1E agar teks merah tetap AA (>=4.5) di atas bg abu terang */
             --nev-accent-strong: #d91e1e;
             --nev-accent-soft: rgba(255, 49, 49, 0.08);
             --nev-ink-rgb: 10 11 13;      /* ink untuk tint/garis transparan */

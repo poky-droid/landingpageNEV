@@ -3,6 +3,7 @@
 @section('title', 'Modules')
 
 @section('content')
+@include('pages.layout.particles')
 
 <!-- CYBER GRID OVERLAY -->
 <div class="cyber-grid-overlay"></div>

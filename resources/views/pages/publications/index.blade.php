@@ -3,6 +3,7 @@
 @section('title', 'Publications')
 
 @section('content')
+@include('pages.layout.particles')
 
 <!-- CYBER GRID OVERLAY (PERSIS MENU NEWS & MODULES) -->
 <div class="cyber-grid-overlay"></div>
