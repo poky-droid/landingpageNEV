@@ -34,7 +34,7 @@ class OrganizationSeeder extends Seeder
             ['Human Resources', 'Manages staff development and succession, runs new-member recruitment (Open Recruitment), conducts periodic internal performance evaluations, and organizes team-building and lab bonding programs.',
                 'Masyul Khofif', ['Anissa Fauzia Isyanti', 'Denis Adityan Rohmansyah']],
             ['Media Creative', 'Designs the laboratory\'s visual identity and branding, produces graphic and multimedia promotional materials, manages the official social media accounts, and documents all NEV activities visually.',
-                'Danang Arifudin', ['Bagas Wahyu Dwi Utomo', 'Saifudin Zuhri Ramadhan', 'Mellyta Dwi Purwanti', 'Rafael Albert Christoper Lumban Tobing']],
+                'Danang Arifudin', ['Bagas Wahyu Dwi Utomo', 'Saifudin Zuhri Ramadhan', 'Mellyta Dwi Purwati', 'Rafael Albert Christoper Lumban Tobing']],
             ['Public Relations', 'Builds external relations and strategic partnerships with the technology industry, coordinates research collaboration across laboratories and campus institutions, and handles public communication and protocol.',
                 'Muhammad Frisqi Abiwardhana', ['Muhammad Arif Azmi', 'Naufal Auriga Heryanto']],
         ];
