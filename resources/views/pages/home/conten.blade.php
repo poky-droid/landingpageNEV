@@ -146,11 +146,6 @@
              ========================================================== -->
         <div class="hero-center-box">
             
-            <!-- Glassmorphism badge: 3 Divisions | Members -->
-            <div class="nev-tag hero-badge">
-                <span>3 divisions</span><span aria-hidden="true">&middot;</span><span>{{ $totalAnggota ?? 0 }} members</span>
-            </div>
-
             <!-- Headline Utama (Font Bold Biasa 700) -->
             <h1 class="hero-main-title">
                 Research Group<br>
@@ -453,8 +448,6 @@
 }
 
 /* Baris Tombol */
-.hero-badge { margin-bottom: 18px; }
-.hero-badge span + span { margin-left: 2px; }
 
 .hero-btn-row {
     display: flex;
