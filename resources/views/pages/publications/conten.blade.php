@@ -48,7 +48,13 @@
 
             <ul class="pub-papers">
                 @foreach($g['papers'] as $paper)
-                <li class="pub-paper nev-card">
+                <li class="pub-paper nev-card{{ $paper->thumbnail ? ' has-poster' : '' }}">
+                    @if($paper->thumbnail)
+                    <a class="pub-poster" href="{{ $paper->poster_image_url ?: $paper->thumbnail_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open poster: {{ $paper->title }}">
+                        <img src="{{ $paper->thumbnail_url }}" alt="Poster: {{ $paper->title }}" loading="lazy" decoding="async">
+                    </a>
+                    @endif
+                    <div class="pub-paper-body">
                     <h4 class="pub-paper-title">
                         <a href="{{ url('/publications/'.$paper->id) }}" class="nev-link">{{ $paper->title }}</a>
                     </h4>
@@ -58,7 +64,6 @@
                     <p class="pub-abstract" id="abs-{{ $paper->id }}">{{ $paper->abstract }}</p>
                     @endif
 
-                    @if($paper->abstract || $paper->doi || $paper->pdf_url)
                     <div class="pub-actions">
                         @if($paper->abstract)
                         <button type="button" class="nev-btn nev-btn-secondary nev-btn-sm pub-abs-toggle"
@@ -67,12 +72,17 @@
                         @endif
                         @if($paper->doi)
                             <a href="{{ $paper->doi_url }}" target="_blank" rel="noopener noreferrer" class="nev-btn nev-btn-secondary nev-btn-sm">DOI</a>
+                        @else
+                            <span class="nev-tag">Forthcoming</span>
+                        @endif
+                        @if($paper->poster_file_url)
+                            <a href="{{ $paper->poster_file_url }}" target="_blank" rel="noopener noreferrer" class="nev-btn nev-btn-secondary nev-btn-sm">Poster (PDF)</a>
                         @endif
                         @if($paper->pdf_url)
                             <a href="{{ $paper->pdf_url }}" target="_blank" rel="noopener noreferrer" class="nev-btn nev-btn-secondary nev-btn-sm">PDF</a>
                         @endif
                     </div>
-                    @endif
+                    </div>
                 </li>
                 @endforeach
             </ul>
@@ -105,6 +115,12 @@
 
 .pub-papers { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .pub-paper { padding: 20px 22px; }
+.pub-paper.has-poster { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: start; }
+.pub-paper-body { min-width: 0; }
+.pub-poster { display: block; aspect-ratio: 1 / 1.414; border: 1px solid var(--nev-line); border-radius: 6px; overflow: hidden; background: var(--nev-surface-2); }
+.pub-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.pub-poster:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .pub-poster img { transition: none; } }
 .pub-paper-title { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
 .pub-paper-authors { margin: 0 0 12px; font-size: .875rem; color: var(--nev-muted); }
 .pub-abstract { margin: 0 0 12px; font-size: .9rem; line-height: 1.65; color: var(--nev-ink-2);
@@ -119,6 +135,7 @@
     .pub-venue-head { grid-template-columns: 88px 1fr; gap: 14px; }
     .pub-venue-initials { font-size: 1rem; }
     .pub-paper { padding: 16px; }
+    .pub-paper.has-poster { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
 }
 </style>
 

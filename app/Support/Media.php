@@ -25,7 +25,7 @@ class Media
         if (! $path) {
             return $fallback;
         }
-        if (preg_match('#^(https?:)?//#', $path) || str_starts_with($path, '/images/')) {
+        if (preg_match('#^(https?:)?//#', $path) || str_starts_with($path, '/')) {
             return $path;
         }
 

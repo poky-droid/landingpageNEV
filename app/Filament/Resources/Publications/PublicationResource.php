@@ -95,6 +95,8 @@ class PublicationResource extends Resource
             ]),
             Section::make('Berkas')->columns(3)->schema([
                 FileUpload::make('thumbnail')->image()->disk(Media::disk())->visibility('public')->directory('publikasi')->maxSize(2048),
+                FileUpload::make('poster_image')->label('Poster (gambar)')->image()->disk(Media::disk())->visibility('public')->directory('publikasi')->maxSize(5120),
+                FileUpload::make('poster_file')->label('Poster (PDF)')->acceptedFileTypes(['application/pdf'])->disk(Media::disk())->visibility('public')->directory('publikasi')->maxSize(20480),
                 FileUpload::make('pdf_file')->label('PDF')->acceptedFileTypes(['application/pdf'])->disk(Media::disk())->visibility('public')->directory('publikasi')->maxSize(20480),
                 TextInput::make('research_group')->default('NEV Laboratory'),
                 Toggle::make('is_published')->label('Tampilkan')->default(true)->inline(false),

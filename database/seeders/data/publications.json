@@ -1,0 +1,603 @@
+{
+  "_catatan": [
+    "Data asli. 7 paper sudah terbit di IEEE Xplore: DOI, halaman, dan abstrak diambil dari IEEE Xplore (diakses 10 Des 2026).",
+    "4 paper (CENIM 2026 x3, SOFTT 2026) belum terindeks: doi/pages/published_at = null, abstrak = ringkasan dari poster (lihat abstract_source). Ganti dengan abstrak resmi setelah terbit.",
+    "Kata kunci paper yang belum terbit disusun dari isi poster, bukan Index Terms resmi.",
+    "Field null memang tidak diketahui. Jangan ditebak.",
+    "thumbnail/poster_image/poster_file = poster riset A3 milik lab (bukan PDF paper IEEE); file ada di public/images/publications/."
+  ],
+  "venues": [
+    {
+      "key": "iscaie-2025",
+      "name": "2025 IEEE 15th Symposium on Computer Applications & Industrial Electronics (ISCAIE)",
+      "short_name": "ISCAIE 2025",
+      "publisher": "IEEE",
+      "location": "Penang, Malaysia",
+      "event_date": "2025-05-24",
+      "url": null,
+      "issn": null,
+      "image": null
+    },
+    {
+      "key": "iits-2026",
+      "name": "2026 International Conference on Information Communication, IoT Technology, and Smart Cities (IITS)",
+      "short_name": "IITS 2026",
+      "publisher": "IEEE",
+      "location": "Kuala Lumpur, Malaysia",
+      "event_date": "2026-04-10",
+      "url": "https://ieeexplore.ieee.org/xpl/conhome/11648166/proceeding",
+      "issn": "ISBN 979-8-3315-6094-2",
+      "image": null
+    },
+    {
+      "key": "eeccis-2026",
+      "name": "2026 13th Electrical Power, Electronics, Communications, Controls and Informatics Seminar (EECCIS)",
+      "short_name": "EECCIS 2026",
+      "publisher": "IEEE",
+      "location": "Malang, Indonesia",
+      "event_date": "2026-06-02",
+      "url": null,
+      "issn": null,
+      "image": null
+    },
+    {
+      "key": "icera-2026",
+      "name": "2026 5th International Conference on Electronics Representation and Algorithm (ICERA)",
+      "short_name": "ICERA 2026",
+      "publisher": "IEEE",
+      "location": "Yogyakarta, Indonesia",
+      "event_date": "2026-07-25",
+      "url": null,
+      "issn": null,
+      "image": null
+    },
+    {
+      "key": "cenim-2026",
+      "name": "2026 International Conference on Computer Engineering, Network and Intelligent Multimedia (CENIM)",
+      "short_name": "CENIM 2026",
+      "publisher": "IEEE",
+      "location": "Banyuwangi, Indonesia",
+      "event_date": null,
+      "url": null,
+      "issn": null,
+      "image": null
+    },
+    {
+      "key": "softt-2026",
+      "name": "2026 IEEE 8th Symposium on Future Telecommunication Technologies (SOFTT)",
+      "short_name": "SOFTT 2026",
+      "publisher": "IEEE",
+      "location": "Yogyakarta, Indonesia",
+      "event_date": null,
+      "url": null,
+      "issn": null,
+      "image": null
+    }
+  ],
+  "publications": [
+    {
+      "venue": "iscaie-2025",
+      "year": 2025,
+      "published_at": "2025-05-24",
+      "category": "network-security",
+      "topic": "Gateway Redundancy",
+      "title": "Assessing the Robustness of FHRP-EIGRP Protocol Against DoS Attacks in High-Traffic Networks",
+      "authors": [
+        {
+          "name": "Pandu Laksana",
+          "affil": "1"
+        },
+        {
+          "name": "Caca Surya",
+          "affil": "1"
+        },
+        {
+          "name": "Yuwan Cornelius",
+          "affil": "1"
+        },
+        {
+          "name": "Kukuh Nugroho",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University, Purwokerto, Indonesia"
+      },
+      "abstract": "Denial of Service (DoS) attacks can disrupt user activities on the internet, making it crucial to maintain network reliability and availability. Redundancy protocols like Virtual Router Redundancy Protocol (VRRP), Hot Standby Router Protocol (HSRP), Gateway Load Balancing Protocol (GLBP), and Enhanced Interior Gateway Routing Protocol (EIGRP) are essential for maintaining active networks and reducing DoS attacks. This study test a high traffic TCP-UDP data with and without DoS attacks, and revealed that combining VRRP and EIGRP is more efficient in minimizing DoS attacks or high traffic. The advantages of VRRP and EIGRP include collaboration in determining alternative paths, and load-balancing capabilities, speeding up traffic distribution during link failures.",
+      "keywords": [
+        "DoS",
+        "EIGRP",
+        "FHRP",
+        "GLBP",
+        "HSRP",
+        "VRRP"
+      ],
+      "doi": "10.1109/ISCAIE64985.2025.11080954",
+      "pages": "54-59",
+      "abstract_source": "IEEE Xplore",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Published in IEEE Xplore",
+      "thumbnail": "/images/publications/iscaie-2025-fhrp-eigrp-thumb.webp",
+      "poster_image": "/images/publications/iscaie-2025-fhrp-eigrp.webp",
+      "poster_file": "/images/publications/iscaie-2025-fhrp-eigrp.pdf"
+    },
+    {
+      "venue": "iscaie-2025",
+      "year": 2025,
+      "published_at": "2025-05-24",
+      "category": "networking",
+      "topic": "Routing & Failover",
+      "title": "VRRP Failover Effects on OSPF and BGP Performance in VyOS Environments",
+      "authors": [
+        {
+          "name": "Caca Surya",
+          "affil": "1"
+        },
+        {
+          "name": "Pandu Laksana",
+          "affil": "1"
+        },
+        {
+          "name": "Yuwan Cornelius",
+          "affil": "1"
+        },
+        {
+          "name": "Syariful Ikhwan",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University, Purwokerto, Indonesia"
+      },
+      "abstract": "Virtual Router Redundancy Protocol (VRRP) is a dynamic routing protocol that is essential for optimizing network efficiency and reliability. This study aims to compare VRRP with OSPF and BGP routing protocols using the open-source VyOS router, focusing on their adaptability and efficiency under failover conditions. The study evaluates Quality of Service (QoS) metrics such as throughput, delay, packet loss, jitter, downtime, and convergence time, through GNS3 simulations with TCP and UDP traffic. The results of the study show that the combination VRRP-OSPF outperforms VRRP-BGP in terms of faster convergence time and shorter downtime, making it ideal for networks that require fast response during failover. On the other hand, VRRP-BGP outperforms VRRP-OSPF in terms of scalability and the ability to manage inter-AS routing, making it a better choice for large-scale networks with high routing complexity requirements.",
+      "keywords": [
+        "BGP",
+        "OSPF",
+        "Routing",
+        "VRRP",
+        "VyOS"
+      ],
+      "doi": "10.1109/ISCAIE64985.2025.11081126",
+      "pages": "60-65",
+      "abstract_source": "IEEE Xplore",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Published in IEEE Xplore",
+      "thumbnail": "/images/publications/iscaie-2025-vrrp-ospf-bgp-thumb.webp",
+      "poster_image": "/images/publications/iscaie-2025-vrrp-ospf-bgp.webp",
+      "poster_file": "/images/publications/iscaie-2025-vrrp-ospf-bgp.pdf"
+    },
+    {
+      "venue": "iscaie-2025",
+      "year": 2025,
+      "published_at": "2025-05-24",
+      "category": "network-security",
+      "topic": "VPN Security",
+      "title": "OSPF-Driven Assessment of SSTP, PPTP, and L2TP/IPSec VPN Protocols for FTP-SFTP Services",
+      "authors": [
+        {
+          "name": "Refia Nada Fitri"
+        },
+        {
+          "name": "Dadiek Pranindito"
+        },
+        {
+          "name": "Norma Amalia"
+        },
+        {
+          "name": "Eko Fajar Cahyadi"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University, Purwokerto, Indonesia",
+        "2": "Universitas Jenderal Soedirman, Purwokerto, Indonesia"
+      },
+      "abstract": "Secure communication is crucial in modern organizations due to the evolution of business and the increasing demand for technology. VPNs like SSTP, PPTP, and L2TP/IPSec offer secure data transmission routes. However, many studies lack comprehensive evaluations of performance and security, particularly in identifying protocol vulnerabilities. Tests on FTP and SFTP under traffic loads showed that L2TP/IPSec delivers the best QoS and security performance, followed by SSTP. PPTP is faster, but more vulnerable to sniffing. FTP outperforms SFTP in speed, while SFTP offers enhanced security with a slight performance trade-off. L2TP/IPSec is the optimal choice for secure, stable and fast connections.",
+      "keywords": [
+        "FTP",
+        "IPSec",
+        "L2TP",
+        "OSPF",
+        "PPTP",
+        "SSTP",
+        "VPN"
+      ],
+      "doi": "10.1109/ISCAIE64985.2025.11081144",
+      "pages": "97-101",
+      "abstract_source": "IEEE Xplore",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Published in IEEE Xplore",
+      "thumbnail": "/images/publications/iscaie-2025-ospf-vpn-ftp-sftp-thumb.webp",
+      "poster_image": "/images/publications/iscaie-2025-ospf-vpn-ftp-sftp.webp",
+      "poster_file": "/images/publications/iscaie-2025-ospf-vpn-ftp-sftp.pdf"
+    },
+    {
+      "venue": "iits-2026",
+      "year": 2026,
+      "published_at": "2026-04-10",
+      "category": "web-dev",
+      "topic": "Web Performance",
+      "title": "HTTP/3 Performance Comparison on NGINX, OpenLiteSpeed, and Caddy in 5G-Like Networks",
+      "authors": [
+        {
+          "name": "Muhammad Fachry Abiwardhana",
+          "affil": "1"
+        },
+        {
+          "name": "Rono Danujatmiko",
+          "affil": "1"
+        },
+        {
+          "name": "Irfan Rizqy Aryanto",
+          "affil": "1"
+        },
+        {
+          "name": "Bongga Arifwidodo",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telecommunication Engineering Study Program, Telkom University, Purwokerto, Indonesia"
+      },
+      "abstract": "HTTP/3, utilizing the QUIC transport protocol, aims to minimize connection latency and enhance reliability in wireless networks. Performance can differ between server implementations due to variances in QUIC libraries and congestion control. This study evaluates HTTP/3 performance on three web servers, namely NGINX (quiche), OpenLiteSpeed (LSQUIC), and Caddy (quic-go), under emulated 5G-like and 4G-like conditions. Through a controlled testbed, the research measures goodput and responsiveness, revealing that implementation-specific QUIC behaviors significantly affect throughput and latency. The findings offer insights for choosing HTTP/3 servers in mobile networks. The results serve as an empirical reference for deploying HTTP/3-based web services over next-generation mobile networks, with smart-city platforms as one representative application context.",
+      "keywords": [
+        "HTTP/3",
+        "QUIC",
+        "web server performance",
+        "NGINX",
+        "OpenLiteSpeed",
+        "Caddy",
+        "5G networks"
+      ],
+      "doi": "10.1109/IITS69561.2026.11648461",
+      "pages": "24-28",
+      "abstract_source": "IEEE Xplore",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Published in IEEE Xplore",
+      "thumbnail": "/images/publications/iits-2026-http3-thumb.webp",
+      "poster_image": "/images/publications/iits-2026-http3.webp",
+      "poster_file": "/images/publications/iits-2026-http3.pdf"
+    },
+    {
+      "venue": "iits-2026",
+      "year": 2026,
+      "published_at": "2026-04-10",
+      "category": "network-security",
+      "topic": "VPN Security",
+      "title": "On Performance and Resilience of WireGuard and L2TP/IPSec VPN Protocols Under DoS Attacks in a Hybrid Cloud-Edge Architecture",
+      "authors": [
+        {
+          "name": "Adnan Musthafa Al Amin",
+          "affil": "1"
+        },
+        {
+          "name": "Bongga Arifwidodo",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telecommunication Engineering Study Program, Telkom University, Purwokerto, Indonesia"
+      },
+      "abstract": "Data transmission security in hybrid cloud-edge architecture is based on effective VPN protocols such as WireGuard and L2TP/IPSec. This study evaluates both TCP SYN Flood and UDP Flood DoS attacks using a MikroTik RB450Gx4 and a Cloud Hosted Router on Microsoft Azure. The results show that both protocols achieve about 82 Mbps under normal conditions. However, they display different resilience profiles: WireGuard offers higher throughput but incurs 70% CPU load during TCP SYN Flood, while L2TP/IPSec maintains 52% CPU load with better stability. In contrast, during a UDP Flood, L2TP/IPSec spikes to 75% CPU load, while WireGuard remains efficient at 51%. The findings indicate that the VPN's vulnerability correlates with the type of attack and the capability of hardware acceleration on the edge device.",
+      "keywords": [
+        "Hybrid cloud-edge security",
+        "WireGuard",
+        "L2TP/IPSec",
+        "Denial-of-Service (DoS) attacks",
+        "VPN performance"
+      ],
+      "doi": "10.1109/IITS69561.2026.11648449",
+      "pages": "49-52",
+      "abstract_source": "author manuscript (matches IEEE Xplore entry)",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Published in IEEE Xplore",
+      "thumbnail": "/images/publications/iits-2026-wireguard-l2tp-thumb.webp",
+      "poster_image": "/images/publications/iits-2026-wireguard-l2tp.webp",
+      "poster_file": "/images/publications/iits-2026-wireguard-l2tp.pdf"
+    },
+    {
+      "venue": "eeccis-2026",
+      "year": 2026,
+      "published_at": "2026-06-02",
+      "category": "networking",
+      "topic": "High Availability",
+      "title": "Fault-Tolerant RADIUS Authentication Architecture: Temporal Performance Evaluation of Multi-Layer Failover Mechanisms in Distributed Systems",
+      "authors": [
+        {
+          "name": "Rono Danujatmiko",
+          "affil": "1"
+        },
+        {
+          "name": "Muhammad Fachry Abiwardhana",
+          "affil": "1"
+        },
+        {
+          "name": "Irfan Rizqy Aryanto",
+          "affil": "1"
+        },
+        {
+          "name": "Bongga Arifwidodo",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University, Purwokerto, Indonesia"
+      },
+      "abstract": "This paper presents the design and temporal performance evaluation of a fault-tolerant distributed RADIUS authentication architecture under multi-layer failover conditions. The proposed architecture adopts a three-tier redundant design comprising VRRP-based load balancer failover, distributed FreeRADIUS backend servers with application-aware health monitoring, and a synchronously replicated MariaDB Galera cluster for data persistence. Experimental evaluation is conducted on a virtualized testbed using controlled fault injection and sustained authentication workloads. Baseline measurements show near-linear throughput scaling up to 18 req/s, with saturation onset at 19 req/s, followed by graceful degradation under overload. Temporal analysis reveals that load balancer failure produces a disruption confined to a single one-second interval and bounded by the 3.65-second Active Down Interval, while priority-based failback introduces no observable interruption. Backend server failures exhibit detection latencies of approximately three seconds and reintegration times of five to six seconds. Single backend failures maintain partial availability, with minimum success rates of 80.95% and 83.33% observed across two independent failure events, whereas concurrent dual backend failures yield a lower minimum success rate of 68.42%. The architecture achieves 99.67% availability during load balancer failover and 98.95% time-averaged availability during backend failures, demonstrating that coordinated multi-layer failover provides bounded disruption, rapid recovery, and graceful degradation for high-availability distributed authentication systems.",
+      "keywords": [
+        "distributed systems",
+        "fault tolerance",
+        "high availability",
+        "multi-layer failover",
+        "temporal performance analysis",
+        "load balancing",
+        "RADIUS authentication"
+      ],
+      "doi": "10.1109/EECCIS68982.2026.11750751",
+      "pages": "769-774",
+      "abstract_source": "IEEE Xplore",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Published in IEEE Xplore",
+      "thumbnail": "/images/publications/eeccis-2026-radius-failover-thumb.webp",
+      "poster_image": "/images/publications/eeccis-2026-radius-failover.webp",
+      "poster_file": "/images/publications/eeccis-2026-radius-failover.pdf"
+    },
+    {
+      "venue": "icera-2026",
+      "year": 2026,
+      "published_at": "2026-07-25",
+      "category": "network-security",
+      "topic": "Security Monitoring",
+      "title": "Closed-Loop Network Security Monitoring Architecture for DoS and Brute-Force Attack Detection and Response",
+      "authors": [
+        {
+          "name": "Irfan Rizqy Aryanto",
+          "affil": "1"
+        },
+        {
+          "name": "Bongga Arifwidodo",
+          "affil": "1"
+        },
+        {
+          "name": "Jafaruddin Gusti Amri Ginting",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University, Purwokerto, Indonesia"
+      },
+      "abstract": "The increasing frequency of availability-oriented cyber threats, including Denial-of-Service (DoS) and brute-force attacks, requires monitoring systems that are not only able to detect abnormal activities but also support immediate operational response. This paper presents an integrated closed-loop network security monitoring architecture for detecting and responding to DoS and brute-force attacks using a signature-based method. The proposed system combines Zabbix-based network and host monitoring, MikroTik Firewall Filter Rules, Fail2ban-based blocking, and dual-channel alert delivery through the Zabbix dashboard and Telegram. The objective of this study is to evaluate whether an integrated monitoring, mitigation, and notification workflow can detect attack activities and execute automated response actions in a controlled virtualized environment. Experimental evaluation was conducted in a VMware-based testbed involving three target Ubuntu servers, MikroTik RouterOS devices, a Kali Linux attacker node, a normal-user client, and 25 test iterations. The detection rules used operational thresholds of more than 45,000 packets within 30 seconds for DoS attacks and at least three failed login attempts within one second for brute-force attacks. The evaluation metrics included attack detection capability, blocking consistency, and problem/resolved notification response time. The results show that normalized attacker traffic per source IP consistently exceeded the configured DoS threshold, brute-force attempts matched the failed-login signature, all configured attacker IP addresses were added to the corresponding blocking lists, and notifications were generated on both platforms. The main novelty of this work lies in its implementation-oriented closed-loop architecture that integrates multi-attack detection, automated IP-based mitigation, and dual-channel notification within a unified monitoring workflow.",
+      "keywords": [
+        "network security monitoring",
+        "Zabbix",
+        "Telegram",
+        "denial of service",
+        "brute-force attack",
+        "signature-based detection"
+      ],
+      "doi": "10.1109/ICERA72709.2026.11666652",
+      "pages": "254-259",
+      "abstract_source": "IEEE Xplore",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Published in IEEE Xplore",
+      "thumbnail": "/images/publications/icera-2026-closed-loop-monitoring-thumb.webp",
+      "poster_image": "/images/publications/icera-2026-closed-loop-monitoring.webp",
+      "poster_file": "/images/publications/icera-2026-closed-loop-monitoring.pdf"
+    },
+    {
+      "venue": "cenim-2026",
+      "year": 2026,
+      "published_at": null,
+      "category": "machine-learning",
+      "topic": "Machine Learning",
+      "title": "Supervised Machine Learning to Classify Developed and Developing Countries Based on Internet Usage Patterns",
+      "authors": [
+        {
+          "name": "Gilang Hukma Rahmanda",
+          "affil": "1"
+        },
+        {
+          "name": "Rafli Yandi Lubis",
+          "affil": "1"
+        },
+        {
+          "name": "Ahmad Noor Rohman",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        },
+        {
+          "name": "Dodi Zulherman",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University"
+      },
+      "abstract": "This study compares four supervised classifiers (k-nearest neighbors, support vector machine with an RBF kernel, decision tree, and logistic regression) for labeling countries as developed (World Bank high-income economies) or developing, using mobile subscriptions, internet users (%), total internet users, and broadband subscriptions as inputs. Data from 2010 to 2020 were selected to balance accuracy with sample size and split 80/20 for training and testing. KNN achieved the highest test accuracy at 92.20%, correctly classifying 414 of 449 country-year observations, followed by SVM (91.76%), decision tree (90.87%), and logistic regression (88.86%).",
+      "keywords": [
+        "supervised learning",
+        "k-nearest neighbors",
+        "internet usage",
+        "World Bank income groups",
+        "classification"
+      ],
+      "doi": null,
+      "pages": null,
+      "abstract_source": "summary of research poster",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Not yet indexed in IEEE Xplore",
+      "thumbnail": "/images/publications/cenim-2026-internet-usage-classification-thumb.webp",
+      "poster_image": "/images/publications/cenim-2026-internet-usage-classification.webp",
+      "poster_file": "/images/publications/cenim-2026-internet-usage-classification.pdf"
+    },
+    {
+      "venue": "cenim-2026",
+      "year": 2026,
+      "published_at": null,
+      "category": "networking",
+      "topic": "Network Monitoring",
+      "title": "Performance Characterization of SNMPv2c-Based Monitoring for Heterogeneous Network and Server Devices in Ground Station Infrastructure",
+      "authors": [
+        {
+          "name": "Masyul Khofif"
+        },
+        {
+          "name": "Bongga Arifwidodo"
+        },
+        {
+          "name": "Syariful Ikhwan"
+        },
+        {
+          "name": "Muazam Nugroho"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University",
+        "2": "National Research and Innovation Agency (BRIN)"
+      },
+      "abstract": "This study characterizes SNMPv2c-based monitoring of heterogeneous devices (a MikroTik router, an Ubuntu server, and a Windows server) at a satellite ground station. A Python polling manager stored readings in PostgreSQL and displayed device status on a Flask dashboard. Across sessions from 3 to 12 August 2026 (252 records), a configured 30-second wait produced effective polling intervals of about 56 seconds, because devices are polled sequentially before the wait begins. The MikroTik router and Ubuntu server answered all 84 polls, while the Windows server succeeded in 72 of 84 (85.71%).",
+      "keywords": [
+        "SNMPv2c",
+        "network monitoring",
+        "polling interval",
+        "ground station",
+        "MikroTik"
+      ],
+      "doi": null,
+      "pages": null,
+      "abstract_source": "summary of research poster",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Not yet indexed in IEEE Xplore",
+      "thumbnail": "/images/publications/cenim-2026-snmpv2c-ground-station-thumb.webp",
+      "poster_image": "/images/publications/cenim-2026-snmpv2c-ground-station.webp",
+      "poster_file": "/images/publications/cenim-2026-snmpv2c-ground-station.pdf"
+    },
+    {
+      "venue": "cenim-2026",
+      "year": 2026,
+      "published_at": null,
+      "category": "network-security",
+      "topic": "SIEM & Intrusion Detection",
+      "title": "Implementation of Defense-in-Depth Architecture Based on Suricata and Wazuh SIEM Integration for Multi-Stage Attack Detection",
+      "authors": [
+        {
+          "name": "Raditya Rizki Adi Putra",
+          "affil": "1"
+        },
+        {
+          "name": "Bongga Arifwidodo",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University"
+      },
+      "abstract": "This study implements a defense-in-depth monitoring architecture that integrates Suricata network intrusion detection with the Wazuh SIEM agent to detect a multi-stage attack consisting of network reconnaissance, SSH brute force, and a post-exploitation file change. On a three-node Proxmox testbed with each stage repeated ten times, each layer alone observed two of the three stages, whereas pooling their evidence covered all three, raising stage coverage from 66.7% to 100%. Within its configured scope, each layer produced the expected evidence in all 20 applicable trials.",
+      "keywords": [
+        "defense-in-depth",
+        "Suricata",
+        "Wazuh",
+        "SIEM",
+        "multi-stage attack detection"
+      ],
+      "doi": null,
+      "pages": null,
+      "abstract_source": "summary of research poster",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Not yet indexed in IEEE Xplore",
+      "thumbnail": "/images/publications/cenim-2026-suricata-wazuh-thumb.webp",
+      "poster_image": "/images/publications/cenim-2026-suricata-wazuh.webp",
+      "poster_file": "/images/publications/cenim-2026-suricata-wazuh.pdf"
+    },
+    {
+      "venue": "softt-2026",
+      "year": 2026,
+      "published_at": null,
+      "category": "machine-learning",
+      "topic": "Cellular Networks",
+      "title": "Comparative Analysis of Machine Learning Regression Models for Predicting SINR in Cellular Networks",
+      "authors": [
+        {
+          "name": "Bagas Wahyu Dwi Utomo",
+          "affil": "1"
+        },
+        {
+          "name": "Nafisa Zain Ma'shumah",
+          "affil": "1"
+        },
+        {
+          "name": "Dhea Fasha Sani'a",
+          "affil": "1"
+        },
+        {
+          "name": "Eko Fajar Cahyadi",
+          "affil": "1"
+        },
+        {
+          "name": "Dodi Zulherman",
+          "affil": "1"
+        }
+      ],
+      "affiliations": {
+        "1": "Telkom University"
+      },
+      "abstract": "This study compares random forest, decision tree, support vector regression, and multiple linear regression for predicting the signal-to-interference-plus-noise ratio (SINR) from 5G measurements. With all eight inputs, random forest achieved the highest ten-fold cross-validation mean R² (0.8573) and the best test-set performance (R² 0.8592, RMSE 2.9955 dB). Using only the three selected inputs (SS-RSRQ, altitude, and SS-RSRP) preserved most of the predictive accuracy, whereas using only the remaining five inputs reduced every model's mean R² below 0.10.",
+      "keywords": [
+        "SINR prediction",
+        "5G",
+        "random forest",
+        "regression",
+        "feature selection"
+      ],
+      "doi": null,
+      "pages": null,
+      "abstract_source": "summary of research poster",
+      "document_type": "Conference Paper",
+      "peer_reviewed": true,
+      "peer_review_status": "Not yet indexed in IEEE Xplore",
+      "thumbnail": "/images/publications/softt-2026-sinr-regression-thumb.webp",
+      "poster_image": "/images/publications/softt-2026-sinr-regression.webp",
+      "poster_file": "/images/publications/softt-2026-sinr-regression.pdf"
+    }
+  ]
+}

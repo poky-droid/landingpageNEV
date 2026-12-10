@@ -13,6 +13,7 @@ class Publication extends Model
     public const CATEGORIES = [
         'network-security' => ['Network Security', 'pill-blue'],
         'machine-learning' => ['Machine Learning', 'pill-teal'],
+        'networking'       => ['Networking', 'pill-blue'],
         'web-dev'          => ['Web Development', 'pill-cyan'],
         'data-science'     => ['Data Science', 'pill-emerald'],
         'iot'              => ['IoT & Embedded', 'pill-purple'],
@@ -23,7 +24,7 @@ class Publication extends Model
         'title', 'year', 'published_at', 'document_type', 'category', 'topic',
         'peer_reviewed', 'peer_review_status', 'authors', 'affiliations', 'venue',
         'venue_id', 'abstract', 'keywords', 'doi', 'publisher_url', 'citation', 'research_group',
-        'license', 'pages', 'contributions', 'references', 'thumbnail', 'pdf_file',
+        'license', 'pages', 'contributions', 'references', 'thumbnail', 'poster_image', 'poster_file', 'pdf_file',
         'is_published',
     ];
 
@@ -108,6 +109,16 @@ class Publication extends Model
     public function getCategoryLabelAttribute(): string
     {
         return self::CATEGORIES[$this->category][0] ?? 'Others';
+    }
+
+    public function getPosterImageUrlAttribute(): ?string
+    {
+        return Media::url($this->poster_image);
+    }
+
+    public function getPosterFileUrlAttribute(): ?string
+    {
+        return Media::url($this->poster_file);
     }
 
     public function getCategoryPillAttribute(): string

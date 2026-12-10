@@ -29,7 +29,13 @@ class Venue extends Model
     public function getInitialsAttribute(): string
     {
         if ($this->short_name) {
-            return mb_strtoupper(mb_substr($this->short_name, 0, 6));
+            $short = trim($this->short_name);
+            // Pendek -> utuh; panjang berspasi (mis. "IITS 2026") -> kata pertama saja.
+            if (mb_strlen($short) > 6 && str_contains($short, ' ')) {
+                $short = strtok($short, ' ');
+            }
+
+            return mb_strtoupper(mb_substr($short, 0, 6));
         }
 
         return mb_strtoupper(collect(preg_split('/\s+/', trim((string) $this->name)))
