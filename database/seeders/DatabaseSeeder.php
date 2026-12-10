@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
             MasterDataSeeder::class,
             OrganizationSeeder::class,
             NewsSeeder::class,
+            PublicationSeeder::class,
+            ModuleSeeder::class,
             AdminUserSeeder::class,
         ]);
 
