@@ -154,9 +154,7 @@
 
                         <!-- Calendar Legend -->
                         <div class="cal-legend-exact">
-                            <span class="legend-item"><span class="dot-color dot-green"></span> Workshop &amp; Expo</span>
-                            <span class="legend-item"><span class="dot-color dot-purple"></span> Training &amp; Retreat</span>
-                            <span class="legend-item"><span class="dot-color dot-coral"></span> Events / Study Visits</span>
+                            <span class="legend-item"><span class="dot-color"></span> Event date</span>
                         </div>
                     </div>
 
@@ -173,7 +171,7 @@
                         <div class="agenda-items-container" id="agendaItemsContainer">
                             
                             @forelse($agenda as $ag)
-                            <article class="agenda-row-card" data-category="{{ $ag->kategori }}" data-day="{{ $ag->tanggal->day }}" data-month="{{ $ag->tanggal->month - 1 }}" data-year="{{ $ag->tanggal->year }}">
+                            <article class="agenda-row-card" data-category="{{ $ag->kategori }}" data-date="{{ $ag->tanggal->toDateString() }}" data-day="{{ $ag->tanggal->day }}" data-month="{{ $ag->tanggal->month - 1 }}" data-year="{{ $ag->tanggal->year }}">
                                 <div class="agenda-date-square">
                                     <span class="agenda-day-big">{{ $ag->tanggal->format('d') }}</span>
                                     <span class="agenda-month-sub">{{ mb_strtoupper($ag->tanggal->translatedFormat('M')) }}</span>
@@ -1004,9 +1002,9 @@
 }
 
 /* In selected cell, adjust dot position */
-.cal-day-cell.selected::after {
-    background: var(--nev-surface) !important;
-    box-shadow: 0 0 4px rgb(var(--nev-shadow-rgb) / 0.06) !important;
+.cal-day-cell.selected.has-dot::after {
+    background: var(--nev-accent) !important;
+    box-shadow: 0 0 0 1px var(--nev-surface) !important;
 }
 
 /* Legend */
@@ -1947,24 +1945,16 @@ document.addEventListener('DOMContentLoaded', function() {
         "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
     ];
 
-    // Events dots mapping: YYYY-MM-DD -> dot CSS class (Hanya Event Resmi & Real)
-    const agendaEventDots = {
-        '2026-10-29': 'dot-event',      // 29 Okt 2026: Open Recruitment NEV
-        '2026-10-24': 'dot-workshop',   // 24 Okt 2026: Open Laboratory (Lab NETSEC)
-        '2026-05-03': 'dot-event',      // 03 Mei 2026: Studi Banding UNSOED
-        '2026-03-01': 'dot-workshop',   // 01 Mar 2026: Mini Research Expo HMTT
-        '2026-02-28': 'dot-pelatihan',  // 28 Feb 2026: Bootcamp Mastering VPN
-        '2026-02-15': 'dot-event',      // 15 Feb 2026: Pengmas LKS SMK 2026
-        '2026-01-11': 'dot-pelatihan',  // 11 Jan 2026: Malam Keakraban
-        '2025-12-13': 'dot-workshop',   // 13 Des 2025: Sharing Knowledge Adaptive
-        '2025-12-12': 'dot-event',      // 12 Des 2025: Studi Banding Telkom Bandung
-    };
-
     const calMonthDisplay = document.getElementById('calMonthDisplay');
     const calDatesGrid = document.getElementById('calDatesGrid');
     const calPrevBtn = document.getElementById('calPrevBtn');
     const calNextBtn = document.getElementById('calNextBtn');
     const agendaCards = document.querySelectorAll('.agenda-row-card');
+
+    // Penanda tanggal dibangun dari kartu agenda di daftar (sumber tunggal: DB) -> setiap agenda pasti bertanda.
+    // Kunci YYYY-MM-DD datang dari server (tanpa konversi zona waktu / indeks bulan di JS).
+    const agendaEventDots = {};
+    agendaCards.forEach(card => { if (card.dataset.date) agendaEventDots[card.dataset.date] = 'dot-event'; });
     const agendaCountDisplay = document.getElementById('agendaCountDisplay');
     const filterTabs = document.querySelectorAll('.agenda-tab-btn');
 
