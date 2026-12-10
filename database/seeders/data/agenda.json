@@ -5,7 +5,7 @@
     "label": "OPREC NEV",
     "waktu": "08.00 – Selesai",
     "judul": "Open Recruitment Calon Anggota Baru NEV 2026",
-    "lokasi": "Lab Network Evolution (NEV)",
+    "lokasi": "Lab Riset Network Security",
     "news_legacy_id": 8
   },
   {
@@ -14,7 +14,7 @@
     "label": "OPEN LABORATORY",
     "waktu": "09.30 – 15.30 WIB",
     "judul": "Open Laboratory Network Evolution (NEV)",
-    "lokasi": "Lab NETSEC",
+    "lokasi": "Lab Riset Network Security",
     "news_legacy_id": 9
   },
   {
@@ -23,7 +23,7 @@
     "label": "STUDI BANDING",
     "waktu": "09.00 – 15.00 WIB",
     "judul": "Studi Banding: UKM ITC FMIPA UNSOED x NEV Telkom Purwokerto",
-    "lokasi": "Aula & Lab Network Evolution Telkom Purwokerto",
+    "lokasi": "Aula & Lab Riset Network Security Telkom Purwokerto",
     "news_legacy_id": 7
   },
   {
@@ -50,7 +50,7 @@
     "label": "PENGMAS",
     "waktu": "08.00 – Selesai",
     "judul": "Pengabdian Masyarakat: Lomba Kompetensi Siswa (LKS) SMK 2026",
-    "lokasi": "SMK Mitra Binaan & Lab Jaringan Banyumas",
+    "lokasi": "SMK Mitra Binaan",
     "news_legacy_id": 5
   },
   {
@@ -68,7 +68,7 @@
     "label": "SHARING KNOWLEDGE",
     "waktu": "09.00 – 12.00 WIB",
     "judul": "Sharing Knowledge: Bersama Adaptive Network Telkom University",
-    "lokasi": "Hybrid / Lab Network Evolution",
+    "lokasi": "Hybrid / Lab Riset Network Security",
     "news_legacy_id": 3
   },
   {

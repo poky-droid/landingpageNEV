@@ -28,3 +28,15 @@ it('kategori filter chip cocok dengan data kategori agenda', function () {
         ->assertSee('data-filter="event"', false)
         ->assertSee('data-category="event"', false);
 });
+
+it('data seed tidak lagi menyebut Lab NETSEC / Lab Network Evolution / Lab Jaringan Banyumas sebagai ruangan', function () {
+    $agenda = file_get_contents(database_path('seeders/data/agenda.json'));
+    $news = file_get_contents(database_path('seeders/data/news.json'));
+
+    foreach (['Lab NETSEC', 'Lab Network Evolution', 'Lab Jaringan Banyumas'] as $old) {
+        expect($agenda)->not->toContain($old);
+        expect($news)->not->toContain($old);
+    }
+    expect($agenda)->toContain('Lab Riset Network Security');
+    expect($news)->toContain('di ruang Lab Riset Network Security.');
+});
