@@ -25,9 +25,7 @@ class ModuleSeeder extends Seeder
         $data = json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
 
         foreach ($data['modules'] ?? [] as $m) {
-            Modul::updateOrCreate(
-                ['url_eksternal' => $m['url_eksternal']],
-                [
+            $attrs = [
                     'nama_modul'   => $m['nama_modul'],
                     'deskripsi'    => $m['deskripsi'] ?? null,
                     'level'        => $m['level'] ?? null,
@@ -35,8 +33,12 @@ class ModuleSeeder extends Seeder
                     'divisi_id'    => ! empty($m['divisi']) ? Divisi::where('nama_divisi', $m['divisi'])->value('id') : null,
                     'anggota_id'   => ! empty($m['penyusun']) ? Anggota::where('nama', $m['penyusun'])->value('id') : null,
                     'is_published' => true,
-                ]
-            );
+            ];
+            // cover hanya diisi bila ada di JSON, agar cover hasil upload admin tidak tertimpa null saat seed ulang
+            if (! empty($m['cover'])) {
+                $attrs['cover'] = $m['cover'];
+            }
+            Modul::updateOrCreate(['url_eksternal' => $m['url_eksternal']], $attrs);
         }
     }
 }

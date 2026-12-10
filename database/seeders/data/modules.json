@@ -1,49 +1,53 @@
 {
-  "_catatan": [
-    "3 modul dari medium.networkevolution.my.id/modul (diakses 10 Des 2026). Judul dinormalkan ke Title Case; bahasa asli dipertahankan.",
-    "deskripsi null = tidak tercantum di sumber; isi lewat admin bila perlu. level tidak tercantum di sumber.",
-    "Modul LXC punya 5 penulis di sumber; kolom anggota_id hanya 1, jadi dipakai penulis pertama."
-  ],
-  "modules": [
-    {
-      "nama_modul": "NGINX Web Server Installation on Linux",
-      "divisi": "Sysadmin",
-      "penyusun": "M. Abdad Mubarok",
-      "penulis_sumber": [
-        "M. Abdad Mubarok"
-      ],
-      "deskripsi": null,
-      "level": null,
-      "url_eksternal": "https://medium.networkevolution.my.id/modul/NGINX-WEB-SERVER-INSTALLATION-ON-LINUX",
-      "urutan": 1
-    },
-    {
-      "nama_modul": "Konfigurasi OSPF Multi Area pada GNS3",
-      "divisi": "Networking",
-      "penyusun": "Fatih Satrio Asih Sedjati",
-      "penulis_sumber": [
-        "Fatih Satrio Asih Sedjati"
-      ],
-      "deskripsi": null,
-      "level": null,
-      "url_eksternal": "https://medium.networkevolution.my.id/modul/KONFIGURASI-OSPF-MULTI-AREA-PADA-GNS3",
-      "urutan": 2
-    },
-    {
-      "nama_modul": "Installing LXC Container in Proxmox",
-      "divisi": "Sysadmin",
-      "penyusun": "M. Abdad Mubarok",
-      "penulis_sumber": [
-        "M. Abdad Mubarok",
-        "Muhammad Abdul Rasyid",
-        "Fatih Satrio Asih Sedjati",
-        "Bagas Wahyu Dwi Utomo",
-        "Raditya Rizki Adi Putra"
-      ],
-      "deskripsi": "LXC container installation guide for Proxmox.",
-      "level": null,
-      "url_eksternal": "https://medium.networkevolution.my.id/modul/cara-install-LXC-container-di-proxmox",
-      "urutan": 3
-    }
-  ]
+ "_catatan": [
+  "3 modul dari medium.networkevolution.my.id/modul (diakses 10 Des 2026). Judul dinormalkan ke Title Case; bahasa asli dipertahankan.",
+  "deskripsi null = tidak tercantum di sumber; isi lewat admin bila perlu. level tidak tercantum di sumber.",
+  "Modul LXC punya 5 penulis di sumber; kolom anggota_id hanya 1, jadi dipakai penulis pertama.",
+  "cover null: gambar thumbnail artikel ada di resourse.tutorialku.my.id yang tidak bisa diakses (10 Des 2026); isi lewat admin atau unduh manual ke public/images/modules/<slug>.webp lalu isi path."
+ ],
+ "modules": [
+  {
+   "nama_modul": "NGINX Web Server Installation on Linux",
+   "divisi": "Sysadmin",
+   "penyusun": "M. Abdad Mubarok",
+   "penulis_sumber": [
+    "M. Abdad Mubarok"
+   ],
+   "deskripsi": null,
+   "level": null,
+   "url_eksternal": "https://medium.networkevolution.my.id/modul/NGINX-WEB-SERVER-INSTALLATION-ON-LINUX",
+   "urutan": 1,
+   "cover": null
+  },
+  {
+   "nama_modul": "Konfigurasi OSPF Multi Area pada GNS3",
+   "divisi": "Networking",
+   "penyusun": "Fatih Satrio Asih Sedjati",
+   "penulis_sumber": [
+    "Fatih Satrio Asih Sedjati"
+   ],
+   "deskripsi": null,
+   "level": null,
+   "url_eksternal": "https://medium.networkevolution.my.id/modul/KONFIGURASI-OSPF-MULTI-AREA-PADA-GNS3",
+   "urutan": 2,
+   "cover": null
+  },
+  {
+   "nama_modul": "Installing LXC Container in Proxmox",
+   "divisi": "Sysadmin",
+   "penyusun": "M. Abdad Mubarok",
+   "penulis_sumber": [
+    "M. Abdad Mubarok",
+    "Muhammad Abdul Rasyid",
+    "Fatih Satrio Asih Sedjati",
+    "Bagas Wahyu Dwi Utomo",
+    "Raditya Rizki Adi Putra"
+   ],
+   "deskripsi": "LXC container installation guide for Proxmox.",
+   "level": null,
+   "url_eksternal": "https://medium.networkevolution.my.id/modul/cara-install-LXC-container-di-proxmox",
+   "urutan": 3,
+   "cover": null
+  }
+ ]
 }

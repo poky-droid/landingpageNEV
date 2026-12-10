@@ -39,8 +39,7 @@ class OrganizationSeeder extends Seeder
                 'Muhammad Frisqi Abiwardhana', ['Muhammad Arif Azmi', 'Naufal Auriga Heryanto']],
         ];
 
-        // Divisi keahlian — dari daftar $cyberMembers di view Cyber Security
-        $cyberId = \App\Models\Divisi::where('nama_divisi', 'Cyber Security')->value('id');
+        // Jurusan anggota Cyber Security. Penugasan divisi TIDAK di sini: sumbernya divisions.json (DivisionMemberSeeder).
         $cyber = [
             'Desi Yuniar Nur Rahmah' => 'S1 Teknik Telekomunikasi',
             'Dwi Okta Suryaningrum' => 'S1 Teknik Informatika',
@@ -66,7 +65,7 @@ class OrganizationSeeder extends Seeder
         }
 
         foreach ($cyber as $nama => $jurusan) {
-            Anggota::updateOrCreate(['nama' => $nama], ['divisi_id' => $cyberId, 'jurusan' => $jurusan]);
+            Anggota::updateOrCreate(['nama' => $nama], ['jurusan' => $jurusan]);
         }
     }
 }

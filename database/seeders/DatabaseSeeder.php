@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             MasterDataSeeder::class,
             OrganizationSeeder::class,
+            DivisionMemberSeeder::class,
             NewsSeeder::class,
             PublicationSeeder::class,
             ModuleSeeder::class,
