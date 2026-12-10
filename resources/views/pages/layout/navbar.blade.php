@@ -1,9 +1,14 @@
-<link rel="icon" type="image/png" href="{{ asset('images/logoatas.png') }}?v={{ time() }}">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <nav class="navbar-custom" aria-label="Main menu">
     <a class="navbar-brand" href="{{ request()->is('/') ? '#home' : url('/#home') }}">
-        <img src="{{ asset('images/logoatas.png') }}" alt="Logo Network Evolution (NEV)" width="40" height="40">
+        <picture class="logo-light">
+            <source srcset="{{ asset('images/brand/nev-mark.webp') }}" type="image/webp">
+            <img src="{{ asset('images/brand/nev-mark.png') }}" alt="Logo Network Evolution (NEV)" width="44" height="30" decoding="async" fetchpriority="high">
+        </picture>
+        <picture class="logo-dark">
+            <source srcset="{{ asset('images/brand/nev-mark-dark.webp') }}" type="image/webp">
+            <img src="{{ asset('images/brand/nev-mark-dark.png') }}" alt="" width="44" height="30" decoding="async">
+        </picture>
         <span class="logo-glow">NETWORK EVOLUTION</span>
     </a>
 
@@ -23,7 +28,8 @@
         </ul>
 
         <div class="nav-actions">
-            <a class="btn-join {{ request()->is('join*') || request()->is('oprec*') ? 'active-join' : '' }}" href="{{ url('/join') }}">Let's Join</a>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            <a class="nev-btn {{ request()->is('join*') || request()->is('oprec*') ? 'nev-btn-secondary' : 'nev-btn-accent' }}" href="{{ url('/join') }}">Let's Join</a>
         </div>
     </div>
 </nav>
@@ -34,7 +40,7 @@
         /* tinggi pill */
         --nav-gap: 14px;
         /* jarak pill dari atas layar */
-        --red: #FF0033;
+        --red: var(--nev-accent);
     }
 
     html {
@@ -67,20 +73,18 @@
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        border-radius: 999px;
+        border-radius: 12px;
         background: linear-gradient(135deg,
-                rgba(255, 255, 255, 0.14) 0%,
-                rgba(255, 255, 255, 0.05) 50%,
-                rgba(255, 255, 255, 0.09) 100%);
+                rgb(var(--nev-ink-rgb) / 0.07) 0%,
+                rgb(var(--nev-ink-rgb) / 0.03) 50%,
+                rgb(var(--nev-ink-rgb) / 0.045) 100%);
         -webkit-backdrop-filter: blur(18px) saturate(160%);
         backdrop-filter: blur(18px) saturate(160%);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        border: 1px solid var(--nev-line);
+        box-shadow: inset 0 1px 0 rgb(var(--nev-shadow-rgb) / 0.017),
             /* sorotan di tepi atas */
-            inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-            0 10px 32px rgba(0, 0, 0, 0.45),
-            0 0 28px rgba(255, 0, 51, 0.15);
+            inset 0 -1px 0 rgb(var(--nev-shadow-rgb) / 0.002),
+            0 10px 32px rgb(var(--nev-shadow-rgb) / 0.081);
         /* glow merah tipis */
     }
 
@@ -98,8 +102,8 @@
     .logo-glow {
         font-size: 1rem;
         font-weight: bold;
-        color: var(--red);
-        text-shadow: 0 0 10px rgba(255, 0, 51, 0.8);
+        color: var(--nev-accent-text);
+        text-shadow: none;
     }
 
     /* ===== MENU ===== */
@@ -124,7 +128,7 @@
     }
 
     .navbar-custom .nav-link {
-        color: #aaa;
+        color: var(--nev-muted);
         text-decoration: none;
         position: relative;
         display: block;
@@ -146,12 +150,12 @@
     }
 
     .navbar-custom .nav-link:focus {
-        color: #aaa;
+        color: var(--nev-muted);
     }
 
     /* menimpa warna biru fokus bawaan Bootstrap */
     .navbar-custom .nav-link:hover {
-        color: #fff;
+        color: var(--nev-ink);
     }
 
     .navbar-custom .nav-link:hover::after {
@@ -161,7 +165,7 @@
     .navbar-custom .nav-link.active,
     .navbar-custom .nav-link.active:hover,
     .navbar-custom .nav-link.active:focus {
-        color: var(--red);
+        color: var(--nev-accent-text);
         font-weight: 600;
     }
 
@@ -176,36 +180,17 @@
         justify-self: end;
     }
 
-    .btn-join {
-        padding: 10px 24px;
-        font-size: 14px;
-        font-weight: 600;
-        color: #fff;
-        text-decoration: none;
-        background: #E6002E;
-        /* sedikit lebih gelap dari #FF0033 agar teks putih cukup kontras */
-        border-radius: 999px;
-        box-shadow: 0 0 16px rgba(255, 0, 51, 0.45);
-        transition: background 0.3s, box-shadow 0.3s;
+    .theme-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px; margin-right: 8px; padding: 0;
+        color: var(--nev-ink-2); background: transparent;
+        border: 1px solid var(--nev-line); border-radius: 50%;
+        cursor: pointer; transition: color .2s, border-color .2s, background .2s;
     }
-
-    .btn-join:hover {
-        color: #fff;
-        background: var(--red);
-        box-shadow: 0 0 22px rgba(255, 0, 51, 0.7);
-    }
-
-    .btn-join.active-join {
-        background: #FF0033;
-        box-shadow: 0 0 24px rgba(255, 0, 51, 0.95);
-        outline: 2px solid rgba(255, 255, 255, 0.35);
-        outline-offset: 2px;
-    }
-
-    .btn-join:focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: 2px;
-    }
+    .theme-toggle:hover { color: var(--nev-accent-text); border-color: var(--nev-line-strong); }
+    .theme-toggle .ic-moon { display: none; }
+    [data-theme="dark"] .theme-toggle .ic-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .ic-moon { display: block; }
 
     /* ===== BURGER ===== */
     .custom-toggler {
@@ -213,7 +198,8 @@
         border: none;
         background: transparent;
         cursor: pointer;
-        padding: 5px;
+        padding: 12px 8px;
+        min-width: 44px; min-height: 44px;
         justify-self: end;
     }
 
@@ -222,7 +208,7 @@
         width: 25px;
         height: 3px;
         margin: 5px 0;
-        background: white;
+        background: var(--nev-ink);
         border-radius: 2px;
         transition: all 0.3s ease;
     }
@@ -273,16 +259,12 @@
             overflow-y: auto;
             z-index: 999;
             padding: 20px 0 28px;
-            background:
-                linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
-                rgba(10, 10, 10, 0.55);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
-            backdrop-filter: blur(20px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 24px;
+            background: var(--nev-surface);
+            border: 1px solid var(--nev-line);
+            border-radius: 12px;
             box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.22),
-                0 16px 40px rgba(0, 0, 0, 0.5);
+                inset 0 1px 0 rgb(var(--nev-shadow-rgb) / 0.013),
+                0 16px 40px rgb(var(--nev-shadow-rgb) / 0.09);
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -310,13 +292,13 @@
         .navbar-nav li {
             width: 100%;
             margin: 0;
-            padding: 0 20px;
+            padding: 0 12px;
             list-style: none;
         }
 
         .navbar-custom .nav-link {
             font-size: 1.1rem;
-            padding: 12px 28px 12px 44px;
+            padding: 12px 16px;
             text-align: left;
             width: 100%;
         }
@@ -326,15 +308,14 @@
         }
 
         .nav-actions {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             padding: 16px 20px 0;
         }
 
-        .btn-join {
-            display: block;
-            padding: 14px 16px;
-            text-align: center;
-        }
+        .theme-toggle { margin-right: 0; width: 46px; height: 46px; flex: none; }
+        .nav-actions .nev-btn { flex: 1; height: 44px; }
     }
 
     @media (max-width: 360px) {

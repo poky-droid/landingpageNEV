@@ -7,27 +7,24 @@
 
     <!-- ── HEADER ── -->
     <header class="join-header">
-        <div class="join-badge">
-            <span class="badge-dot"></span>
-            <span>OPEN RECRUITMENT 2026</span>
-        </div>
+        <div class="nev-tag join-badge">Open recruitment 2026</div>
         <h1 class="join-title">Open Recruitment <span>NEV</span></h1>
         <p class="join-subtitle">
-            Pendaftaran fungsionaris baru Laboratorium Network Evolution resmi dibuka mulai 
-            <strong>26 Oktober s.d. 6 November 2026</strong>.
+            Registration window for new Network Evolution Laboratory members: 
+            <strong>October 26 – November 6, 2026</strong>.
         </p>
     </header>
 
 
     <!-- ── COUNTDOWN TIMER ── -->
-    <section class="join-countdown-box" aria-label="Hitung Mundur Pendaftaran">
+    <section class="join-countdown-box nev-card" aria-label="Registration countdown">
         <div class="countdown-topbar">
             <div class="cd-status">
                 <span class="cd-status-indicator"></span>
-                <span id="countdownStatus">PENDAFTARAN SEDANG BERLANGSUNG</span>
+                <span id="countdownStatus">REGISTRATION IS OPEN</span>
             </div>
             <div class="cd-deadline">
-                <span>Batas Akhir: <strong>6 November 2026</strong></span>
+                <span>Deadline: <strong>November 6, 2026</strong></span>
             </div>
         </div>
 
@@ -35,56 +32,53 @@
         <div class="cd-timer-grid">
             <div class="cd-item">
                 <span class="cd-val" id="cd-days">00</span>
-                <span class="cd-unit">HARI</span>
+                <span class="cd-unit">DAYS</span>
             </div>
             <div class="cd-item">
                 <span class="cd-val" id="cd-hours">00</span>
-                <span class="cd-unit">JAM</span>
+                <span class="cd-unit">HOURS</span>
             </div>
             <div class="cd-item">
                 <span class="cd-val" id="cd-minutes">00</span>
-                <span class="cd-unit">MENIT</span>
+                <span class="cd-unit">MINUTES</span>
             </div>
             <div class="cd-item cd-sec">
                 <span class="cd-val" id="cd-seconds">00</span>
-                <span class="cd-unit">DETIK</span>
+                <span class="cd-unit">SECONDS</span>
             </div>
         </div>
 
         <div class="cd-action-wrap">
-            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn-join-cta">
-                <span>Daftar Sekarang</span>
-                <span class="cta-arrow">&rarr;</span>
-            </a>
+            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="nev-btn nev-btn-accent">Register now</a>
         </div>
     </section>
 
 
     <!-- ── POSTER & TIMELINE GRID ── -->
-    <section class="join-content-grid" aria-label="Poster dan Alur Pendaftaran">
+    <section class="join-content-grid" aria-label="Poster and registration flow">
         
         <!-- POSTER SLOT -->
-        <div class="join-card join-poster-card">
-            <div class="card-label">POSTER OPREC</div>
+        <div class="join-card nev-card join-poster-card">
+            <div class="card-label">RECRUITMENT POSTER</div>
             <div class="poster-display-box" id="posterTrigger">
                 @if(file_exists(public_path('images/oprec/poster.jpg')))
                     <img src="{{ asset('images/oprec/poster.jpg') }}" alt="Poster Open Recruitment NEV" class="poster-image" loading="lazy">
                 @else
                     <div class="poster-placeholder">
-                        <img src="{{ asset('images/logoatas.png') }}" alt="Logo NEV" class="ph-logo" width="46" height="46">
+                        <img src="{{ asset('images/brand/nev-mark.png') }}" alt="Logo NEV" class="ph-logo logo-light" width="46" height="32" loading="lazy"><img src="{{ asset('images/brand/nev-mark-dark.png') }}" alt="" class="ph-logo logo-dark" width="46" height="32" loading="lazy">
                         <span class="ph-kicker">NETWORK EVOLUTION</span>
                         <h3 class="ph-heading">OPEN RECRUITMENT <span>2026</span></h3>
-                        <p class="ph-dates">26 OKT &ndash; 6 NOV 2026</p>
-                        <span class="ph-tag">Poster Resmi Segera Hadir</span>
+                        <p class="ph-dates nev-tag">OCT 26 &ndash; NOV 6, 2026</p>
+                        <span class="ph-tag nev-tag">Official Poster Coming Soon</span>
                     </div>
                 @endif
             </div>
         </div>
 
-        <!-- ALUR SELEKSI (SESUAI DARI GAMBAR USER) -->
-        <div class="join-card join-timeline-card">
-            <div class="card-label">ALUR SELEKSI</div>
-            <h2 class="timeline-title">Tahapan Pendaftaran</h2>
+        <!-- SELECTION PROCESS (SESUAI DARI GAMBAR USER) -->
+        <div class="join-card nev-card join-timeline-card">
+            <div class="card-label">SELECTION PROCESS</div>
+            <h2 class="timeline-title">Registration Stages</h2>
 
             <!-- TIMELINE BANNER GAMBAR ASLI -->
             <div class="timeline-banner-box">
@@ -96,29 +90,29 @@
                 <li class="t-item active">
                     <div class="t-bullet">1</div>
                     <div class="t-text">
-                        <div class="t-step-name">Pendaftaran</div>
-                        <div class="t-step-date">26 Oktober &ndash; 6 November 2026</div>
+                        <div class="t-step-name">Registration</div>
+                        <div class="t-step-date">October 26 &ndash; November 6, 2026</div>
                     </div>
                 </li>
                 <li class="t-item">
                     <div class="t-bullet">2</div>
                     <div class="t-text">
-                        <div class="t-step-name">Seleksi Presentasi</div>
-                        <div class="t-step-date">9, 12, dan 16 November 2026</div>
+                        <div class="t-step-name">Presentation Selection</div>
+                        <div class="t-step-date">November 9, 12, and 16, 2026</div>
                     </div>
                 </li>
                 <li class="t-item">
                     <div class="t-bullet">3</div>
                     <div class="t-text">
-                        <div class="t-step-name">Wawancara</div>
-                        <div class="t-step-date">19 November 2026</div>
+                        <div class="t-step-name">Interview</div>
+                        <div class="t-step-date">November 19, 2026</div>
                     </div>
                 </li>
                 <li class="t-item">
                     <div class="t-bullet">4</div>
                     <div class="t-text">
-                        <div class="t-step-name">Pengumuman Kelulusan</div>
-                        <div class="t-step-date">27 November 2026</div>
+                        <div class="t-step-name">Results Announcement</div>
+                        <div class="t-step-date">November 27, 2026</div>
                     </div>
                 </li>
             </ol>
@@ -142,8 +136,8 @@
     max-width: 960px;
     margin: 0 auto;
     padding: 0 0 40px 0;
-    color: #eee;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--nev-ink);
+    font-family: var(--nev-font);
 }
 
 /* 1. HEADER */
@@ -152,66 +146,36 @@
     margin-bottom: clamp(24px, 4vw, 36px);
 }
 
-.join-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 0, 51, 0.1);
-    border: 1px solid rgba(255, 0, 51, 0.35);
-    padding: 4px 14px;
-    border-radius: 999px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: clamp(10px, 1.8vw, 11px);
-    font-weight: 700;
-    color: #FF0033;
-    letter-spacing: 1.5px;
-    margin-bottom: 14px;
-}
-
-.badge-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #FF0033;
-    box-shadow: 0 0 8px #FF0033;
-}
-
 .join-title {
     font-size: clamp(1.8rem, 7vw, 3.2rem);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -1px;
-    color: #eee;
+    color: var(--nev-ink);
     margin: 0 0 12px 0;
 }
 
 .join-title span {
-    color: #FF0033;
+    color: var(--nev-accent);
 }
 
 .join-subtitle {
     font-size: clamp(12px, 2.2vw, 14px);
-    color: #dfd6d6b2;
+    color: var(--nev-ink-2);
     max-width: min(520px, 90vw);
     margin: 0 auto;
     line-height: 1.7;
 }
 
 .join-subtitle strong {
-    color: #eee;
+    color: var(--nev-ink);
 }
 
 
 /* 2. COUNTDOWN BOX */
 .join-countdown-box {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
     padding: clamp(20px, 4vw, 30px);
     margin-bottom: clamp(24px, 4vw, 36px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .countdown-topbar {
@@ -222,7 +186,7 @@
     gap: 10px;
     margin-bottom: 20px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--nev-line);
 }
 
 .cd-status {
@@ -233,7 +197,7 @@
     font-size: clamp(10px, 1.8vw, 11px);
     font-weight: 700;
     letter-spacing: 1px;
-    color: #eee;
+    color: var(--nev-ink);
 }
 
 .cd-status-indicator {
@@ -241,17 +205,17 @@
     height: 8px;
     border-radius: 50%;
     background: #00FF66;
-    box-shadow: 0 0 8px #00FF66;
+    box-shadow: 0 0 8px rgb(var(--nev-shadow-rgb) / 0.06);
 }
 
 .cd-deadline {
     font-family: 'IBM Plex Mono', monospace;
     font-size: clamp(10px, 1.8vw, 11px);
-    color: #8890a0;
+    color: var(--nev-muted);
 }
 
 .cd-deadline strong {
-    color: #FF0033;
+    color: var(--nev-accent-text);
 }
 
 /* 4-COLUMN TIMER GRID (RESPONSIVE) */
@@ -263,8 +227,8 @@
 }
 
 .cd-item {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--nev-surface);
+    border: 1px solid var(--nev-line);
     border-radius: 12px;
     padding: clamp(12px, 2.5vw, 18px) 6px;
     text-align: center;
@@ -272,7 +236,7 @@
 }
 
 .cd-item:hover {
-    border-color: rgba(255, 0, 51, 0.4);
+    border-color: var(--nev-line-strong);
 }
 
 .cd-val {
@@ -281,7 +245,7 @@
     font-size: clamp(1.4rem, 5vw, 2.6rem);
     font-weight: 800;
     line-height: 1;
-    color: #fff;
+    color: var(--nev-ink);
     margin-bottom: 6px;
 }
 
@@ -291,75 +255,17 @@
     font-size: clamp(9px, 1.8vw, 11px);
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: #7b8396;
+    color: var(--nev-muted);
 }
 
 .cd-item.cd-sec .cd-val {
-    color: #FF0033;
-    text-shadow: 0 0 16px rgba(255, 0, 51, 0.4);
+    color: var(--nev-accent);
+    text-shadow: none;
 }
 
 /* CTA BUTTON */
 .cd-action-wrap {
     text-align: center;
-}
-
-.btn-join-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-    max-width: 420px;
-    padding: 15px 28px;
-    background: #050505;
-    border: 1px solid #1a1a1a;
-    color: #ccc;
-    font-size: clamp(11px, 2vw, 13px);
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    cursor: pointer;
-    overflow: hidden;
-    position: relative;
-    border-radius: 8px;
-    transition: color 0.3s, border-color 0.4s, background 0.3s;
-}
-
-.btn-join-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: #FF0033;
-    transform: translateX(-101%);
-    transition: transform 0.4s cubic-bezier(0.77, 0, 0.18, 1);
-    z-index: 0;
-}
-
-.btn-join-cta:hover::before {
-    transform: translateX(0);
-}
-
-.btn-join-cta:hover {
-    color: #fff;
-    border-color: #FF0033;
-    box-shadow: 0 0 20px rgba(255, 0, 51, 0.4);
-}
-
-.btn-join-cta span,
-.btn-join-cta .cta-arrow {
-    position: relative;
-    z-index: 1;
-}
-
-.cta-arrow {
-    font-size: 14px;
-    transition: transform 0.25s ease;
-}
-
-.btn-join-cta:hover .cta-arrow {
-    transform: translateX(4px);
 }
 
 
@@ -372,21 +278,14 @@
 }
 
 .join-card {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
     padding: clamp(18px, 3.5vw, 24px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .card-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    color: #FF0033;
-    letter-spacing: 1.5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--nev-muted);
+    letter-spacing: 0.04em;
     margin-bottom: 12px;
 }
 
@@ -394,8 +293,8 @@
 .poster-display-box {
     border-radius: 10px;
     overflow: hidden;
-    background: #050508;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--nev-bg);
+    border: 1px solid var(--nev-line);
     aspect-ratio: 3/4.2;
     display: flex;
     align-items: center;
@@ -429,37 +328,20 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 9px;
     letter-spacing: 2px;
-    color: #8890a0;
+    color: var(--nev-muted);
     margin-bottom: 8px;
 }
 
 .ph-heading {
     font-size: clamp(1.1rem, 3vw, 1.35rem);
     font-weight: 800;
-    color: #eee;
+    color: var(--nev-ink);
     line-height: 1.15;
     margin: 0 0 6px 0;
 }
 
 .ph-heading span {
-    color: #FF0033;
-}
-
-.ph-dates {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin: 6px 0 14px 0;
-}
-
-.ph-tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    color: #6c7385;
+    color: var(--nev-accent);
 }
 
 
@@ -467,15 +349,15 @@
 .timeline-title {
     font-size: clamp(1.15rem, 3vw, 1.35rem);
     font-weight: 700;
-    color: #eee;
+    color: var(--nev-ink);
     margin: 0 0 16px 0;
 }
 
 .timeline-banner-box {
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: #000;
+    border: 1px solid var(--nev-line);
+    background: var(--nev-bg);
     margin-bottom: 18px;
 }
 
@@ -499,27 +381,27 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    border: 1px solid var(--nev-line);
     border-radius: 10px;
     padding: 12px 14px;
     transition: border-color 0.2s ease;
 }
 
 .t-item.active {
-    border-color: rgba(255, 0, 51, 0.35);
-    background: rgba(255, 0, 51, 0.04);
+    border-color: var(--nev-line-strong);
+    background: var(--nev-surface-2);
 }
 
 .t-bullet {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--nev-surface);
     font-family: 'IBM Plex Mono', monospace;
     font-weight: 700;
     font-size: 12px;
-    color: #8890a0;
+    color: var(--nev-muted);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -527,9 +409,9 @@
 }
 
 .t-item.active .t-bullet {
-    background: #FF0033;
-    color: #fff;
-    box-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+    background: var(--nev-accent);
+    color: var(--nev-ink);
+    box-shadow: none;
 }
 
 .t-text {
@@ -539,20 +421,20 @@
 .t-step-name {
     font-size: clamp(13px, 2vw, 14px);
     font-weight: 700;
-    color: #eee;
+    color: var(--nev-ink);
     margin-bottom: 2px;
 }
 
 .t-step-date {
     font-family: 'IBM Plex Mono', monospace;
     font-size: clamp(11px, 1.8vw, 12px);
-    color: #FF0033;
+    color: var(--nev-accent-text);
 }
 
 
 /* ==========================================
      RESPONSIVE BREAKPOINTS (768px & 480px STANDAR)
-     ========================================== -->
+     ========================================== */
 @media (max-width: 768px) {
     .join-content-grid {
         grid-template-columns: 1fr;
@@ -565,10 +447,6 @@
         width: 100%;
     }
 
-    .join-card,
-    .join-countdown-box {
-        border-radius: 14px;
-    }
 
     .countdown-topbar {
         flex-direction: column;
@@ -615,16 +493,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (now < startDate) {
             target = startDate;
-            if (elStatus) elStatus.textContent = 'PENDAFTARAN DIBUKA DALAM:';
+            if (elStatus) elStatus.textContent = 'REGISTRATION OPENS IN:';
         } else if (now <= endDate) {
             target = endDate;
-            if (elStatus) elStatus.textContent = 'PENDAFTARAN SEDANG BERLANGSUNG';
+            if (elStatus) elStatus.textContent = 'REGISTRATION IS OPEN';
         } else {
             if (elDays) elDays.textContent = '00';
             if (elHours) elHours.textContent = '00';
             if (elMinutes) elMinutes.textContent = '00';
             if (elSeconds) elSeconds.textContent = '00';
-            if (elStatus) elStatus.textContent = 'PENDAFTARAN TELAH DITUTUP';
+            if (elStatus) elStatus.textContent = 'REGISTRATION CLOSED';
             return;
         }
 

@@ -6,40 +6,30 @@ use App\Models\Anggota;
 
 class AnggotaController extends Controller
 {
-    public function divisi()
-    {
-        return $this->belongsTo(Divisi::class);
-    }
-
     public function sysadmin()
     {
-        $anggota = Anggota::whereHas('divisi', function ($q) {
-                $q->where('nama_divisi', 'Sysadmin');
-            })->get();
-
-            $totalAnggota = $anggota->count(); // Menghitung jumlah anggota
-
-        return view('pages.divisions.ReadmoreSysadmin', compact('anggota', 'totalAnggota'));
-     }
+        return $this->divisi('Sysadmin', 'pages.divisions.ReadmoreSysadmin');
+    }
 
     public function cybersecurity()
     {
-        $anggota = Anggota::whereHas('divisi', function ($q) {
-                $q->where('nama_divisi', 'Cyber Security');
-            })->get();
-            $totalAnggota = $anggota->count();
-
-        return view('pages.divisions.ReadmoreSyber', compact('anggota', 'totalAnggota'));
+        return $this->divisi('Cyber Security', 'pages.divisions.ReadmoreSyber');
     }
 
     public function networking()
     {
-        $anggota = Anggota::whereHas('divisi', function ($q) {
-                $q->where('nama_divisi', 'Networking');
-            })->get();
-            $totalAnggota = $anggota->count();
-
-        return view('pages.divisions.ReadmoreNetworking', compact('anggota', 'totalAnggota'));
+        return $this->divisi('Networking', 'pages.divisions.ReadmoreNetworking');
     }
-    
+
+    private function divisi(string $nama, string $view)
+    {
+        $anggota = Anggota::aktif()->with('jabatan')
+            ->whereHas('divisi', fn ($q) => $q->where('nama_divisi', $nama))
+            ->orderBy('urutan')->orderBy('nama')
+            ->get();
+
+        $totalAnggota = $anggota->count();
+
+        return view($view, compact('anggota', 'totalAnggota'));
+    }
 }

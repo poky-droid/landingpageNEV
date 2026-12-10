@@ -22,3 +22,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Aset Filament (dihasilkan oleh `php artisan filament:assets`, jalankan saat deploy)
+/public/css/filament
+/public/js/filament
+/public/fonts/filament
