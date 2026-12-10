@@ -306,11 +306,11 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: linear-gradient(180deg, var(--nev-surface) 0%, var(--nev-bg) 100%);
+    background: var(--nev-surface-2);
 }
 
 .slide-photo-ph.vice-ph {
-    background: linear-gradient(180deg, var(--nev-surface) 0%, var(--nev-bg) 100%);
+    background: var(--nev-surface-2);
 }
 
 .ph-monogram {
@@ -465,7 +465,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(180deg, var(--nev-surface) 0%, var(--nev-bg) 100%);
+    background: var(--nev-surface-2);
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.15rem;
     font-weight: 800;
@@ -748,11 +748,11 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    background: linear-gradient(180deg, var(--nev-surface) 0%, var(--nev-bg) 100%);
+    background: var(--nev-surface-2);
 }
 
 .card-photo-ph.koor-ph {
-    background: linear-gradient(180deg, var(--nev-surface) 0%, var(--nev-bg) 100%);
+    background: var(--nev-surface-2);
 }
 
 .ph-monogram-text {

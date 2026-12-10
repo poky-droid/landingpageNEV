@@ -28,6 +28,10 @@
 </div>
 
 <style>
+/* Lingkaran inisial/foto: latar surface-2 + border 1px line agar bentuknya terlihat di light & dark */
+.team-grid .member-circle-wrap { background: var(--nev-surface-2); border: 1px solid var(--nev-line); box-sizing: border-box; }
+.team-grid .member-initials-fallback { background: var(--nev-surface-2); }
+
 /* Mobile (<=480px): 2 kolom, lingkaran inisial/foto ~64px, nama maks 2 baris. Desktop tidak berubah. */
 @media (max-width: 480px) {
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
