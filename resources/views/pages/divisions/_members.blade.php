@@ -26,3 +26,22 @@
     </p>
   @endforelse
 </div>
+
+<style>
+/* Mobile (<=480px): 2 kolom, lingkaran inisial/foto ~64px, nama maks 2 baris. Desktop tidak berubah. */
+@media (max-width: 480px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-grid .member-card { padding: 20px 14px; }
+  .team-grid .member-circle-wrap { width: 64px; height: 64px; margin: 0 0 14px; box-shadow: none; }
+  .team-grid .member-initials-text { font-size: 22px; }
+  .team-grid .member-initials-text .dot { font-size: 24px; }
+  .team-grid .member-name {
+    font-size: .875rem; line-height: 1.3; margin-bottom: 4px; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+  .team-grid .member-role {
+    font-size: .75rem; margin-bottom: 12px;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+}
+</style>
