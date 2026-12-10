@@ -1,0 +1,83 @@
+[
+  {
+    "kategori": "event",
+    "tanggal": "2026-10-29",
+    "label": "OPREC NEV",
+    "waktu": "08.00 – Selesai",
+    "judul": "Open Recruitment Calon Anggota Baru NEV 2026",
+    "lokasi": "Lab Network Evolution (NEV)",
+    "news_legacy_id": 8
+  },
+  {
+    "kategori": "workshop",
+    "tanggal": "2026-10-24",
+    "label": "OPEN LABORATORY",
+    "waktu": "09.30 – 15.30 WIB",
+    "judul": "Open Laboratory Network Evolution (NEV)",
+    "lokasi": "Lab NETSEC",
+    "news_legacy_id": 9
+  },
+  {
+    "kategori": "event",
+    "tanggal": "2026-05-03",
+    "label": "STUDI BANDING",
+    "waktu": "09.00 – 15.00 WIB",
+    "judul": "Studi Banding: UKM ITC FMIPA UNSOED x NEV Telkom Purwokerto",
+    "lokasi": "Aula & Lab Network Evolution Telkom Purwokerto",
+    "news_legacy_id": 7
+  },
+  {
+    "kategori": "workshop",
+    "tanggal": "2026-03-01",
+    "label": "RESEARCH EXPO",
+    "waktu": "08.30 – 16.00 WIB",
+    "judul": "Mini Research Expo HMTT 2026: Inovasi & Pengembangan Jaringan",
+    "lokasi": "Hall Utama Telkom University Purwokerto",
+    "news_legacy_id": 4
+  },
+  {
+    "kategori": "pelatihan",
+    "tanggal": "2026-02-28",
+    "label": "BOOTCAMP",
+    "waktu": "09.00 – 16.00 WIB",
+    "judul": "Bootcamp: Mastering VPN — Gateway to the Internet",
+    "lokasi": "Lab Komputer Network Evolution (NEV)",
+    "news_legacy_id": 6
+  },
+  {
+    "kategori": "event",
+    "tanggal": "2026-02-15",
+    "label": "PENGMAS",
+    "waktu": "08.00 – Selesai",
+    "judul": "Pengabdian Masyarakat: Lomba Kompetensi Siswa (LKS) SMK 2026",
+    "lokasi": "SMK Mitra Binaan & Lab Jaringan Banyumas",
+    "news_legacy_id": 5
+  },
+  {
+    "kategori": "pelatihan",
+    "tanggal": "2026-01-11",
+    "label": "MAKRAB",
+    "waktu": "16.00 – Selesai",
+    "judul": "Malam Keakraban: Mempererat Solidaritas & Rasa Kekeluargaan",
+    "lokasi": "Villa Baturraden, Purwokerto",
+    "news_legacy_id": 2
+  },
+  {
+    "kategori": "workshop",
+    "tanggal": "2025-12-13",
+    "label": "SHARING KNOWLEDGE",
+    "waktu": "09.00 – 12.00 WIB",
+    "judul": "Sharing Knowledge: Bersama Adaptive Network Telkom University",
+    "lokasi": "Hybrid / Lab Network Evolution",
+    "news_legacy_id": 3
+  },
+  {
+    "kategori": "event",
+    "tanggal": "2025-12-12",
+    "label": "STUDI BANDING",
+    "waktu": "13.30 – 17.00 WIB",
+    "judul": "Studi Banding: Diskusi & Sharing Bersama Telkom University Bandung",
+    "lokasi": "Telkom University Bandung",
+    "news_legacy_id": 1
+  }
+]
