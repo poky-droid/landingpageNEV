@@ -217,7 +217,20 @@
 
         .nev-num { font: 500 12px/1 var(--nev-font); font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--nev-muted); }
 
+        /* ===== Scroll reveal (data-reveal): fade + naik 12px, 400ms, sekali. Tanpa JS tetap terlihat (.js-gated). ===== */
+        .js [data-reveal]:not(.in) { opacity: 0; transform: translateY(12px); }
+        .js [data-reveal] { transition: opacity 400ms ease-out, transform 400ms ease-out; transition-delay: var(--reveal-delay, 0ms); }
+
+        /* ===== Zoom gambar saat hover: 1.03 di dalam frame overflow hidden, 250ms ===== */
+        .nev-zoom { overflow: hidden; }
+        .nev-zoom img { transition: transform 250ms ease-out; }
+        a:hover .nev-zoom img, a:focus-visible .nev-zoom img, .nev-zoom:hover img, a.nev-zoom:hover img, a.nev-zoom:focus-visible img { transform: scale(1.03); }
+
         @media (prefers-reduced-motion: reduce) {
+            .js [data-reveal]:not(.in) { opacity: 1; transform: none; }
+            .js [data-reveal] { transition: none; }
+            .nev-zoom img { transition: none; }
+            a:hover .nev-zoom img, .nev-zoom:hover img, a.nev-zoom:hover img { transform: none; }
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         }
@@ -328,6 +341,30 @@
             entries.forEach(function (en) { if (en.isIntersecting) { en.target.querySelectorAll('.nev-wipe').forEach(function (w) { w.classList.add('in'); }); io.unobserve(en.target); } });
         }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
         els.forEach(function (e) { io.observe(e.parentElement); });
+    })();
+    </script>
+
+    <script>
+    /* Scroll reveal: elemen [data-reveal] muncul sekali saat masuk viewport, stagger 60ms per elemen dalam satu gelombang */
+    (function () {
+        var els = document.querySelectorAll('[data-reveal]');
+        if (!els.length) return;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function done(el) { el.classList.add('in'); }
+        if (reduce || !('IntersectionObserver' in window)) { els.forEach(done); return; }
+        var io = new IntersectionObserver(function (entries) {
+            var i = 0;
+            entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                var el = en.target;
+                el.style.setProperty('--reveal-delay', Math.min(i++, 8) * 60 + 'ms');
+                done(el);
+                io.unobserve(el);
+                // setelah selesai, lepas transisi reveal agar tidak mengganggu hover kartu
+                setTimeout(function () { el.removeAttribute('data-reveal'); el.style.removeProperty('--reveal-delay'); }, 400 + 8 * 60 + 80);
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        els.forEach(function (e) { io.observe(e); });
     })();
     </script>
 

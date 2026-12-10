@@ -26,7 +26,7 @@
             $meta = collect([$venue->publisher, $venue->location, $venue->event_date?->translatedFormat('j F Y')])->filter()->implode(' · ');
         @endphp
         <article class="pub-venue">
-            <div class="pub-venue-head">
+            <div class="pub-venue-head" data-reveal>
                 <div class="pub-venue-img">
                     @if($venue->image_url)
                         <img src="{{ $venue->image_url }}" alt="{{ $venue->name }}" loading="lazy" decoding="async">
@@ -48,9 +48,9 @@
 
             <ul class="pub-papers">
                 @foreach($g['papers'] as $paper)
-                <li class="pub-paper nev-card{{ $paper->thumbnail ? ' has-poster' : '' }}">
+                <li data-reveal class="pub-paper nev-card{{ $paper->thumbnail ? ' has-poster' : '' }}">
                     @if($paper->thumbnail)
-                    <a class="pub-poster" href="{{ $paper->poster_image_url ?: $paper->thumbnail_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open poster: {{ $paper->title }}">
+                    <a class="pub-poster nev-zoom" href="{{ $paper->poster_image_url ?: $paper->thumbnail_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open poster: {{ $paper->title }}">
                         <img src="{{ $paper->thumbnail_url }}" alt="Poster: {{ $paper->title }}" loading="lazy" decoding="async">
                     </a>
                     @endif
@@ -118,9 +118,7 @@
 .pub-paper.has-poster { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: start; }
 .pub-paper-body { min-width: 0; }
 .pub-poster { display: block; aspect-ratio: 1 / 1.414; border: 1px solid var(--nev-line); border-radius: 6px; overflow: hidden; background: var(--nev-surface-2); }
-.pub-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
-.pub-poster:hover img { transform: scale(1.03); }
-@media (prefers-reduced-motion: reduce) { .pub-poster img { transition: none; } }
+.pub-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pub-paper-title { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
 .pub-paper-authors { margin: 0 0 12px; font-size: .875rem; color: var(--nev-muted); }
 .pub-abstract { margin: 0 0 12px; font-size: .9rem; line-height: 1.65; color: var(--nev-ink-2);

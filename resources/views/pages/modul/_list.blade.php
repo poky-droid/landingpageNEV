@@ -18,11 +18,15 @@
   @else
   <div class="nev-modules-grid">
     @foreach($moduls as $m)
-    <a href="{{ $m->link }}" class="nev-module-card nev-card" data-divisi="d{{ $m->divisi_id }}"
+    <a href="{{ $m->link }}" class="nev-module-card nev-card" data-reveal data-divisi="d{{ $m->divisi_id }}"
        @if($m->url_eksternal) target="_blank" rel="noopener" @if(str_contains($m->url_eksternal, 'medium.networkevolution.my.id')) data-transition="medium" @endif @endif>
-      @if($m->cover_url)
-      <img class="nev-module-cover" src="{{ $m->cover_url }}" alt="" loading="lazy" decoding="async">
-      @endif
+      <div class="nev-module-media nev-zoom">
+        @if($m->cover_url)
+        <img class="nev-module-cover" src="{{ $m->cover_url }}" alt="" loading="lazy" decoding="async">
+        @else
+        <div class="nev-module-cover nev-module-cover--empty" aria-hidden="true"><img src="{{ asset('images/brand/nev-mark-lg.png') }}" alt="" loading="lazy" decoding="async"></div>
+        @endif
+      </div>
       <div class="nev-module-body">
         <div class="nev-module-meta">
           @if($m->divisi)<span class="nev-tag">{{ $m->divisi->nama_divisi }}</span>@endif
@@ -45,7 +49,12 @@
 .nev-modules-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .nev-module-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-decoration: none; color: inherit; }
 .nev-modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.nev-module-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--nev-line); }
+.nev-module-media { border-bottom: 1px solid var(--nev-line); }
+.nev-module-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.nev-module-cover--empty { display: flex; align-items: center; justify-content: center; background: var(--nev-surface-2); }
+.nev-module-cover--empty img { width: 56px; height: 56px; object-fit: contain; opacity: .35; }
+[data-theme="dark"] .nev-module-cover--empty img { filter: brightness(0) invert(1); opacity: .22; }
+.nev-module-media:has(.nev-module-cover--empty) img { transform: none !important; }
 .nev-module-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .nev-module-meta { display: flex; gap: 6px; flex-wrap: wrap; }
 .nev-module-title { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin: 0; color: var(--nev-ink); }

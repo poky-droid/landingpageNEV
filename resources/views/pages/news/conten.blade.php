@@ -90,8 +90,8 @@
             <!-- RIGHT: daftar berita lainnya -->
             <div class="unified-list-pane">
                 @foreach($others as $n)
-                <a href="{{ url('/news/'.$n->id) }}" class="unified-row-item news-open-modal" data-id="{{ $n->id }}">
-                    <div class="stacked-thumb-wrap">
+                <a href="{{ url('/news/'.$n->id) }}" class="unified-row-item news-open-modal" data-reveal data-id="{{ $n->id }}">
+                    <div class="stacked-thumb-wrap nev-zoom">
                         <img loading="lazy" decoding="async" src="{{ $n->gambar_url }}" alt="{{ $n->judul }}" class="stacked-thumb">
                         <span class="nev-tag">{{ mb_strtoupper(\Illuminate\Support\Str::limit($n->kategori ?? 'NEWS', 16, '')) }}</span>
                     </div>
@@ -864,6 +864,17 @@
         gap: 20px;
         padding: 16px;
     }
+}
+
+.agenda-exact-body > * { min-width: 0; }
+
+@media (max-width: 640px) {
+    .agenda-exact-header { padding: 14px 16px; }
+    .agenda-filter-tabs { width: 100%; flex-wrap: wrap; }
+    .agenda-filter-tabs .nev-btn { flex: 1 1 auto; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+    .agenda-exact-body { padding: 12px; }
+    .agenda-cal-box { padding: 14px 12px; }
+    .cal-grid-cells { column-gap: 2px; row-gap: 6px; }
 }
 
 /* Left Calendar Box */
