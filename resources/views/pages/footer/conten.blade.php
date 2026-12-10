@@ -110,6 +110,10 @@ footer {
 .copy { font-size: clamp(10px, 1.5vw, 11px); color: var(--nev-muted); letter-spacing: 1px; }
 .copy span { color: var(--nev-accent-text); }
 .made-by { font-size: clamp(10px, 1.5vw, 11px); color: var(--nev-muted); letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
+.dev-credit { margin: 14px 0 0; font: 400 11px/1.4 var(--nev-mono, 'IBM Plex Mono', ui-monospace, monospace); letter-spacing: .04em; color: var(--nev-muted); }
+.dev-credit a { color: inherit; text-decoration: none; transition: color 200ms ease; }
+.dev-credit a:is(:hover, :focus-visible) { color: var(--nev-accent-text); }
+.dev-credit a:focus-visible { outline: 2px solid var(--nev-accent); outline-offset: 2px; }
 .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--nev-accent); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
@@ -188,5 +192,6 @@ footer {
     <p class="copy">© 2026 <span>NEV</span>. All rights reserved.</p>
     <p class="made-by"><span class="dot"></span> Always learning, always building.</p>
   </div>
+  <p class="dev-credit">Developed by <a href="https://github.com/rioadiset" target="_blank" rel="noopener">Rio Adi Setiono</a></p>
   </div>
 </footer>
